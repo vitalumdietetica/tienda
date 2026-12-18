@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitalum Dietética · Primera tienda (recuerdo)</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjgzNDQyZDZlLTE1NzYtNDQzMS1hM2YyLTI2ZDMzNTY5YmFhOAAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNodGZS8YdN4RWyX1qTfctkpgAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NWVhY2YxZTQtMjA5ZS00YWRkLTkyODEtZGFiYTNhMmEwOWUxbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaPYK7uEnql1JdZnz03+Iq04AAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIBZArAOlty38Jk790YG0HwdhCm3F1hNn+SaGlxPawlcqpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2hi/Yoq55UMS37ZlduvkP3+AAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggvVMEDtSeFhhNW50Na2H3Y1/2mf7XDlONAZq7WPfkyppkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo4MzQ0MmQ2ZS0xNTc2LTQ0MzEtYTNmMi0yNmQzMzU2OWJhYTgvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo5N2MwOThiMS1lYmZkLTQzZGMtOWYzOS04OTVlZTA4NDgyZDhyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggFkCsA6W3LfwmTv3RgbQfB2EKbcXWE2f5JoaXE9rCVyqiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIM51oRY0Z8flZcGEZSjEAIHoQrV7X01PCbfhBdeu9iSqomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIEU3VeBHKNMyC3mMCAcGWkKodlIW0PnP9eeK6A4dZeggdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vitalum Dietética · Primera tienda online (recuerdo)">
+<meta property="og:description" content="Así era la primera tienda online de Vitalum, usada hasta diciembre de 2026.">
+<meta property="og:image" content="https://vitalumdietetica.github.io/tienda/og-image.jpg">
+<meta property="og:url" content="https://vitalumdietetica.github.io/tienda/primera/">
+<script>
+/* Recuerdo de la primera tienda: en Apps Script, google.script.run llamaba a la planilla.
+   Acá responde una copia fija del catálogo del 16/12/2026 y no se envían pedidos. */
+var CATALOGO_RECUERDO = [{"codigo":"1000","nombre":"ACEITE DE OLIVA EXTRA PREMIUM BLEND 500 CC VIDRIO","precio":11157.748,"categoria":"Otros / varios"},{"codigo":"1001","nombre":"AJI CAYENA X 1 KG","precio":12855.15,"categoria":"Especias y condimentos"},{"codigo":"1002","nombre":"AJI MOLIDO PREMIUM X 1 KG","precio":10336.9,"categoria":"Especias y condimentos"},{"codigo":"1003","nombre":"AJI MOLIDO PREMIUM X 100 GR","precio":1465.8,"categoria":"Especias y condimentos"},{"codigo":"1004","nombre":"AJI MOLIDO PREMIUM X 250 GR","precio":2859.6259999999997,"categoria":"Especias y condimentos"},{"codigo":"1005","nombre":"AJI MOLIDO PREMIUM X 5 KG","precio":48733.299999999996,"categoria":"Especias y condimentos"},{"codigo":"1006","nombre":"AJI MOLIDO PREMIUM X 500 GR","precio":5532.282,"categoria":"Especias y condimentos"},{"codigo":"1007","nombre":"AJI MOLIDO SELECCION X 1 KG","precio":7106.4,"categoria":"Especias y condimentos"},{"codigo":"1008","nombre":"AJO EN POLVO X 1 KG","precio":7500.15,"categoria":"Especias y condimentos"},{"codigo":"1009","nombre":"AJO EN POLVO X 250 GR","precio":2150.442,"categoria":"Especias y condimentos"},{"codigo":"1010","nombre":"AJO EN POLVO X 5 KG","precio":34549.549999999996,"categoria":"Especias y condimentos"},{"codigo":"1011","nombre":"AJO EN POLVO X 500 GR","precio":4113.9,"categoria":"Especias y condimentos"},{"codigo":"1012","nombre":"AJO GRANULADO 100 GR","precio":1764.882,"categoria":"Especias y condimentos"},{"codigo":"1013","nombre":"AJO GRANULADO X 1 KG","precio":13327.65,"categoria":"Especias y condimentos"},{"codigo":"1014","nombre":"AJO GRANULADO X 250 GR","precio":3607.31,"categoria":"Especias y condimentos"},{"codigo":"1015","nombre":"AJO GRANULADO X 5 KG","precio":63687.049999999996,"categoria":"Especias y condimentos"},{"codigo":"1016","nombre":"AJO GRANULADO X 500 GR","precio":7019.8099999999995,"categoria":"Especias y condimentos"},{"codigo":"1017","nombre":"ALMENDRAS GARRAPIÑADA 500 GR","precio":7875.657999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1018","nombre":"ALMENDRAS GARRAPIÑADA X 1 KG","precio":15152.466,"categoria":"Frutos secos y semillas"},{"codigo":"1019","nombre":"ALMENDRAS TOSTADAS PREMIUM  X 1KG ATM","precio":33048.4,"categoria":"Frutos secos y semillas"},{"codigo":"1020","nombre":"ALMENDRAS TOSTADAS PREMIUM 500 GR ATM","precio":16617.692,"categoria":"Frutos secos y semillas"},{"codigo":"1021","nombre":"ALMENDRAS TOSTADAS SALADAS PREMIUM X 1 KG","precio":31537.365999999995,"categoria":"Frutos secos y semillas"},{"codigo":"1022","nombre":"ALMENDRAS TOSTADAS SALADAS PREMIUM X 500 GR","precio":16330.607999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1023","nombre":"ALMENDRAS X 1 KG","precio":31002.649999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1024","nombre":"ALMENDRAS X 5 KG","precio":152062.05,"categoria":"Frutos secos y semillas"},{"codigo":"1025","nombre":"ALMENDRAS X 500 GR","precio":15857.309999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1026","nombre":"ALMIDON DE MAIZ (MAIZENA) X 5 KG","precio":10837.05,"categoria":"Harinas y almidones"},{"codigo":"1027","nombre":"ALMIDON DE MAIZ X 1 KG","precio":2757.6499999999996,"categoria":"Harinas y almidones"},{"codigo":"1028","nombre":"ALMIDON DE MAIZ X 500 GR","precio":1742.6499999999999,"categoria":"Harinas y almidones"},{"codigo":"1029","nombre":"ALMOHADITAS DE AVELLANA 500 GR","precio":5847.799999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1030","nombre":"ALMOHADITAS DE AVELLANA X 1 KG","precio":11562.599999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1031","nombre":"ALMOHADITAS DE AVELLANA X 2.5 KG","precio":27175.75,"categoria":"Chocolateria y golosinas"},{"codigo":"1032","nombre":"ALMOHADITAS DE CHOCOLATE BLANCO X 1 KG","precio":12791.099999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1033","nombre":"ALMOHADITAS DE CHOCOLATE BLANCO X 2.5 KG","precio":30246.999999999996,"categoria":"Chocolateria y golosinas"},{"codigo":"1034","nombre":"ALMOHADITAS DE CHOCOLATE BLANCO X 500 GR","precio":6724.549999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1035","nombre":"ALMOHADITAS DE CHOCOLATE X 1 KG","precio":12791.099999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1036","nombre":"ALMOHADITAS DE CHOCOLATE X 2.5 KG","precio":30246.999999999996,"categoria":"Chocolateria y golosinas"},{"codigo":"1037","nombre":"ALMOHADITAS DE CHOCOLATE X 500 GR","precio":6724.549999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1038","nombre":"ALMOHADITAS DE FRUTILLA 500 GR","precio":5861.282,"categoria":"Chocolateria y golosinas"},{"codigo":"1039","nombre":"ALMOHADITAS DE FRUTILLA X 1 KG","precio":11736.031999999997,"categoria":"Chocolateria y golosinas"},{"codigo":"1040","nombre":"ALMOHADITAS DE FRUTILLA X 2.5 KG","precio":27175.75,"categoria":"Chocolateria y golosinas"},{"codigo":"1041","nombre":"ALMOHADITAS DE LIMON X 1 KG","precio":11562.599999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1042","nombre":"ALMOHADITAS DE LIMON X 2.5 KG","precio":27175.75,"categoria":"Chocolateria y golosinas"},{"codigo":"1043","nombre":"ALMOHADITAS DE LIMON X 500 GR","precio":6110.299999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1044","nombre":"ALMOHADITAS DE SALVADO X 1 KG","precio":8228.976,"categoria":"Chocolateria y golosinas"},{"codigo":"1045","nombre":"ALMOHADITAS DE SALVADO X 1.5 KG","precio":11410.014,"categoria":"Chocolateria y golosinas"},{"codigo":"1046","nombre":"ALMOHADITAS DE SALVADO X 500 GR","precio":4443.487999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1047","nombre":"ANANAS EN CUBOS AMARILLO  X 1KG (*)","precio":20756.399999999998,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1048","nombre":"ANANAS EN CUBOS AMARILLO 500 GR (*)","precio":10471.692,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1049","nombre":"ANANAS EN CUBOS ROJO  X 1KG","precio":20187.649999999998,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1050","nombre":"ANANAS EN CUBOS ROJO (5KG)","precio":97724.54999999999,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1051","nombre":"ANANAS EN CUBOS ROJO 500 GR","precio":10187.31,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1052","nombre":"ANANAS EN CUBOS VERDE  X 1KG","precio":19947.899999999998,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1053","nombre":"ANANAS EN CUBOS VERDE (5KG)","precio":96525.79999999999,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1054","nombre":"ANANAS EN CUBOS VERDE 500 GR","precio":10067.442,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1055","nombre":"ANIS GRANO Y MOL FR (1 KG)","precio":19662.649999999998,"categoria":"Especias y condimentos"},{"codigo":"1056","nombre":"ANIS GRANO Y MOL FR (100 GR)","precio":2228.632,"categoria":"Especias y condimentos"},{"codigo":"1057","nombre":"ANIS GRANO Y MOL FR (250 GR)","precio":5059.8099999999995,"categoria":"Especias y condimentos"},{"codigo":"1058","nombre":"ANIS GRANO Y MOL FR (500 GR)","precio":9924.81,"categoria":"Especias y condimentos"},{"codigo":"1059","nombre":"ARANDANOS ROJOS CRANBERRY  X 1KG","precio":26102.649999999998,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1060","nombre":"ARANDANOS ROJOS CRANBERRY  X 5 KG","precio":127562.04999999999,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1061","nombre":"ARANDANOS ROJOS CRANBERRY 500 GR","precio":13144.81,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1062","nombre":"ARITOS DE MIEL 1 KG","precio":7233.029999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1063","nombre":"ARITOS DE MIEL 500 GR","precio":3827.74,"categoria":"Chocolateria y golosinas"},{"codigo":"1064","nombre":"ARITOS FRUTALES 500 GR","precio":3580.864,"categoria":"Chocolateria y golosinas"},{"codigo":"1065","nombre":"ARITOS FRUTALES X 1 KG","precio":7001.764,"categoria":"Chocolateria y golosinas"},{"codigo":"1066","nombre":"ARROZ CARNAROLI X 1 KG","precio":4726.4,"categoria":"Cereales, arroces y avenas"},{"codigo":"1067","nombre":"ARROZ CARNAROLI X 5 KG","precio":20680.8,"categoria":"Cereales, arroces y avenas"},{"codigo":"1068","nombre":"ARROZ DOBLE CAROLINA X 1 KG","precio":3265.1499999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1069","nombre":"ARROZ DOBLE CAROLINA X 5 KG","precio":13374.55,"categoria":"Cereales, arroces y avenas"},{"codigo":"1070","nombre":"ARROZ DOBLE CAROLINA X 500 GR","precio":1988.56,"categoria":"Cereales, arroces y avenas"},{"codigo":"1071","nombre":"ARROZ KOSHIHIKARI SUSHI 500 GR","precio":1656.06,"categoria":"Cereales, arroces y avenas"},{"codigo":"1072","nombre":"ARROZ KOSHIHIKARI SUSHI X 1 KG","precio":3125.1499999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1073","nombre":"ARROZ KOSHIHIKARI SUSHI X 5 KG","precio":12674.55,"categoria":"Cereales, arroces y avenas"},{"codigo":"1074","nombre":"ARROZ LARGO FINO 00000 X 1 KG","precio":2215.1499999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1075","nombre":"ARROZ LARGO FINO 00000 X 5 KG","precio":7972.299999999999,"categoria":"Cereales, arroces y avenas"},{"codigo":"1076","nombre":"ARROZ LARGO FINO INTEGRAL 500 GR","precio":1135.4419999999998,"categoria":"Cereales, arroces y avenas"},{"codigo":"1077","nombre":"ARROZ LARGO FINO INTEGRAL X 1 KG","precio":2083.9,"categoria":"Cereales, arroces y avenas"},{"codigo":"1078","nombre":"ARROZ LARGO FINO INTEGRAL X 5 KG","precio":7468.299999999999,"categoria":"Cereales, arroces y avenas"},{"codigo":"1079","nombre":"ARROZ NEGRO X 1 KG","precio":4332.65,"categoria":"Cereales, arroces y avenas"},{"codigo":"1080","nombre":"ARROZ NEGRO X 5 KG","precio":18712.05,"categoria":"Cereales, arroces y avenas"},{"codigo":"1081","nombre":"ARROZ YAMANI INTEGRAL 500 GR","precio":1524.81,"categoria":"Cereales, arroces y avenas"},{"codigo":"1082","nombre":"ARROZ YAMANI INTEGRAL X 1 KG","precio":2862.6499999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1083","nombre":"ARROZ YAMANI INTEGRAL X 5 KG","precio":11362.05,"categoria":"Cereales, arroces y avenas"},{"codigo":"1084","nombre":"ARVEJAS PARTIDAS  X 1KG","precio":2433.8999999999996,"categoria":"Legumbres"},{"codigo":"1085","nombre":"ARVEJAS PARTIDAS 500 GR","precio":1310.4419999999998,"categoria":"Legumbres"},{"codigo":"1086","nombre":"ARVEJAS PARTIDAS X 5 KG","precio":9218.3,"categoria":"Legumbres"},{"codigo":"1087","nombre":"AVELLANAS PREMIUM NACIONAL  X 1KG (*)","precio":46681.558,"categoria":"Otros / varios"},{"codigo":"1088","nombre":"AVELLANAS PREMIUM NACIONAL  X 5 KG (*)","precio":230456.618,"categoria":"Otros / varios"},{"codigo":"1089","nombre":"AVELLANAS PREMIUM NACIONAL 500 GR (*)","precio":23434.263999999996,"categoria":"Otros / varios"},{"codigo":"1090","nombre":"AVENA EXTRA FINA 500 GR","precio":1484.5320000000002,"categoria":"Cereales, arroces y avenas"},{"codigo":"1091","nombre":"AVENA EXTRA FINA X 1 KG","precio":2766.3999999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1092","nombre":"AVENA EXTRA FINA X 5 KG","precio":10880.8,"categoria":"Cereales, arroces y avenas"},{"codigo":"1093","nombre":"AVENA GRUESA 500 GR","precio":1476.6919999999998,"categoria":"Cereales, arroces y avenas"},{"codigo":"1094","nombre":"AVENA GRUESA TOSTADA X 1 KG","precio":2970.282,"categoria":"Cereales, arroces y avenas"},{"codigo":"1095","nombre":"AVENA GRUESA TOSTADA X 5 KG","precio":11900.181999999999,"categoria":"Cereales, arroces y avenas"},{"codigo":"1096","nombre":"AVENA GRUESA X 1 KG","precio":2766.3999999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1097","nombre":"AVENA GRUESA X 5 KG","precio":10880.8,"categoria":"Cereales, arroces y avenas"},{"codigo":"1098","nombre":"AVENA INSTANTANEA 500 GR","precio":1747.0320000000002,"categoria":"Cereales, arroces y avenas"},{"codigo":"1099","nombre":"AVENA INSTANTANEA X 1 KG","precio":2766.3999999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1100","nombre":"AVENA INSTANTANEA X 5 KG","precio":10880.8,"categoria":"Cereales, arroces y avenas"},{"codigo":"1101","nombre":"AVENA TRADICIONAL 500 GR","precio":1476.6919999999998,"categoria":"Cereales, arroces y avenas"},{"codigo":"1102","nombre":"AVENA TRADICIONAL X 1 KG","precio":2766.3999999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1103","nombre":"AVENA TRADICIONAL X 5 KG","precio":10880.8,"categoria":"Cereales, arroces y avenas"},{"codigo":"1104","nombre":"AZUCAR IMPALPABLE 500 GR","precio":1494.9479999999999,"categoria":"Endulzantes"},{"codigo":"1105","nombre":"AZUCAR IMPALPABLE X 1 KG","precio":2802.926,"categoria":"Endulzantes"},{"codigo":"1106","nombre":"AZUCAR IMPALPABLE X 5 KG","precio":11063.416,"categoria":"Endulzantes"},{"codigo":"1107","nombre":"AZUCAR MASCABO PREMIUM 500 GR","precio":3869.81,"categoria":"Endulzantes"},{"codigo":"1108","nombre":"AZUCAR MASCABO PREMIUM X 1KG","precio":7552.65,"categoria":"Endulzantes"},{"codigo":"1109","nombre":"AZUCAR MASCABO PREMIUM X 5 KG","precio":34812.049999999996,"categoria":"Endulzantes"},{"codigo":"1110","nombre":"AZUCAR NEGRA 500 GR","precio":1494.9479999999999,"categoria":"Endulzantes"},{"codigo":"1111","nombre":"AZUCAR NEGRA X 1 KG","precio":3024.826,"categoria":"Endulzantes"},{"codigo":"1112","nombre":"AZUCAR NEGRA X 5 KG","precio":11063.416,"categoria":"Endulzantes"},{"codigo":"1113","nombre":"AZUCAR RUBIA 500 GR","precio":1516.508,"categoria":"Endulzantes"},{"codigo":"1114","nombre":"AZUCAR RUBIA X 1 KG","precio":2846.046,"categoria":"Endulzantes"},{"codigo":"1115","nombre":"AZUCAR RUBIA X 5 KG","precio":11279.016,"categoria":"Endulzantes"},{"codigo":"1116","nombre":"BANANAS CHIPS  X 1KG","precio":16897.3,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1117","nombre":"BANANAS CHIPS 500 GR","precio":8515.15,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1118","nombre":"BERRY MIX  X 1KG ATM","precio":18745.314,"categoria":"Frutos secos y semillas"},{"codigo":"1119","nombre":"BERRY MIX  X 5 KG","precio":90796.51,"categoria":"Frutos secos y semillas"},{"codigo":"1120","nombre":"BERRY MIX 500 GR ATM","precio":9728.642,"categoria":"Frutos secos y semillas"},{"codigo":"1121","nombre":"BICARBONATO DE SODIO 200 GR (*)","precio":930.8739999999999,"categoria":"Sales y leudantes"},{"codigo":"1122","nombre":"BICARBONATO DE SODIO X 1 KG (*)","precio":2857.6659999999997,"categoria":"Sales y leudantes"},{"codigo":"1123","nombre":"BICARBONATO SODIO X 5 KG (*)","precio":11337.115999999998,"categoria":"Otros / varios"},{"codigo":"1124","nombre":"BOLITAS CEREAL DE CHOCOLATE 500 GR","precio":3735.3959999999997,"categoria":"Chocolateria y golosinas"},{"codigo":"1125","nombre":"BOLITAS CEREAL DE CHOCOLATE X 1 KG","precio":7310.856,"categoria":"Chocolateria y golosinas"},{"codigo":"1126","nombre":"CACAO EN POLVO ALCALINO 500 GR","precio":8207.71,"categoria":"Chocolateria y golosinas"},{"codigo":"1127","nombre":"CACAO EN POLVO ALCALINO X 1 KG","precio":16228.449999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1128","nombre":"CACAO EN POLVO ALCALINO X 5 KG","precio":78191.04999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1129","nombre":"CAFE DE ALGARROBA  380 GR ZIPPER","precio":7219.281999999999,"categoria":"Otros / varios"},{"codigo":"1130","nombre":"CAFE DE ALGARROBA 500 GR","precio":9228.632,"categoria":"Otros / varios"},{"codigo":"1131","nombre":"CAFE DE ALGARROBA X 1 KG","precio":18241.131999999998,"categoria":"Otros / varios"},{"codigo":"1132","nombre":"CAFE VERDE 120 GR","precio":2982,"categoria":"Otros / varios"},{"codigo":"1133","nombre":"CANELA EN RAMA X 100 GR","precio":7067.0599999999995,"categoria":"Especias y condimentos"},{"codigo":"1134","nombre":"CANELA EN RAMA X 1KG","precio":67227.65,"categoria":"Especias y condimentos"},{"codigo":"1135","nombre":"CANELA EN RAMA X 500 GR","precio":33977.65,"categoria":"Especias y condimentos"},{"codigo":"1136","nombre":"CANELA MOLIDA 100 GR","precio":2342.382,"categoria":"Especias y condimentos"},{"codigo":"1137","nombre":"CANELA MOLIDA 250 GR","precio":5156.62,"categoria":"Especias y condimentos"},{"codigo":"1138","nombre":"CANELA MOLIDA 500 GR","precio":9644.81,"categoria":"Especias y condimentos"},{"codigo":"1139","nombre":"CANELA MOLIDA X 1 KG","precio":19102.649999999998,"categoria":"Especias y condimentos"},{"codigo":"1140","nombre":"CANELA MOLIDA X 5 KG","precio":92562.04999999999,"categoria":"Especias y condimentos"},{"codigo":"1141","nombre":"CASTAÑAS DE CAJU NATURAL 500 GR","precio":11863.25,"categoria":"Frutos secos y semillas"},{"codigo":"1142","nombre":"CASTAÑAS DE CAJU NATURAL X 1 KG","precio":23127.649999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1143","nombre":"CASTAÑAS DE CAJU NATURAL X 5 KG","precio":112687.04999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1144","nombre":"CASTAÑAS DE CAJU TOSTADAS ATM 500 GR","precio":13552,"categoria":"Frutos secos y semillas"},{"codigo":"1145","nombre":"CASTAÑAS DE CAJU TOSTADAS ATM X 1KG","precio":26703.25,"categoria":"Frutos secos y semillas"},{"codigo":"1146","nombre":"CASTAÑAS DE CAJU TOSTADAS ATM X 2.5 KG","precio":65329.24999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1147","nombre":"CASTAÑAS DE CAJU TOSTADAS SAL Y PIMIENTA X 1KG","precio":25777.5,"categoria":"Especias y condimentos"},{"codigo":"1148","nombre":"CASTAÑAS DE CAJU TOSTADAS Y SALADAS  X 500 GR ATM","precio":13791.316,"categoria":"Frutos secos y semillas"},{"codigo":"1149","nombre":"CASTAÑAS DE CAJU TOSTADAS Y SALADAS ATM  X 1 KG","precio":26656.882,"categoria":"Frutos secos y semillas"},{"codigo":"1150","nombre":"CEBOLLA ESCAMA DESHIDRATADA X 100 GR","precio":2540.37,"categoria":"Otros / varios"},{"codigo":"1151","nombre":"CEBOLLA ESCAMA DESHIDRATADA X 250 GR","precio":5591.376,"categoria":"Otros / varios"},{"codigo":"1152","nombre":"CEBOLLA ESCAMA DESHIDRATADA X 500 GR","precio":10628.632,"categoria":"Otros / varios"},{"codigo":"1153","nombre":"CEBOLLA ESCAMA DESHIDRATADA X 60 GR","precio":1691.382,"categoria":"Otros / varios"},{"codigo":"1154","nombre":"CEBOLLA ESCAMAS DESHIDRATADA X 1 KG","precio":20516.131999999998,"categoria":"Especias y condimentos"},{"codigo":"1155","nombre":"CEREZA AL MARRASQUINO LATA 3.1 KG","precio":103005,"categoria":"Otros / varios"},{"codigo":"1156","nombre":"CHIMI CHURRI 65 GR","precio":981.9319999999999,"categoria":"Especias y condimentos"},{"codigo":"1157","nombre":"CHIMI CHURRI X 1 KG","precio":9718.632,"categoria":"Especias y condimentos"},{"codigo":"1158","nombre":"CHIMI CHURRI X 5 KG","precio":45595.731999999996,"categoria":"Especias y condimentos"},{"codigo":"1159","nombre":"CHIMI CHURRI X 500 GR","precio":5286.049999999999,"categoria":"Especias y condimentos"},{"codigo":"1160","nombre":"CHIMI CHURRI250","precio":2807.252,"categoria":"Especias y condimentos"},{"codigo":"1161","nombre":"CHIPS CHOCOLATE BLANCO MAPSA (*) (500GR)","precio":6417.25,"categoria":"Chocolateria y golosinas"},{"codigo":"1162","nombre":"CHIPS CHOCOLATE NEGRO MAPSA (*) (500GR)","precio":6417.25,"categoria":"Chocolateria y golosinas"},{"codigo":"1163","nombre":"CHOCOLATE ALPINO S/AMARGO MOLDEO CAJA 6U X 500 GR (*)","precio":92242.5,"categoria":"Chocolateria y golosinas"},{"codigo":"1164","nombre":"CHOCOLATE ALPINO S/AMARGO MOLDEO(*) (500GR)","precio":7686.882,"categoria":"Chocolateria y golosinas"},{"codigo":"1165","nombre":"CHOCOLATE BLANCO TAZA AGUILA UNIDAD (*)","precio":5903.814,"categoria":"Chocolateria y golosinas"},{"codigo":"1166","nombre":"CHOCOLATE S/AMARGO TAZA AGUILA UNIDAD (*)","precio":5037.522,"categoria":"Chocolateria y golosinas"},{"codigo":"1167","nombre":"CIRUELAS CON CAROZO  X 1KG (*)","precio":8942.849999999999,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1168","nombre":"CIRUELAS PRESIDENTE  X 1KG (*)","precio":27738.899999999998,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1169","nombre":"CIRUELAS PRESIDENTE 500 GR (*)","precio":13962.942000000001,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1170","nombre":"CIRUELAS S/CAROZO PREMIUM  X 1 KG (*)","precio":10174.15,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1171","nombre":"CIRUELAS S/CAROZO PREMIUM X 500 GR (*)","precio":5443.0599999999995,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1172","nombre":"CLAVO DE OLOR (1KG)","precio":49027.649999999994,"categoria":"Especias y condimentos"},{"codigo":"1173","nombre":"CLAVO DE OLOR FR (100 GR)","precio":5165.132,"categoria":"Especias y condimentos"},{"codigo":"1174","nombre":"CLAVO DE OLOR FR (250 GR)","precio":12401.06,"categoria":"Especias y condimentos"},{"codigo":"1175","nombre":"CLAVO DE OLOR FR (500 GR)","precio":24607.31,"categoria":"Especias y condimentos"},{"codigo":"1176","nombre":"COCO EN ESCAMAS 500 GR (*)","precio":11544.4,"categoria":"Coco y lacteos vegetales"},{"codigo":"1177","nombre":"COCO EN ESCAMAS X 1 KG (*)","precio":22955.8,"categoria":"Coco y lacteos vegetales"},{"codigo":"1178","nombre":"COCO EN ESCAMAS X 5 KG (*)","precio":111482.7,"categoria":"Coco y lacteos vegetales"},{"codigo":"1179","nombre":"COCO RALLADO BAJO EN GRASA 500 GR (*)","precio":5289.382,"categoria":"Coco y lacteos vegetales"},{"codigo":"1180","nombre":"COCO RALLADO BAJO EN GRASA X 1 KG (*)","precio":10418.8,"categoria":"Coco y lacteos vegetales"},{"codigo":"1181","nombre":"COCO RALLADO BAJO EN GRASA X 5 KG (*)","precio":48797.7,"categoria":"Coco y lacteos vegetales"},{"codigo":"1182","nombre":"COCO RALLADO HIGH FAT PREMIUM 500 GR (*)","precio":7122.5,"categoria":"Coco y lacteos vegetales"},{"codigo":"1183","nombre":"COCO RALLADO HIGH FAT PREMIUM X 1 KG (*)","precio":14085.05,"categoria":"Coco y lacteos vegetales"},{"codigo":"1184","nombre":"COCO RALLADO HIGH FAT PREMIUM X 5 KG (*)","precio":67128.95,"categoria":"Coco y lacteos vegetales"},{"codigo":"1185","nombre":"COMBO CEREALES","precio":12282.857999999998,"categoria":"Otros / varios"},{"codigo":"1186","nombre":"COMBO CONDIMENTOS","precio":7789.67,"categoria":"Especias y condimentos"},{"codigo":"1187","nombre":"COMBO DESAYUNO","precio":17611.048,"categoria":"Otros / varios"},{"codigo":"1188","nombre":"COMBO GUISERO","precio":7714.182,"categoria":"Otros / varios"},{"codigo":"1189","nombre":"COMBO SNACK","precio":10644.759999999998,"categoria":"Otros / varios"},{"codigo":"1190","nombre":"COMINO MOLIDO  X 250 GR","precio":3844.12,"categoria":"Especias y condimentos"},{"codigo":"1191","nombre":"COMINO MOLIDO 50 GR","precio":1161.1319999999998,"categoria":"Especias y condimentos"},{"codigo":"1192","nombre":"COMINO MOLIDO X 1 KG","precio":13852.65,"categoria":"Especias y condimentos"},{"codigo":"1193","nombre":"COMINO MOLIDO X 5 KG","precio":66312.05,"categoria":"Especias y condimentos"},{"codigo":"1194","nombre":"COMINO MOLIDO X 500 GR","precio":7282.309999999999,"categoria":"Especias y condimentos"},{"codigo":"1195","nombre":"CONDIMENTO PARA ARROZ X 1 KG","precio":14587.65,"categoria":"Especias y condimentos"},{"codigo":"1196","nombre":"CONDIMENTO PARA ARROZ X 100 GR","precio":1890.882,"categoria":"Especias y condimentos"},{"codigo":"1197","nombre":"CONDIMENTO PARA ARROZ X 250 GR","precio":4027.87,"categoria":"Especias y condimentos"},{"codigo":"1198","nombre":"CONDIMENTO PARA EMPANADAS  X 250 GR","precio":3257.31,"categoria":"Especias y condimentos"},{"codigo":"1199","nombre":"CONDIMENTO PARA EMPANADAS (100GR)","precio":1402.6319999999998,"categoria":"Especias y condimentos"},{"codigo":"1200","nombre":"CONDIMENTO PARA EMPANADAS (1KG)","precio":11472.3,"categoria":"Especias y condimentos"},{"codigo":"1201","nombre":"CONDIMENTO PARA EMPANADAS (500GR)","precio":5802.65,"categoria":"Especias y condimentos"},{"codigo":"1202","nombre":"CONDIMENTO PARA PIZZA 50 GR","precio":961.632,"categoria":"Especias y condimentos"},{"codigo":"1203","nombre":"CONDIMENTO PARA PIZZA PREMIUM  X 250 GR","precio":2846.62,"categoria":"Especias y condimentos"},{"codigo":"1204","nombre":"CONDIMENTO PARA PIZZA PREMIUM  X 500 GR","precio":5364.799999999999,"categoria":"Especias y condimentos"},{"codigo":"1205","nombre":"CONDIMENTO PARA PIZZA PREMIUM X 1 KG","precio":9876.132,"categoria":"Especias y condimentos"},{"codigo":"1206","nombre":"CONDIMENTO PARA PIZZA SELECCION X 1 KG","precio":6411.132,"categoria":"Especias y condimentos"},{"codigo":"1207","nombre":"COPOS DE MAIZ AZUCARADOS  X 500 GR","precio":2758,"categoria":"Cereales, arroces y avenas"},{"codigo":"1208","nombre":"COPOS DE MAIZ AZUCARADOS X 1 KG","precio":4801.831999999999,"categoria":"Cereales, arroces y avenas"},{"codigo":"1209","nombre":"COPOS DE MAIZ SIN AZUCAR X 1 KG","precio":4277.882,"categoria":"Cereales, arroces y avenas"},{"codigo":"1210","nombre":"COPOS DE MAIZ SIN AZUCAR X 500 GR","precio":2481.4159999999997,"categoria":"Cereales, arroces y avenas"},{"codigo":"1211","nombre":"COREANDRO GRANO X 1 KG","precio":3553.5499999999997,"categoria":"Especias y condimentos"},{"codigo":"1212","nombre":"CROCANTE REBOZADOR MAIZ X 350G 3 ARROYOS","precio":2928.9959999999996,"categoria":"Harinas y almidones"},{"codigo":"1213","nombre":"CURCUMA 100 GR (*)","precio":1546.202,"categoria":"Especias y condimentos"},{"codigo":"1214","nombre":"CURCUMA X 1 KG (*)","precio":11140.892,"categoria":"Especias y condimentos"},{"codigo":"1215","nombre":"CURCUMA X 250 GR (*)","precio":3068.464,"categoria":"Especias y condimentos"},{"codigo":"1216","nombre":"CURCUMA X 5 KG (*)","precio":52753.231999999996,"categoria":"Especias y condimentos"},{"codigo":"1217","nombre":"CURCUMA X 500 GR  (*)","precio":5926.423999999999,"categoria":"Especias y condimentos"},{"codigo":"1218","nombre":"CURRY 100 GR","precio":2016.882,"categoria":"Especias y condimentos"},{"codigo":"1219","nombre":"CURRY X 1 KG","precio":15847.65,"categoria":"Especias y condimentos"},{"codigo":"1220","nombre":"CURRY X 250 GR","precio":4237.3099999999995,"categoria":"Especias y condimentos"},{"codigo":"1221","nombre":"CURRY X 5 KG","precio":76287.04999999999,"categoria":"Especias y condimentos"},{"codigo":"1222","nombre":"CURRY X 500 GR","precio":8279.81,"categoria":"Especias y condimentos"},{"codigo":"1223","nombre":"DATILES CON CAROZO (5KG)","precio":35424.549999999996,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1224","nombre":"DATILES CON CAROZO X 1KG","precio":7727.65,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1225","nombre":"DATILES CON CAROZO X 500 GR IRAN","precio":4219.8099999999995,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1226","nombre":"DURAZNO MEDALLON  X 1KG (*)","precio":23477.649999999998,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1227","nombre":"DURAZNO MEDALLON X 500 GR (*)","precio":12094.81,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1228","nombre":"EMPAQUE MIXTO/COMPOTA  X 1KG (*)","precio":13570.633999999998,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1229","nombre":"ESENCIA DE VAINILLA (5LT)","precio":8356.516,"categoria":"Otros / varios"},{"codigo":"1230","nombre":"FECULA DE MANDIOCA 500 GR","precio":2154.81,"categoria":"Harinas y almidones"},{"codigo":"1231","nombre":"FECULA DE MANDIOCA X 1 KG","precio":4122.65,"categoria":"Harinas y almidones"},{"codigo":"1232","nombre":"FECULA DE MANDIOCA X 5 KG","precio":17662.05,"categoria":"Harinas y almidones"},{"codigo":"1233","nombre":"FIBRA TOTAL 4 (1KG)","precio":4724.299999999999,"categoria":"Otros / varios"},{"codigo":"1234","nombre":"FIBRA TOTAL 4 (500GR)","precio":2442.132,"categoria":"Otros / varios"},{"codigo":"1235","nombre":"FIBRA TOTAL 4 X 1 KG","precio":5193.132,"categoria":"Otros / varios"},{"codigo":"1236","nombre":"FIBRA TOTAL 4 X 500 GR","precio":2953.6499999999996,"categoria":"Otros / varios"},{"codigo":"1237","nombre":"FRUTA ABRILLANTADA 500 GR","precio":2601.06,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1238","nombre":"FRUTA ABRILLANTADA X 1 KG","precio":5015.15,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1239","nombre":"GARBANZOS X 1KG","precio":2684.1499999999996,"categoria":"Legumbres"},{"codigo":"1240","nombre":"GARBANZOS X 5 KG","precio":10469.55,"categoria":"Legumbres"},{"codigo":"1241","nombre":"GARBANZOS X 500 GR","precio":1698.06,"categoria":"Legumbres"},{"codigo":"1242","nombre":"GELATINA SIN SABOR X 1 KG","precio":23477.649999999998,"categoria":"Sales y leudantes"},{"codigo":"1243","nombre":"GELATINA SIN SABOR X 5 KG","precio":114437.04999999999,"categoria":"Sales y leudantes"},{"codigo":"1244","nombre":"GLUTAMATO (AJI NOMOTO) 150 GR","precio":1927.1839999999997,"categoria":"Especias y condimentos"},{"codigo":"1245","nombre":"GLUTAMATO (AJI NOMOTO) 250 GR","precio":2866.3039999999996,"categoria":"Especias y condimentos"},{"codigo":"1246","nombre":"GRANOLA CHOCOLATE  X 1KG","precio":3836.9239999999995,"categoria":"Chocolateria y golosinas"},{"codigo":"1247","nombre":"GRANOLA CHOCOLATE  X 5 KG","precio":16233.392,"categoria":"Chocolateria y golosinas"},{"codigo":"1248","nombre":"GRANOLA CHOCOLATE  X 500 GR","precio":1912.1339999999998,"categoria":"Chocolateria y golosinas"},{"codigo":"1249","nombre":"GRANOLA ENERGETICA  X 1KG","precio":5028.968,"categoria":"Chocolateria y golosinas"},{"codigo":"1250","nombre":"GRANOLA ENERGETICA  X 2 KG ATM","precio":9461.171999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1251","nombre":"GRANOLA ENERGETICA  X 5 KG","precio":22147.412,"categoria":"Chocolateria y golosinas"},{"codigo":"1252","nombre":"GRANOLA ENERGETICA 500 GR ATM","precio":2807.1679999999997,"categoria":"Chocolateria y golosinas"},{"codigo":"1253","nombre":"GRANOLA MARRASQUINO PREMIUM X 1KG","precio":7283.99,"categoria":"Chocolateria y golosinas"},{"codigo":"1254","nombre":"GRANOLA MARRASQUINO PREMIUM X 5 KG","precio":33468.75,"categoria":"Chocolateria y golosinas"},{"codigo":"1255","nombre":"GRANOLA MARRASQUINO PREMIUM X 500 GR","precio":4188.295999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1256","nombre":"HARINA DE ALGARROBA X 1 KG","precio":9477.65,"categoria":"Harinas y almidones"},{"codigo":"1257","nombre":"HARINA DE ALGARROBA X 5 KG","precio":44437.049999999996,"categoria":"Harinas y almidones"},{"codigo":"1258","nombre":"HARINA DE ALGARROBA X 500 GR","precio":5285.126,"categoria":"Harinas y almidones"},{"codigo":"1259","nombre":"HARINA DE ALMENDRAS PURA 100% X 5 KG","precio":168686.88199999998,"categoria":"Harinas y almidones"},{"codigo":"1260","nombre":"HARINA DE ALMENDRAS X 300GRS ZIPPER","precio":10642.856,"categoria":"Harinas y almidones"},{"codigo":"1261","nombre":"HARINA DE ALMENDRAS X 800GRS ZIPPER","precio":27527.597999999998,"categoria":"Harinas y almidones"},{"codigo":"1262","nombre":"HARINA DE ARROZ 500 GR","precio":1209.81,"categoria":"Cereales, arroces y avenas"},{"codigo":"1263","nombre":"HARINA DE ARROZ X 1 KG","precio":2232.6499999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1264","nombre":"HARINA DE ARROZ X 5 KG","precio":8212.05,"categoria":"Cereales, arroces y avenas"},{"codigo":"1265","nombre":"HARINA DE AVENA (5KG)","precio":10180.8,"categoria":"Cereales, arroces y avenas"},{"codigo":"1266","nombre":"HARINA DE AVENA X 1 KG","precio":2678.8999999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1267","nombre":"HARINA DE AVENA X 5 KG","precio":10443.3,"categoria":"Cereales, arroces y avenas"},{"codigo":"1268","nombre":"HARINA DE AVENA X 500 GRS","precio":1703.2820000000002,"categoria":"Cereales, arroces y avenas"},{"codigo":"1269","nombre":"HARINA DE CENTENO X 1 KG","precio":3177.6499999999996,"categoria":"Harinas y almidones"},{"codigo":"1270","nombre":"HARINA DE CENTENO X 5 KG","precio":12937.05,"categoria":"Harinas y almidones"},{"codigo":"1271","nombre":"HARINA DE COCO 500 GR (*)","precio":4195.0019999999995,"categoria":"Harinas y almidones"},{"codigo":"1272","nombre":"HARINA DE COCO X 1 KG (*)","precio":7991.9,"categoria":"Harinas y almidones"},{"codigo":"1273","nombre":"HARINA DE COCO X 5 KG (*)","precio":37008.299999999996,"categoria":"Harinas y almidones"},{"codigo":"1274","nombre":"HARINA DE GARBANZO 500 GR","precio":1507.31,"categoria":"Harinas y almidones"},{"codigo":"1275","nombre":"HARINA DE GARBANZO PURA 100% X 1 KG","precio":2827.6499999999996,"categoria":"Harinas y almidones"},{"codigo":"1276","nombre":"HARINA DE GARBANZO PURA 100% X 5 KG","precio":10965.15,"categoria":"Harinas y almidones"},{"codigo":"1277","nombre":"HARINA DE MAIZ (PARAGUAYA) X 1 KG","precio":2215.1499999999996,"categoria":"Harinas y almidones"},{"codigo":"1278","nombre":"HARINA DE MAIZ (PARAGUAYA) X 5 KG","precio":8124.549999999999,"categoria":"Harinas y almidones"},{"codigo":"1279","nombre":"HARINA DE MAIZ (PARAGUAYA) X 500 GR","precio":1463.56,"categoria":"Harinas y almidones"},{"codigo":"1280","nombre":"HARINA DE SOJA X 1 KG","precio":2467.1499999999996,"categoria":"Harinas y almidones"},{"codigo":"1281","nombre":"HARINA DE SOJA X 5 KG","precio":9384.55,"categoria":"Harinas y almidones"},{"codigo":"1282","nombre":"HARINA INTEGRAL (1KG)","precio":1182.6499999999999,"categoria":"Harinas y almidones"},{"codigo":"1283","nombre":"HARINA INTEGRAL 500 GR","precio":947.31,"categoria":"Harinas y almidones"},{"codigo":"1284","nombre":"HARINA INTEGRAL X 1 KG","precio":1707.6499999999999,"categoria":"Harinas y almidones"},{"codigo":"1285","nombre":"HARINA INTEGRAL X 5 KG","precio":5587.049999999999,"categoria":"Harinas y almidones"},{"codigo":"1286","nombre":"HIGOS NEGROS  X 1KG (*)","precio":15913.604,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1287","nombre":"HIGOS NEGROS 500 GR (*)","precio":8050.294,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1288","nombre":"HONGO BOLLETUS PNO  X 1 KG","precio":41327.299999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1289","nombre":"HONGO BOLLETUS PNO  X 500 GR","precio":21062.3,"categoria":"Frutos secos y semillas"},{"codigo":"1290","nombre":"HONGO BOLLETUS PNO 100 GR","precio":4510.3099999999995,"categoria":"Frutos secos y semillas"},{"codigo":"1291","nombre":"JENGIBRE EN POLVO X 1 KG","precio":18840.149999999998,"categoria":"Especias y condimentos"},{"codigo":"1292","nombre":"JENGIBRE EN POLVO X 100 GR","precio":2316.132,"categoria":"Especias y condimentos"},{"codigo":"1293","nombre":"JENGIBRE EN POLVO X 250 GR","precio":5175.744,"categoria":"Especias y condimentos"},{"codigo":"1294","nombre":"JENGIBRE EN POLVO X 500 GR","precio":9783.9,"categoria":"Especias y condimentos"},{"codigo":"1295","nombre":"LECHE DE COCO EN POLVO FRASCO 200 GR (*)","precio":6875.6939999999995,"categoria":"Coco y lacteos vegetales"},{"codigo":"1296","nombre":"LECHE EN POLVO 500 GR","precio":3957.31,"categoria":"Coco y lacteos vegetales"},{"codigo":"1297","nombre":"LECHE EN POLVO X 1 KG","precio":7727.65,"categoria":"Coco y lacteos vegetales"},{"codigo":"1298","nombre":"LECHE EN POLVO X 5 KG","precio":35687.049999999996,"categoria":"Coco y lacteos vegetales"},{"codigo":"1299","nombre":"LENTEJAS DE CHOCOLATES ROCKLETS X 1 KG (*)","precio":25237.8,"categoria":"Chocolateria y golosinas"},{"codigo":"1300","nombre":"LENTEJAS DE CHOCOLATES ROCKLETS X 250 GR (*)","precio":6690.4039999999995,"categoria":"Chocolateria y golosinas"},{"codigo":"1301","nombre":"LENTEJAS DE CHOCOLATES ROCKLETS X 500 GR (*)","precio":13080.452,"categoria":"Chocolateria y golosinas"},{"codigo":"1302","nombre":"LENTEJAS NACIONAL X 1KG","precio":4507.65,"categoria":"Legumbres"},{"codigo":"1303","nombre":"LENTEJAS NACIONAL X 5 KG","precio":19849.55,"categoria":"Legumbres"},{"codigo":"1304","nombre":"LENTEJAS NACIONAL X 500 GR","precio":2609.81,"categoria":"Legumbres"},{"codigo":"1305","nombre":"LENTEJON X 1KG","precio":4752.65,"categoria":"Legumbres"},{"codigo":"1306","nombre":"LENTEJON X 5 KG","precio":20812.05,"categoria":"Legumbres"},{"codigo":"1307","nombre":"LENTEJON X 500 GR","precio":2732.31,"categoria":"Legumbres"},{"codigo":"1308","nombre":"MACA KALPA","precio":1750,"categoria":"Otros / varios"},{"codigo":"1309","nombre":"MACA NEGRA KALPA X 150 GR","precio":1819.9999999999998,"categoria":"Otros / varios"},{"codigo":"1310","nombre":"MAIZ FRITO CLASICO X 1 KG","precio":15616.131999999998,"categoria":"Cereales, arroces y avenas"},{"codigo":"1311","nombre":"MAIZ FRITO CLASICO X 5 KG","precio":75083.23199999999,"categoria":"Cereales, arroces y avenas"},{"codigo":"1312","nombre":"MAIZ FRITO CLASICO X 500 GR","precio":8165.15,"categoria":"Cereales, arroces y avenas"},{"codigo":"1313","nombre":"MAIZ PISADO BLANCO  X 1KG","precio":3702.6499999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1314","nombre":"MAIZ PISADO BLANCO 500 GR","precio":1944.81,"categoria":"Cereales, arroces y avenas"},{"codigo":"1315","nombre":"MAIZ PISADO BLANCO X 5 KG","precio":15562.05,"categoria":"Cereales, arroces y avenas"},{"codigo":"1316","nombre":"MAIZ PISINGALLO  X 1KG","precio":1791.216,"categoria":"Cereales, arroces y avenas"},{"codigo":"1317","nombre":"MAIZ PISINGALLO 500 GR","precio":989.0859999999999,"categoria":"Cereales, arroces y avenas"},{"codigo":"1318","nombre":"MAIZ PISINGALLO X 5 KG","precio":6004.865999999999,"categoria":"Cereales, arroces y avenas"},{"codigo":"1319","nombre":"MANI CON CHOCOLATE NEGRO CAJA X 7 KG","precio":124949.99999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1320","nombre":"MANI CON CHOCOLATE NEGRO X 1 KG","precio":18577.649999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1321","nombre":"MANI FRITO CON PIEL Y SAL (1KG)","precio":8049.999999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1322","nombre":"MANI GARRAPIÑADA  X 1KG","precio":3295.334,"categoria":"Frutos secos y semillas"},{"codigo":"1323","nombre":"MANI GARRAPIÑADA X 500 GR","precio":2011.4919999999997,"categoria":"Frutos secos y semillas"},{"codigo":"1324","nombre":"MANI JAPONES CLASICO X 1 KG","precio":7174.999999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1325","nombre":"MANI RUNNER  X 1KG","precio":3982.6499999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1326","nombre":"MANI TOST. SALADO X 1KG","precio":3755.1499999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1327","nombre":"MANI TOST. SALADO X 5 KG","precio":14512.05,"categoria":"Frutos secos y semillas"},{"codigo":"1328","nombre":"MANI TOST. SALADO X 500 GR","precio":2102.31,"categoria":"Frutos secos y semillas"},{"codigo":"1329","nombre":"MANI TOST. SIN SAL X 1KG","precio":3492.6499999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1330","nombre":"MANI TOST. SIN SAL X 5 KG","precio":14512.05,"categoria":"Frutos secos y semillas"},{"codigo":"1331","nombre":"MANI TOST. SIN SAL X 500 GR","precio":2102.31,"categoria":"Frutos secos y semillas"},{"codigo":"1332","nombre":"MANI VAINA  X 1KG","precio":4734.799999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1333","nombre":"MANI VAINA X 500 GR","precio":2709.882,"categoria":"Frutos secos y semillas"},{"codigo":"1334","nombre":"MIEL PURA 100% X 1 KG","precio":9168.25,"categoria":"Endulzantes"},{"codigo":"1335","nombre":"MIEL PURA 100% X 500 GR","precio":5244.75,"categoria":"Endulzantes"},{"codigo":"1336","nombre":"MIX CERVECERO X 1 KG","precio":8462.65,"categoria":"Frutos secos y semillas"},{"codigo":"1337","nombre":"MIX CERVECERO X 500G","precio":4587.3099999999995,"categoria":"Frutos secos y semillas"},{"codigo":"1338","nombre":"MIX DE SEMILLAS X 1 KG","precio":6375.782,"categoria":"Frutos secos y semillas"},{"codigo":"1339","nombre":"MIX DE SEMILLAS X 5 KG","precio":28927.682,"categoria":"Frutos secos y semillas"},{"codigo":"1340","nombre":"MIX DE SEMILLAS X 500GR","precio":3543.876,"categoria":"Frutos secos y semillas"},{"codigo":"1341","nombre":"MIX ECO CON BANANA  X 1KG ATM","precio":9690.253999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1342","nombre":"MIX ECO CON BANANA  X 5 KG","precio":45500.041999999994,"categoria":"Frutos secos y semillas"},{"codigo":"1343","nombre":"MIX ECO CON BANANA 500 GR ATM","precio":4938.611999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1344","nombre":"MIX ECONOMICO  X 1KG ATM","precio":9546.74,"categoria":"Frutos secos y semillas"},{"codigo":"1345","nombre":"MIX ECONOMICO  X 3KG ATM","precio":27342.756,"categoria":"Frutos secos y semillas"},{"codigo":"1346","nombre":"MIX ECONOMICO  X 5 KG","precio":44782.486,"categoria":"Frutos secos y semillas"},{"codigo":"1347","nombre":"MIX ECONOMICO  X 500GR ATM","precio":5129.348,"categoria":"Frutos secos y semillas"},{"codigo":"1348","nombre":"MIX EUROPEO SIN PASAS  X 1KG ATM","precio":18071.746,"categoria":"Frutos secos y semillas"},{"codigo":"1349","nombre":"MIX EUROPEO SIN PASAS  X 5 KG","precio":87407.502,"categoria":"Frutos secos y semillas"},{"codigo":"1350","nombre":"MIX EUROPEO SIN PASAS 500 GR ATM","precio":9129.358,"categoria":"Frutos secos y semillas"},{"codigo":"1351","nombre":"MIX FRUTAS SECAS TRADICIONAL X 1KG ATM","precio":10980.844,"categoria":"Frutos secos y semillas"},{"codigo":"1352","nombre":"MIX FRUTAS SECAS TRADICIONAL X 5 KG","precio":51953.047999999995,"categoria":"Frutos secos y semillas"},{"codigo":"1353","nombre":"MIX FRUTAS SECAS TRADICIONAL X 500 GR ATM","precio":5846.414,"categoria":"Frutos secos y semillas"},{"codigo":"1354","nombre":"MIX PARA PAN DULCE X 1 KG","precio":14470.707999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1355","nombre":"MIX PARA PAN DULCE X 5 KG","precio":69402.35399999999,"categoria":"Frutos secos y semillas"},{"codigo":"1356","nombre":"MIX PARA PAN DULCE X 500G","precio":7599.185999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1357","nombre":"MIX PREMIUM CON BANANA Y AVELLANA  X 1KG ATM","precio":12358.793999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1358","nombre":"MIX PREMIUM CON BANANA Y AVELLANA  X 5 KG","precio":58842.77,"categoria":"Frutos secos y semillas"},{"codigo":"1359","nombre":"MIX PREMIUM CON BANANA Y AVELLANA X 500 GR ATM","precio":6535.382,"categoria":"Frutos secos y semillas"},{"codigo":"1360","nombre":"MIX PREMIUM GARRAPIÑADA X 1 KG","precio":16811.606,"categoria":"Frutos secos y semillas"},{"codigo":"1361","nombre":"MIX PREMIUM GARRAPIÑADA X 500GR","precio":16798.124,"categoria":"Frutos secos y semillas"},{"codigo":"1362","nombre":"MIX PREMIUM GOURMET  X 1KG ATM","precio":26198.703999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1363","nombre":"MIX PREMIUM GOURMET 500 GR ATM","precio":13192.83,"categoria":"Frutos secos y semillas"},{"codigo":"1364","nombre":"MIX PREMIUM GOURMET X 5 KG","precio":128042.30599999998,"categoria":"Frutos secos y semillas"},{"codigo":"1365","nombre":"MIX TRADICIONAL SIN MANI  X 1KG ATM","precio":15380.343999999997,"categoria":"Frutos secos y semillas"},{"codigo":"1366","nombre":"MIX TRADICIONAL SIN MANI  X 5 KG","precio":73950.548,"categoria":"Frutos secos y semillas"},{"codigo":"1367","nombre":"MIX TRADICIONAL SIN MANI 500 GR ATM","precio":7783.664,"categoria":"Frutos secos y semillas"},{"codigo":"1368","nombre":"MIX TROPICAL CON BANANA Y ANANA X 1KG ATM","precio":12036.387999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1369","nombre":"MIX TROPICAL CON BANANA Y ANANA X 5KG ATM","precio":57171.92599999999,"categoria":"Frutos secos y semillas"},{"codigo":"1370","nombre":"MORINGA 500 GR","precio":13590.15,"categoria":"Otros / varios"},{"codigo":"1371","nombre":"MORINGA X 1 KG","precio":26728.632,"categoria":"Otros / varios"},{"codigo":"1372","nombre":"MOSTAZA AMARILLA EN GRANO  X 100 GR","precio":1915.382,"categoria":"Especias y condimentos"},{"codigo":"1373","nombre":"MOSTAZA AMARILLA EN GRANO  X 500G","precio":7571.059999999999,"categoria":"Especias y condimentos"},{"codigo":"1374","nombre":"NUEZ CON CASCARA 36+ 500 GR","precio":4853.632,"categoria":"Otros / varios"},{"codigo":"1375","nombre":"NUEZ CON CASCARA 36+ X 1 KG (*)","precio":9284.8,"categoria":"Otros / varios"},{"codigo":"1376","nombre":"NUEZ CUARTILLO INDUSTRIAL X 1 KG ATM","precio":21548.365999999998,"categoria":"Otros / varios"},{"codigo":"1377","nombre":"NUEZ CUARTOS EXTRA LIGHT (*) (5KG)","precio":105794.444,"categoria":"Frutos secos y semillas"},{"codigo":"1378","nombre":"NUEZ CUARTOS EXTRA LIGHT OFERTA X 1 KG","precio":20148.365999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1379","nombre":"NUEZ CUARTOS EXTRA LIGHT OFERTA X 500 GR ATM","precio":11445,"categoria":"Frutos secos y semillas"},{"codigo":"1380","nombre":"NUEZ DORADA","precio":21069.748,"categoria":"Otros / varios"},{"codigo":"1381","nombre":"NUEZ MARIPOSA EXTRA LIGHT PREMIUM 500 GR","precio":11262.524,"categoria":"Frutos secos y semillas"},{"codigo":"1382","nombre":"NUEZ MARIPOSA EXTRA LIGHT X 1 KG OFERTA (*)","precio":21810.865999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1383","nombre":"NUEZ MARIPOSA EXTRA LIGHT X 5 KG (*)","precio":106038.912,"categoria":"Frutos secos y semillas"},{"codigo":"1384","nombre":"NUEZ MOSCADA GRANO FR (1 KG)","precio":71427.65,"categoria":"Especias y condimentos"},{"codigo":"1385","nombre":"NUEZ MOSCADA GRANO FR (100 GR)","precio":7405.132,"categoria":"Especias y condimentos"},{"codigo":"1386","nombre":"NUEZ MOSCADA GRANO FR (250 GR)","precio":18001.059999999998,"categoria":"Especias y condimentos"},{"codigo":"1387","nombre":"NUEZ MOSCADA GRANO FR (500 GR)","precio":35807.31,"categoria":"Especias y condimentos"},{"codigo":"1388","nombre":"NUEZ MOSCADA MOLIDA 100 GR","precio":2898.882,"categoria":"Especias y condimentos"},{"codigo":"1389","nombre":"NUEZ MOSCADA MOLIDA 250 GR","precio":6547.87,"categoria":"Especias y condimentos"},{"codigo":"1390","nombre":"NUEZ MOSCADA MOLIDA 500 GR","precio":12427.31,"categoria":"Especias y condimentos"},{"codigo":"1391","nombre":"NUEZ MOSCADA MOLIDA X 1 KG","precio":24405.149999999998,"categoria":"Especias y condimentos"},{"codigo":"1392","nombre":"NUEZ PECAN GARRAPIÑADA X 1 KG","precio":16118.9,"categoria":"Chocolateria y golosinas"},{"codigo":"1393","nombre":"NUEZ PECAN GARRAPIÑADA X 500G","precio":8554.532,"categoria":"Chocolateria y golosinas"},{"codigo":"1394","nombre":"NUEZ PECAN MARIPOSA FR (1 KG)","precio":30413.249999999996,"categoria":"Otros / varios"},{"codigo":"1395","nombre":"NUEZ PECAN MARIPOSA FR (500 GR)","precio":30413.249999999996,"categoria":"Otros / varios"},{"codigo":"1396","nombre":"OREGANO PREMIUM X 1 KG","precio":10137.05,"categoria":"Especias y condimentos"},{"codigo":"1397","nombre":"OREGANO PREMIUM X 250 GR","precio":2018.282,"categoria":"Especias y condimentos"},{"codigo":"1398","nombre":"OREGANO PREMIUM X 30 GR","precio":788.382,"categoria":"Especias y condimentos"},{"codigo":"1399","nombre":"OREGANO PREMIUM X 5 KG","precio":47937.049999999996,"categoria":"Especias y condimentos"},{"codigo":"1400","nombre":"OREGANO PREMIUM X 500 GR","precio":5466.132,"categoria":"Especias y condimentos"},{"codigo":"1401","nombre":"OREGANO SELECCION X 1 KG","precio":6747.299999999999,"categoria":"Especias y condimentos"},{"codigo":"1402","nombre":"OREGANO SELECCION X 5 KG","precio":31749.55,"categoria":"Especias y condimentos"},{"codigo":"1403","nombre":"PALITOS CLASICO SALADOS X 1 KG","precio":5259.799999999999,"categoria":"Chocolateria y golosinas"},{"codigo":"1404","nombre":"PAN RALLADO 10 X 400 G EXCLUSIVO","precio":6650,"categoria":"Otros / varios"},{"codigo":"1405","nombre":"PAN RALLADO X 5 KG EXCLUSIVO","precio":7349.999999999999,"categoria":"Otros / varios"},{"codigo":"1406","nombre":"PAPRIKA  X 500 GR","precio":5838.5599999999995,"categoria":"Especias y condimentos"},{"codigo":"1407","nombre":"PAPRIKA 100 GR","precio":1568.882,"categoria":"Especias y condimentos"},{"codigo":"1408","nombre":"PAPRIKA X 1 KG","precio":10702.65,"categoria":"Especias y condimentos"},{"codigo":"1409","nombre":"PASAS DE UVA FLAME  X 1KG","precio":5802.65,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1410","nombre":"PASAS DE UVA FLAME  X 5 KG","precio":26062.05,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1411","nombre":"PASAS DE UVA FLAME 500 GR","precio":3257.31,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1412","nombre":"PASAS DE UVA JUMBO  X 1KG","precio":7552.65,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1413","nombre":"PASAS DE UVA JUMBO  X 5 KG","precio":34812.049999999996,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1414","nombre":"PASAS DE UVA JUMBO X 500 GR","precio":4132.3099999999995,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1415","nombre":"PASAS DE UVA RUBIAS SULTANINAS PREMIUM  X 1KG","precio":10527.65,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1416","nombre":"PASAS DE UVA RUBIAS SULTANINAS PREMIUM  X 5 KG","precio":49687.049999999996,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1417","nombre":"PASAS DE UVA RUBIAS SULTANINAS PREMIUM X 500 GR","precio":5619.8099999999995,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1557","nombre":"PASTA DE MANÍ NATURAL ENTRENUTS 370 GR","precio":4300,"categoria":"Otros / varios"},{"codigo":"1418","nombre":"PERAS WILLIAMS  X 1KG (*)","precio":19529.3,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1419","nombre":"PERAS WILLIAMS 500 GR (*)","precio":9858.142,"categoria":"Frutas secas y deshidratadas"},{"codigo":"1420","nombre":"PEREJIL DESHIDRATADO X 250 GR","precio":3571.3999999999996,"categoria":"Especias y condimentos"},{"codigo":"1421","nombre":"PIMENTON AHUMADO X 1 KG","precio":9757.65,"categoria":"Especias y condimentos"},{"codigo":"1422","nombre":"PIMENTON AHUMADO X 100 GR","precio":1434.132,"categoria":"Especias y condimentos"},{"codigo":"1423","nombre":"PIMENTON AHUMADO X 250 GR","precio":2780.442,"categoria":"Especias y condimentos"},{"codigo":"1424","nombre":"PIMENTON AHUMADO X 5 KG","precio":47149.549999999996,"categoria":"Especias y condimentos"},{"codigo":"1425","nombre":"PIMENTON AHUMADO X 500 GR","precio":5373.9,"categoria":"Especias y condimentos"},{"codigo":"1426","nombre":"PIMENTON DULCE PREMIUM (5KG)","precio":48549.549999999996,"categoria":"Especias y condimentos"},{"codigo":"1427","nombre":"PIMENTON DULCE PREMIUM X 1 KG","precio":10090.15,"categoria":"Especias y condimentos"},{"codigo":"1428","nombre":"PIMENTON DULCE PREMIUM X 100 GR","precio":1467.382,"categoria":"Especias y condimentos"},{"codigo":"1429","nombre":"PIMENTON DULCE PREMIUM X 250 GR","precio":2863.56,"categoria":"Especias y condimentos"},{"codigo":"1430","nombre":"PIMENTON DULCE PREMIUM X 5 KG","precio":46997.299999999996,"categoria":"Especias y condimentos"},{"codigo":"1431","nombre":"PIMENTON DULCE PREMIUM X 500 GR","precio":5532.3099999999995,"categoria":"Especias y condimentos"},{"codigo":"1432","nombre":"PIMENTON DULCE SELECCION X 1 KG","precio":7990.15,"categoria":"Especias y condimentos"},{"codigo":"1433","nombre":"PIMENTON DULCE SELECCION X 5 KG","precio":38312.049999999996,"categoria":"Especias y condimentos"},{"codigo":"1434","nombre":"PIMIENTA BLANCA GRANO X 100 GR","precio":6757.632,"categoria":"Especias y condimentos"},{"codigo":"1435","nombre":"PIMIENTA BLANCA GRANO X 250 GR","precio":16089.192,"categoria":"Especias y condimentos"},{"codigo":"1436","nombre":"PIMIENTA BLANCA GRANO X 500 GR","precio":31983.56,"categoria":"Especias y condimentos"},{"codigo":"1437","nombre":"PIMIENTA BLANCA MOLIDA  X 250 GR","precio":13753.502,"categoria":"Especias y condimentos"},{"codigo":"1438","nombre":"PIMIENTA BLANCA MOLIDA  X 500 GR","precio":27101.06,"categoria":"Especias y condimentos"},{"codigo":"1439","nombre":"PIMIENTA BLANCA MOLIDA 1 KG","precio":53227.649999999994,"categoria":"Especias y condimentos"},{"codigo":"1440","nombre":"PIMIENTA BLANCA MOLIDA 100 GR","precio":5781.132,"categoria":"Especias y condimentos"},{"codigo":"1441","nombre":"PIMIENTA NEGRA GRANO BRASIL 500 GR","precio":15296.176,"categoria":"Especias y condimentos"},{"codigo":"1442","nombre":"PIMIENTA NEGRA GRANO BRAZIL  X 250 GR (*)","precio":7982.296,"categoria":"Especias y condimentos"},{"codigo":"1443","nombre":"PIMIENTA NEGRA GRANO BRAZIL 100 GR (*)","precio":3472.644,"categoria":"Especias y condimentos"},{"codigo":"1444","nombre":"PIMIENTA NEGRA GRANO BRAZIL X 1 KG (*)","precio":30325.343999999997,"categoria":"Especias y condimentos"},{"codigo":"1445","nombre":"PIMIENTA NEGRA MOLIDA X 1 KG","precio":25035.149999999998,"categoria":"Especias y condimentos"},{"codigo":"1446","nombre":"PIMIENTA NEGRA MOLIDA X 100 GR","precio":2961.882,"categoria":"Especias y condimentos"},{"codigo":"1447","nombre":"PIMIENTA NEGRA MOLIDA X 250 GR","precio":6599.8099999999995,"categoria":"Especias y condimentos"},{"codigo":"1448","nombre":"PIMIENTA NEGRA MOLIDA X 500 GR","precio":13012.65,"categoria":"Especias y condimentos"},{"codigo":"1449","nombre":"PISTACHOS PELADOS NATURAL  X 1KG ATM","precio":78800.75,"categoria":"Frutos secos y semillas"},{"codigo":"1450","nombre":"PISTACHOS PELADOS NATURAL  X 5KG","precio":390883.5,"categoria":"Frutos secos y semillas"},{"codigo":"1451","nombre":"PISTACHOS PELADOS NATURAL 500 GR ATM","precio":39600.75,"categoria":"Frutos secos y semillas"},{"codigo":"1452","nombre":"PISTACHOS TOST.SALADOS  X 1KG","precio":46227.649999999994,"categoria":"Frutos secos y semillas"},{"codigo":"1453","nombre":"PISTACHOS TOST.SALADOS  X 5 KG","precio":228187.05,"categoria":"Frutos secos y semillas"},{"codigo":"1454","nombre":"PISTACHOS TOST.SALADOS 500 GR","precio":23207.31,"categoria":"Frutos secos y semillas"},{"codigo":"1455","nombre":"POLVO PARA HORNEAR X 1 KG (*)","precio":5492.312,"categoria":"Sales y leudantes"},{"codigo":"1456","nombre":"POLVO PARA HORNEAR X 3 KG (*)","precio":15575.84,"categoria":"Sales y leudantes"},{"codigo":"1457","nombre":"POLVO PARA HORNEAR X 5 KG (*)","precio":25755.449999999997,"categoria":"Sales y leudantes"},{"codigo":"1458","nombre":"POLVO PARA HORNEAR X 500 GR (*)","precio":3234.49,"categoria":"Sales y leudantes"},{"codigo":"1459","nombre":"POROTOS ALUBIA 500 GR","precio":2732.31,"categoria":"Legumbres"},{"codigo":"1460","nombre":"POROTOS ALUBIA X 1 KG","precio":5015.15,"categoria":"Legumbres"},{"codigo":"1461","nombre":"POROTOS ALUBIA X 5 KG","precio":23437.05,"categoria":"Legumbres"},{"codigo":"1462","nombre":"POROTOS COLORADOS 500 GR","precio":2469.81,"categoria":"Legumbres"},{"codigo":"1463","nombre":"POROTOS COLORADOS X 1 KG","precio":4490.15,"categoria":"Legumbres"},{"codigo":"1464","nombre":"POROTOS COLORADOS X 5 KG","precio":20812.05,"categoria":"Legumbres"},{"codigo":"1465","nombre":"POROTOS DE SOJA  X 1KG","precio":2033.1499999999999,"categoria":"Legumbres"},{"codigo":"1466","nombre":"POROTOS DE SOJA 500 GR","precio":1110.06,"categoria":"Legumbres"},{"codigo":"1467","nombre":"POROTOS DE SOJA X 5 KG","precio":7214.549999999999,"categoria":"Legumbres"},{"codigo":"1468","nombre":"POROTOS MUNG  X 1KG","precio":3965.1499999999996,"categoria":"Legumbres"},{"codigo":"1469","nombre":"POROTOS MUNG (1KG)","precio":3440.1499999999996,"categoria":"Legumbres"},{"codigo":"1470","nombre":"POROTOS MUNG (500GR)","precio":1813.56,"categoria":"Legumbres"},{"codigo":"1471","nombre":"POROTOS MUNG (5KG)","precio":16612.05,"categoria":"Legumbres"},{"codigo":"1472","nombre":"POROTOS MUNG 500 GR","precio":2076.06,"categoria":"Legumbres"},{"codigo":"1473","nombre":"POROTOS MUNG X 5 KG","precio":16874.55,"categoria":"Legumbres"},{"codigo":"1474","nombre":"POROTOS NEGRO  X 1KG","precio":3352.6499999999996,"categoria":"Legumbres"},{"codigo":"1475","nombre":"POROTOS NEGRO 500 GR","precio":1769.81,"categoria":"Legumbres"},{"codigo":"1476","nombre":"POROTOS NEGRO X 5 KG","precio":13812.05,"categoria":"Legumbres"},{"codigo":"1477","nombre":"POROTOS PALLARES 500 GR (*)","precio":3717.56,"categoria":"Legumbres"},{"codigo":"1478","nombre":"POROTOS PALLARES X 1 KG (*)","precio":6985.65,"categoria":"Legumbres"},{"codigo":"1479","nombre":"POROTOS PALLARES X 5 KG (*)","precio":33289.549999999996,"categoria":"Legumbres"},{"codigo":"1480","nombre":"PROVENZAL PREMIUM X 1 KG","precio":14115.15,"categoria":"Especias y condimentos"},{"codigo":"1481","nombre":"PROVENZAL PREMIUM X 250 GR","precio":3869.81,"categoria":"Especias y condimentos"},{"codigo":"1482","nombre":"PROVENZAL PREMIUM X 500GR","precio":7544.809999999999,"categoria":"Especias y condimentos"},{"codigo":"1483","nombre":"PROVENZAL PREMIUM X 75 GR","precio":1596.882,"categoria":"Especias y condimentos"},{"codigo":"1484","nombre":"PROVENZAL SELECCION X 1 KG","precio":7009.799999999999,"categoria":"Especias y condimentos"},{"codigo":"1485","nombre":"QUINOA POP SIN AZUCAR X 1 KG","precio":7124.124,"categoria":"Cereales, arroces y avenas"},{"codigo":"1486","nombre":"QUINOA POP SIN AZUCAR X 500 GR","precio":4015.8439999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1487","nombre":"QUINOA POP X 1 KG","precio":6971.874,"categoria":"Cereales, arroces y avenas"},{"codigo":"1488","nombre":"QUINOA POP X 500 GR","precio":3959.662,"categoria":"Cereales, arroces y avenas"},{"codigo":"1489","nombre":"REBOZADOR (5KG)","precio":7599.549999999999,"categoria":"Harinas y almidones"},{"codigo":"1490","nombre":"ROMERO HEBRAS X 250 GRS","precio":3418.282,"categoria":"Especias y condimentos"},{"codigo":"1491","nombre":"ROMERO HEBRAS X 50 GRS","precio":1153.502,"categoria":"Especias y condimentos"},{"codigo":"1492","nombre":"ROMERO HEBRAS X 500 GRS","precio":6633.9,"categoria":"Especias y condimentos"},{"codigo":"1493","nombre":"SAL DEL HIMALAYA FINA 500 GRAMOS","precio":1918.56,"categoria":"Sales y leudantes"},{"codigo":"1494","nombre":"SAL DEL HIMALAYA FINA X 1 KG","precio":3387.6499999999996,"categoria":"Sales y leudantes"},{"codigo":"1495","nombre":"SAL DEL HIMALAYA FINA X 5 KG","precio":15077.65,"categoria":"Sales y leudantes"},{"codigo":"1496","nombre":"SAL DEL HIMALAYA GRUESA X 1 KG","precio":3527.6499999999996,"categoria":"Sales y leudantes"},{"codigo":"1497","nombre":"SAL DEL HIMALAYA GRUESA X 5 KG","precio":15999.55,"categoria":"Sales y leudantes"},{"codigo":"1498","nombre":"SAL MARINA FINA X 5 KG","precio":15387.05,"categoria":"Sales y leudantes"},{"codigo":"1499","nombre":"SAL MARINA FINA X 500 GR","precio":2295.37,"categoria":"Sales y leudantes"},{"codigo":"1500","nombre":"SAL MARINA GRUESA X 500 GR","precio":2356.62,"categoria":"Sales y leudantes"},{"codigo":"1501","nombre":"SALVADO DE AVENA 5 KG","precio":10880.8,"categoria":"Cereales, arroces y avenas"},{"codigo":"1502","nombre":"SALVADO DE AVENA 500 GR","precio":1484.5320000000002,"categoria":"Cereales, arroces y avenas"},{"codigo":"1503","nombre":"SALVADO DE AVENA X 1 KG","precio":2503.8999999999996,"categoria":"Cereales, arroces y avenas"},{"codigo":"1504","nombre":"SEMILLA DE AMAPOLA 500 GR","precio":9697.31,"categoria":"Frutos secos y semillas"},{"codigo":"1505","nombre":"SEMILLA DE AMAPOLA X 1 KG","precio":18945.149999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1506","nombre":"SEMILLA DE AMARANTO 500 GR (*)","precio":4932.942,"categoria":"Frutos secos y semillas"},{"codigo":"1507","nombre":"SEMILLA DE AMARANTO X 1 KG (*)","precio":9416.4,"categoria":"Frutos secos y semillas"},{"codigo":"1508","nombre":"SEMILLA DE AMARANTO X 5 KG (*)","precio":45221.399999999994,"categoria":"Frutos secos y semillas"},{"codigo":"1509","nombre":"SEMILLA DE CHIA 500 GR","precio":5882.3099999999995,"categoria":"Frutos secos y semillas"},{"codigo":"1510","nombre":"SEMILLA DE CHIA X 1KG","precio":11577.65,"categoria":"Frutos secos y semillas"},{"codigo":"1511","nombre":"SEMILLA DE CHIA X 5 KG","precio":54937.049999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1512","nombre":"SEMILLA DE GIRASOL X 1 KG","precio":4507.65,"categoria":"Frutos secos y semillas"},{"codigo":"1513","nombre":"SEMILLA DE GIRASOL X 5 KG","precio":20899.55,"categoria":"Frutos secos y semillas"},{"codigo":"1514","nombre":"SEMILLA DE GIRASOL X 500 GR","precio":2741.06,"categoria":"Frutos secos y semillas"},{"codigo":"1515","nombre":"SEMILLA DE LINO X 1KG","precio":5102.65,"categoria":"Frutos secos y semillas"},{"codigo":"1516","nombre":"SEMILLA DE LINO X 25 KG","precio":109375,"categoria":"Frutos secos y semillas"},{"codigo":"1517","nombre":"SEMILLA DE LINO X 5 KG","precio":22562.05,"categoria":"Frutos secos y semillas"},{"codigo":"1518","nombre":"SEMILLA DE LINO X 500 GR","precio":2907.31,"categoria":"Frutos secos y semillas"},{"codigo":"1519","nombre":"SEMILLA DE SESAMO BLANCO 500 GR (*)","precio":4156.8099999999995,"categoria":"Frutos secos y semillas"},{"codigo":"1520","nombre":"SEMILLA DE SESAMO BLANCO X 1 KG (*)","precio":7864.15,"categoria":"Frutos secos y semillas"},{"codigo":"1521","nombre":"SEMILLA DE SESAMO BLANCO X 5 KG (*)","precio":37682.049999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1522","nombre":"SEMILLA DE SESAMO INTEGRAL 500 GR","precio":2119.81,"categoria":"Frutos secos y semillas"},{"codigo":"1523","nombre":"SEMILLA DE SESAMO INTEGRAL X 1 KG","precio":3790.1499999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1524","nombre":"SEMILLA DE SESAMO INTEGRAL X 5 KG","precio":17312.05,"categoria":"Frutos secos y semillas"},{"codigo":"1525","nombre":"SEMILLA DE SESAMO NEGRO \"A\" X 1 KG (*)","precio":11665.15,"categoria":"Frutos secos y semillas"},{"codigo":"1526","nombre":"SEMILLA DE SESAMO NEGRO \"A\" X 5 KG (*)","precio":56687.049999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1527","nombre":"SEMILLA DE SESAMO NEGRO \"A\" X 500 GR (*)","precio":6319.8099999999995,"categoria":"Frutos secos y semillas"},{"codigo":"1528","nombre":"SEMILLA DE ZAPALLO GARRAPIÑADA X 1 KG","precio":14296.631999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1529","nombre":"SEMILLA DE ZAPALLO GARRAPIÑADA X 500G","precio":7303.184,"categoria":"Frutos secos y semillas"},{"codigo":"1530","nombre":"SEMILLA GIRASOL GARRAPIÑADA X 1 KG","precio":3510.738,"categoria":"Chocolateria y golosinas"},{"codigo":"1531","nombre":"SEMILLA QUINOA BLANCA REAL PERU X 1 KG (*)","precio":10410.4,"categoria":"Frutos secos y semillas"},{"codigo":"1532","nombre":"SEMILLA QUINOA BLANCA REAL PERU X 5 KG (*)","precio":50413.299999999996,"categoria":"Frutos secos y semillas"},{"codigo":"1533","nombre":"SEMILLA QUINOA BLANCA REAL PERU X 500 GR (*)","precio":5429.942,"categoria":"Frutos secos y semillas"},{"codigo":"1534","nombre":"SEMILLA ZAPALLO 500 GR","precio":13669.81,"categoria":"Frutos secos y semillas"},{"codigo":"1535","nombre":"SEMILLA ZAPALLO AA X 1 KG","precio":26102.649999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1536","nombre":"SEMILLA ZAPALLO AA X 5 KG","precio":127562.04999999999,"categoria":"Frutos secos y semillas"},{"codigo":"1537","nombre":"SOJA TEXTURIZADA M 500 GR (*)","precio":1920.408,"categoria":"Frutos secos y semillas"},{"codigo":"1538","nombre":"SOJA TEXTURIZADA M X 1 KG (*)","precio":3418.366,"categoria":"Frutos secos y semillas"},{"codigo":"1539","nombre":"SOJA TEXTURIZADA M X 5 KG (*)","precio":15126.033999999998,"categoria":"Frutos secos y semillas"},{"codigo":"1540","nombre":"STEVIA EN HOJA X 1 KG","precio":30437.05,"categoria":"Endulzantes"},{"codigo":"1541","nombre":"STEVIA EN HOJA X 500 GR","precio":15409.8,"categoria":"Endulzantes"},{"codigo":"1542","nombre":"STEVIA EN POLVO X 1 KG","precio":33540.15,"categoria":"Endulzantes"},{"codigo":"1543","nombre":"STEVIA EN POLVO X 500 GR","precio":16994.809999999998,"categoria":"Endulzantes"},{"codigo":"1544","nombre":"TANDORI MASALA 100 GR","precio":2041.382,"categoria":"Especias y condimentos"},{"codigo":"1545","nombre":"TANDORI MASALA X 1 KG","precio":15427.65,"categoria":"Especias y condimentos"},{"codigo":"1546","nombre":"TANDORI MASALA X 500 GR","precio":7938.559999999999,"categoria":"Especias y condimentos"},{"codigo":"1547","nombre":"TOMILLO X 1 KG","precio":11559.8,"categoria":"Especias y condimentos"},{"codigo":"1548","nombre":"TOMILLO X 250 GR","precio":3221.3999999999996,"categoria":"Especias y condimentos"},{"codigo":"1549","nombre":"TOMILLO X 50 GR","precio":1096.3819999999998,"categoria":"Especias y condimentos"},{"codigo":"1550","nombre":"TOMILLO X 500 GR","precio":5991.132,"categoria":"Especias y condimentos"},{"codigo":"1551","nombre":"TRIGO BURGOL FINO X 1 KG","precio":3195.1499999999996,"categoria":"Otros / varios"},{"codigo":"1552","nombre":"TRIGO CANDEAL PELADO X 1 KG","precio":2614.1499999999996,"categoria":"Otros / varios"},{"codigo":"1553","nombre":"TRIGO CANDEAL PELADO X 5 KG","precio":11432.05,"categoria":"Otros / varios"},{"codigo":"1554","nombre":"TUTUCA 500 GR","precio":3013.976,"categoria":"Otros / varios"},{"codigo":"1555","nombre":"TUTUCA X 1 KG","precio":5645.401999999999,"categoria":"Otros / varios"},{"codigo":"1556","nombre":"YERBA MATE ALHILD X 1 KG","precio":4112.5,"categoria":"Otros / varios"}];
+var google = { script: {} };
+Object.defineProperty(google.script, "run", { get: function () {
+  var ok = function () {}, llamada = {
+    withSuccessHandler: function (f) { ok = f; return llamada; },
+    withFailureHandler: function () { return llamada; },
+    obtenerCatalogo: function () { setTimeout(function () { ok(JSON.parse(JSON.stringify(CATALOGO_RECUERDO))); }, 300); },
+    enviarPedido: function () { setTimeout(function () { ok({ ok: false, error: "Esta tienda es un recuerdo y ya no toma pedidos. Hacé tu pedido en vitalumdietetica.github.io/tienda" }); }, 300); },
+    descargarComprobante: function () { setTimeout(function () { ok({ ok: false, error: "No disponible en el recuerdo" }); }, 300); }
+  };
+  return llamada;
+} });
+</script>
+<style>
+  :root{
+    --green-dark:#2F4A36; --green:#4A6741; --gold:#B8934A; --gold-light:#E8D9B5;
+    --cream:#F6F2E9; --text:#2B2B2B; --white:#fff; --red:#C0504D;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',Calibri,Arial,sans-serif;background:var(--cream);color:var(--text);padding-bottom:80px;}
+
+  /* HEADER */
+  header{
+    background:var(--green-dark);
+    padding:8px 14px;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:10px;
+    position:sticky;top:0;z-index:20;
+    min-height:60px;
+  }
+  header img{
+    height:44px;width:auto;display:block;border-radius:6px;
+  }
+  .header-brand{
+    text-align:center;
+  }
+  .header-brand .name{
+    font-size:14px;font-weight:800;
+    color:var(--gold-light);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    line-height:1.1;
+  }
+  .header-brand .tagline{
+    font-size:9.5px;
+    color:var(--gold);
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-top:2px;
+    font-style:italic;
+  }
+  .header-contact{
+    text-align:right;
+  }
+  .header-contact a{
+    display:block;
+    font-size:10.5px;
+    color:var(--gold-light);
+    text-decoration:none;
+    line-height:1.6;
+    white-space:nowrap;
+  }
+  .header-contact a:hover{color:var(--gold);}
+
+  /* BUSCADOR */
+  .search-bar{padding:10px 14px 6px;background:var(--cream);position:sticky;top:60px;z-index:19;}
+  .search-bar input{
+    width:100%;padding:10px 14px;
+    border:1.5px solid var(--gold);border-radius:8px;
+    font-size:15px;background:#fff;
+    outline:none;
+  }
+  .search-bar input:focus{border-color:var(--green);}
+
+  /* CATEGORIAS CON ICONO */
+  .cats{
+    display:flex;gap:8px;overflow-x:auto;
+    padding:6px 14px 10px;
+    background:var(--cream);
+    position:sticky;top:114px;z-index:18;
+    -webkit-overflow-scrolling:touch;
+  }
+  .cats::-webkit-scrollbar{display:none;}
+  .cat-chip{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:5px;
+    padding:5px 11px;border-radius:20px;
+    background:#fff;border:1.5px solid #ddd5c0;
+    font-size:12px;color:var(--green-dark);
+    white-space:nowrap;cursor:pointer;
+    transition:all .15s;
+  }
+  .cat-chip .cat-icon{font-size:14px;line-height:1;}
+  .cat-chip.active{
+    background:var(--green);color:#fff;
+    border-color:var(--green);
+  }
+  .cat-chip.active .cat-icon{filter:brightness(10);}
+
+  /* LISTA */
+  #lista{padding:4px 14px 10px 38px;}
+  .producto{
+    background:#fff;border:1px solid #e3dcc9;border-radius:10px;
+    padding:10px 12px;margin-bottom:8px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+  }
+  .producto .info{flex:1;min-width:0;}
+  .producto .nombre{font-size:13px;font-weight:600;line-height:1.3;}
+  .producto .precio{font-size:13px;color:var(--green-dark);font-weight:700;margin-top:2px;}
+  .qty-box{display:flex;align-items:center;gap:6px;flex:0 0 auto;}
+  .qty-box button{
+    width:30px;height:30px;border-radius:6px;
+    border:1px solid var(--gold);background:var(--gold-light);
+    font-size:18px;color:var(--green-dark);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;line-height:1;
+  }
+  .qty-box span{min-width:20px;text-align:center;font-weight:700;font-size:14px;}
+  .add-btn{
+    background:var(--green);color:#fff;border:none;
+    border-radius:8px;padding:7px 13px;
+    font-size:12px;font-weight:600;cursor:pointer;
+  }
+  .empty{text-align:center;color:#7a7464;padding:30px 10px;font-size:13px;}
+  .spinner{text-align:center;padding:30px;color:#7a7464;font-size:13px;}
+
+  /* PIE */
+  .site-footer{
+    text-align:center;padding:16px 14px 8px;
+    font-size:11px;color:#9a9183;
+    border-top:1px solid #e3dcc9;margin-top:8px;
+  }
+
+  /* BARRA CARRITO */
+  .cart-bar{
+    position:fixed;bottom:0;left:0;right:0;
+    background:var(--green-dark);color:#fff;
+    padding:10px 16px;
+    display:flex;justify-content:space-between;align-items:center;
+    z-index:30;box-shadow:0 -2px 8px rgba(0,0,0,.2);
+    min-height:56px;
+  }
+  .cart-bar .resumen{font-size:13px;}
+  .cart-bar .resumen b{font-size:15px;color:var(--gold-light);}
+  .cart-bar button{
+    background:var(--gold);color:var(--green-dark);
+    border:none;padding:10px 18px;border-radius:8px;
+    font-weight:700;font-size:13px;cursor:pointer;
+  }
+  .cart-bar button:disabled{opacity:.4;cursor:default;}
+
+  /* MODAL */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.45);
+    display:none;align-items:flex-end;justify-content:center;z-index:50;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal{
+    background:#fff;width:100%;max-width:480px;
+    border-radius:16px 16px 0 0;padding:20px;
+    max-height:88vh;overflow-y:auto;
+  }
+  .modal h2{margin:0 0 12px;color:var(--green-dark);font-size:17px;}
+  .cart-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:8px 0;border-bottom:1px solid #eee;font-size:13px;
+  }
+  .cart-item .rm{color:var(--red);font-size:12px;cursor:pointer;margin-left:8px;white-space:nowrap;}
+  .total-row{
+    display:flex;justify-content:space-between;
+    font-weight:700;padding:12px 0;font-size:16px;color:var(--green-dark);
+  }
+  .modal label{font-size:12px;font-weight:600;color:var(--green-dark);display:block;margin-bottom:4px;}
+  .modal input[type=text]{
+    width:100%;padding:11px 13px;
+    border:1.5px solid var(--gold);border-radius:8px;
+    font-size:15px;margin-bottom:14px;outline:none;
+  }
+  .modal input[type=text]:focus{border-color:var(--green);}
+  .modal-actions{display:flex;gap:10px;margin-top:4px;}
+  .modal-actions button{
+    flex:1;padding:13px;border-radius:8px;
+    border:none;font-weight:700;font-size:13px;cursor:pointer;
+  }
+  .btn-cancel{background:#eee;color:#555;}
+  .btn-confirm{background:var(--green);color:#fff;}
+  .btn-confirm:disabled{opacity:.5;cursor:default;}
+  .msg{font-size:12px;text-align:center;margin-top:10px;min-height:18px;}
+  .msg.error{color:var(--red);}
+
+  /* PANTALLA GRACIAS */
+  .gracias{text-align:center;padding:16px 8px;}
+  .gracias h2{color:var(--green-dark);margin-bottom:12px;font-size:18px;}
+  .gracias .pedido-num{
+    display:inline-block;background:var(--gold-light);color:var(--green-dark);
+    font-weight:800;font-size:22px;padding:10px 22px;border-radius:8px;
+    border:2px solid var(--gold);margin:8px 0 4px;letter-spacing:2px;
+  }
+  .gracias .instruccion{
+    font-size:12px;color:#7a7464;margin-bottom:12px;
+  }
+  .gracias p{font-size:14px;color:var(--text);margin:6px 0;line-height:1.5;}
+  .gracias .btn-pdf{
+    display:block;margin-top:12px;
+    background:var(--gold);color:var(--green-dark);
+    padding:11px 24px;border-radius:8px;
+    font-weight:700;font-size:13px;cursor:pointer;
+    border:none;width:100%;
+  }
+  .gracias .btn-pdf:disabled{opacity:.6;cursor:default;}
+  .gracias .btn-otro{
+    display:inline-block;margin-top:16px;
+    background:var(--green);color:#fff;
+    padding:12px 24px;border-radius:8px;
+    font-weight:700;font-size:14px;cursor:pointer;
+    border:none;width:100%;
+  }
+
+  /* BARRA A-Z LATERAL */
+  .alpha-bar{
+    position:fixed;
+    top:168px;
+    bottom:60px;
+    left:0;
+    z-index:17;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1px;
+    padding:4px 3px;
+    background:rgba(246,242,233,0.96);
+    border-radius:0 8px 8px 0;
+    border:1px solid #e3dcc9;
+    border-left:none;
+    box-shadow:2px 0 6px rgba(0,0,0,0.08);
+    overflow-y:scroll;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+  .alpha-bar::-webkit-scrollbar{display:none;}
+  .alpha-bar::-webkit-scrollbar{display:none;}
+  .alpha-btn{
+    flex:0 0 auto;
+    width:20px;height:20px;
+    border-radius:4px;
+    background:transparent;
+    border:none;
+    font-size:10px;font-weight:600;
+    color:var(--green-dark);
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .12s,color .12s;
+    line-height:1;
+  }
+  .alpha-btn.active{background:var(--green);color:#fff;border-radius:4px;}
+  .alpha-btn.disabled{color:#bbb;cursor:default;}
+  .alpha-section{
+    font-size:11px;font-weight:700;
+    color:var(--green-dark);
+    padding:6px 14px 2px;
+    background:var(--cream);
+    letter-spacing:1px;
+  }
+</style>
+</head>
+<body>
+<div style="background:#E8D9B5;color:#2F4A36;font-size:12px;line-height:1.45;text-align:center;padding:7px 12px"><b>Recuerdo</b> · La primera tienda online de Vitalum, usada hasta diciembre de 2026 · Catálogo y precios del 16/12/2026 · No toma pedidos · <a href="https://vitalumdietetica.github.io/tienda/" style="color:#2F4A36;font-weight:700">Ir a la tienda actual</a></div>
+
+<header>
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/6xaJSlACEQAAAAEAABZ/anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFllqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjBiY2Q2NDNhLTJmYjctNDVlMi1iMjRhLTM4NTAyY2U4NGM3NQAAAAOUanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuWp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNon5bQHjpY9+95d3+yQWxCCAAAAG1jYm9yo2lkYzpmb3JtYXRqaW1hZ2UvanBlZ2ppbnN0YW5jZUlEeCx4bXA6aWlkOmExZDhlZWYyLTljZjMtNDgzOC1hNjk3LTgxMTQwN2NlYjc4NWxyZWxhdGlvbnNoaXBocGFyZW50T2YAAAHianVtYgAAAEFqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmFjdGlvbnMudjIAAAAAGGMyc2helfvwdqa7Oja7nNGuMje/AAABmWNib3KiZ2FjdGlvbnOComZhY3Rpb25rYzJwYS5vcGVuZWRqcGFyYW1ldGVyc6FraW5ncmVkaWVudHOBomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDg5JQI+4gIotVSf1GDkhZi59FoT5CH56O2zB9ewzhTL6RmYWN0aW9ueB1jb20uYW50aHJvcGljLmNsYXVkZS5wcm92aWRlZGpwYXJhbWV0ZXJzoXgfY29tLmFudGhyb3BpYy5vcmlnaW4tY29uZmlkZW5jZWd1bmtub3dua2Rlc2NyaXB0aW9ueGZDbGF1ZGUgcHJvdmlkZWQgdGhpcyBmaWxlIGF0IHRoZSByZXF1ZXN0IG9mIGEgdXNlciBhbmQgbWF5IGhhdmUgY3JlYXRlZCBvciBtb2RpZmllZCB0aGUgZmlsZSBjb250ZW50cy5tc29mdHdhcmVBZ2VudKFkbmFtZWZDbGF1ZGVyYWxsQWN0aW9uc0luY2x1ZGVk9QAAAMhqdW1iAAAAQGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaGFzaC5kYXRhAAAAABhjMnNoI+F+CQeZptvCRNEFWs+PLwAAAIBjYm9ypWNhbGdmc2hhMjU2Y3BhZE4AAAAAAAAAAAAAAAAAAGRoYXNoWCCt8Ka2Qx7xhg9tYkllxNre/WrdJJgoZgMvufarcMKWN2RuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBRmbGVuZ3RoGRaLAAACPmp1bWIAAAAnanVtZGMyY2wAEQAQgAAAqgA4m3EDYzJwYS5jbGFpbS52MgAAAAIPY2JvcqVjYWxnZnNoYTI1NmlzaWduYXR1cmV4TXNlbGYjanVtYmY9L2MycGEvdXJuOmMycGE6MGJjZDY0M2EtMmZiNy00NWUyLWIyNGEtMzg1MDJjZTg0Yzc1L2MycGEuc2lnbmF0dXJlamluc3RhbmNlSUR4LHhtcDppaWQ6NWYwZDE4YjUtMzIxOS00ODQwLTg3NzMtOGRlYWZmN2NmZTYxcmNyZWF0ZWRfYXNzZXJ0aW9uc4OiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIODklAj7iAii1VJ/UYOSFmLn0WhPkIfno7bMH17DOFMvomN1cmx4KnNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuYWN0aW9ucy52MmRoYXNoWCBtrISKLBIOrZNi7lfPpqHo7XHs5k6/i60sh1AuhjgRGaJjdXJseClzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmhhc2guZGF0YWRoYXNoWCBbdNNKzbU3vDMqQbotG0LHsl72sxRbwl+x6rOuhxbIyHRjbGFpbV9nZW5lcmF0b3JfaW5mb6NkbmFtZW9BbnRocm9waWMgRmlsZXNndmVyc2lvbmUxLjAuMGtzcGVjVmVyc2lvbmUyLjQuMAAAEDhqdW1iAAAAKGp1bWRjMmNzABEAEIAAAKoAOJtxA2MycGEuc2lnbmF0dXJlAAAAEAhjYm9y0oRZAhKiASYYIVkCCjCCAgYwggGNoAMCAQICFEDloAruwjnQvriD+gZCBT1nVRMAMAoGCCqGSM49BAMDMEkxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMS4wLAYDVQQDEyVBbnRocm9waWMgQ29udGVudCBDcmVkZW50aWFscyBSb290IENBMB4XDTI2MDgwNzE4NDM1NloXDTI4MDgwNjE5NDM1NlowRDEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxKTAnBgNVBAMTIEFudGhyb3BpYyBDbGF1ZGUgQ29udGVudCBTaWduaW5nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmHoKa8tQGAUU1TS9QqU5W0Tp2N3XsvlK7BfQt6YWKwEzd2R3/dzKPEUDdCjlLjp9fT+KFjRVnuZ9v0oXvTe3k6NYMFYwDgYDVR0PAQH/BAQDAgeAMBUGA1UdJQQOMAwGCisGAQQBg+heAgEwDAYDVR0TAQH/BAIwADAfBgNVHSMEGDAWgBTOUeIEgU5kWyP448TPmj6cwddcwjAKBggqhkjOPQQDAwNnADBkAjAxcx0UngF60stVjs5G4T2eiptsBk5mf9oCtfJPAUBl8qs/PEXa8+gk1/X5QJ2DVcYCMHBfXN31YapiSqYvlIWrDVDJKOvXMl+kkz37Wt0PBI8sw486Mq6JeOhT+lRR4b1HCaFjcGFkWQ2eAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Vitalum Dietetica">
+  <div class="header-brand">
+    <div class="name">Vitalum Dietética</div>
+    <div class="tagline">More than nutrition</div>
+  </div>
+  <div class="header-contact">
+    <a href="https://instagram.com/vitalumdietetica" target="_blank">Instagram: vitalumdietetica</a>
+    <a href="https://wa.me/5491126028412" target="_blank">WhatsApp: 11-2602-8412</a>
+  </div>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="buscador" placeholder="Buscar producto...">
+</div>
+<div class="cats" id="categorias"></div>
+<div id="alpha-bar" class="alpha-bar" style="display:none"></div>
+<div id="lista"><div class="spinner">Cargando catalogo...</div></div>
+
+<div class="site-footer">🌿 Vitalum Dietética · More than nutrition</div>
+
+<div class="cart-bar">
+  <div class="resumen"><b id="cart-count">0</b> prod · <b id="cart-total">$0</b></div>
+  <button id="btn-ver-carrito" disabled>Ver pedido</button>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-content">
+    <h2>Tu pedido</h2>
+    <div id="cart-items"></div>
+    <div class="total-row"><span>Total</span><span id="modal-total">$0</span></div>
+    <label for="input-nombre">Nombre y apellido</label>
+    <input type="text" id="input-nombre" placeholder="Ej: Juan Perez" autocomplete="name">
+    <div class="modal-actions">
+      <button class="btn-cancel" id="btn-cancelar">Seguir comprando</button>
+      <button class="btn-confirm" id="btn-confirmar">Enviar pedido</button>
+    </div>
+    <div class="msg" id="modal-msg"></div>
+  </div>
+</div>
+
+<script>
+var CATALOGO = [];
+var CARRITO = {};
+var CATEGORIA_ACTIVA = 'Todas';
+
+var CATEGORIA_ORDEN = [
+  'Todas',
+  'Especias y condimentos',
+  'Legumbres',
+  'Cereales, arroces y avenas',
+  'Harinas y almidones',
+  'Frutos secos y semillas',
+  'Frutas secas y deshidratadas',
+  'Chocolateria y golosinas',
+  'Endulzantes',
+  'Sales y leudantes',
+  'Coco y lacteos vegetales',
+  'Otros / varios'
+];
+
+var CATEGORIA_ICONOS = {
+  'Todas': '🌿',
+  'Especias y condimentos': '🌶️',
+  'Legumbres': '🫘',
+  'Cereales, arroces y avenas': '🌾',
+  'Harinas y almidones': '🫙',
+  'Frutos secos y semillas': '🥜',
+  'Frutas secas y deshidratadas': '🍇',
+  'Chocolateria y golosinas': '🍫',
+  'Endulzantes': '🍯',
+  'Sales y leudantes': '🧂',
+  'Coco y lacteos vegetales': '🥥',
+  'Otros / varios': '🌱'
+};
+
+function formatPrecio(n) {
+  return '$' + Math.round(n).toLocaleString('es-AR');
+}
+
+function cargarCatalogo() {
+  google.script.run
+    .withSuccessHandler(function(data){
+      CATALOGO = data;
+      construirCategorias();
+      renderLista();
+    })
+    .withFailureHandler(function(){
+      document.getElementById('lista').innerHTML = '<div class="empty">No se pudo cargar el catalogo. Recarga la pagina.</div>';
+    })
+    .obtenerCatalogo();
+}
+
+function construirCategorias() {
+  var presentes = {};
+  CATALOGO.forEach(function(p){ presentes[p.categoria] = true; });
+  var cats = CATEGORIA_ORDEN.filter(function(c){ return c === 'Todas' || presentes[c]; });
+  var cont = document.getElementById('categorias');
+  cont.innerHTML = '';
+  cats.forEach(function(c){
+    var chip = document.createElement('div');
+    chip.className = 'cat-chip' + (c === CATEGORIA_ACTIVA ? ' active' : '');
+    var icon = document.createElement('span');
+    icon.className = 'cat-icon';
+    icon.textContent = CATEGORIA_ICONOS[c] || '';
+    var label = document.createElement('span');
+    label.textContent = c;
+    chip.appendChild(icon);
+    chip.appendChild(label);
+    chip.addEventListener('click', function(){
+      CATEGORIA_ACTIVA = c;
+      construirCategorias();
+      renderLista();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+    cont.appendChild(chip);
+  });
+}
+
+function construirAlphaBar(filtrados) {
+  var bar = document.getElementById('alpha-bar');
+  var q = document.getElementById('buscador').value.trim();
+  if (q !== '') { bar.style.display = 'none'; return; }
+  var letrasPresentes = {};
+  filtrados.forEach(function(p){
+    var l = p.nombre.charAt(0).toUpperCase();
+    if (l >= 'A' && l <= 'Z') letrasPresentes[l] = true;
+  });
+  bar.innerHTML = '';
+  bar.style.display = 'flex';
+  for (var c = 65; c <= 90; c++) {
+    var letra = String.fromCharCode(c);
+    var btn = document.createElement('div');
+    btn.className = 'alpha-btn' + (letrasPresentes[letra] ? '' : ' disabled');
+    btn.textContent = letra;
+    if (letrasPresentes[letra]) {
+      btn.addEventListener('click', (function(l){
+        return function(){
+          var sec = document.getElementById('alpha-sec-' + l);
+          if (!sec) return;
+          var header = document.querySelector('header');
+          var searchBar = document.querySelector('.search-bar');
+          var cats = document.querySelector('.cats');
+          var offset = 0;
+          if (header) offset += header.offsetHeight;
+          if (searchBar) offset += searchBar.offsetHeight;
+          if (cats) offset += cats.offsetHeight;
+          offset += -4;
+          var top = sec.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({top: top, behavior: 'smooth'});
+        };
+      })(letra));
+    }
+    bar.appendChild(btn);
+  }
+}
+
+function renderLista() {
+  var q = document.getElementById('buscador').value.trim().toUpperCase();
+  var cont = document.getElementById('lista');
+  var filtrados = CATALOGO.filter(function(p){
+    var okCat = (CATEGORIA_ACTIVA === 'Todas' || p.categoria === CATEGORIA_ACTIVA);
+    var okQ = (q === '' || p.nombre.toUpperCase().indexOf(q) !== -1);
+    return okCat && okQ;
+  });
+  if (!filtrados.length) {
+    document.getElementById('alpha-bar').style.display = 'none';
+    cont.innerHTML = '<div class="empty">No encontre productos con esa busqueda.</div>';
+    return;
+  }
+  construirAlphaBar(filtrados);
+  cont.innerHTML = '';
+  var letraActual = '';
+  filtrados.forEach(function(p){
+    var l = q === '' ? p.nombre.charAt(0).toUpperCase() : '';
+    if (q === '' && l !== letraActual && l >= 'A' && l <= 'Z') {
+      letraActual = l;
+      var sec = document.createElement('div');
+      sec.className = 'alpha-section';
+      sec.id = 'alpha-sec-' + l;
+      sec.textContent = l;
+      cont.appendChild(sec);
+    }
+    var cant = CARRITO[p.codigo] ? CARRITO[p.codigo].cantidad : 0;
+    var div = document.createElement('div');
+    div.className = 'producto';
+
+    var info = document.createElement('div');
+    info.className = 'info';
+    var nom = document.createElement('div');
+    nom.className = 'nombre';
+    nom.textContent = p.nombre;
+    var prec = document.createElement('div');
+    prec.className = 'precio';
+    prec.textContent = formatPrecio(p.precio);
+    info.appendChild(nom);
+    info.appendChild(prec);
+    div.appendChild(info);
+
+    if (cant > 0) {
+      var qb = document.createElement('div');
+      qb.className = 'qty-box';
+      var bm = document.createElement('button');
+      bm.textContent = '-';
+      bm.addEventListener('click', (function(c){ return function(){ cambiarCantidad(c,-1); }; })(p.codigo));
+      var sp = document.createElement('span');
+      sp.textContent = cant;
+      var bp = document.createElement('button');
+      bp.textContent = '+';
+      bp.addEventListener('click', (function(c){ return function(){ cambiarCantidad(c,1); }; })(p.codigo));
+      qb.appendChild(bm); qb.appendChild(sp); qb.appendChild(bp);
+      div.appendChild(qb);
+    } else {
+      var ab = document.createElement('button');
+      ab.className = 'add-btn';
+      ab.textContent = 'Agregar';
+      ab.addEventListener('click', (function(c){ return function(){ cambiarCantidad(c,1); }; })(p.codigo));
+      div.appendChild(ab);
+    }
+    cont.appendChild(div);
+  });
+}
+
+function cambiarCantidad(codigo, delta) {
+  var p = null;
+  for (var i=0; i<CATALOGO.length; i++) { if (CATALOGO[i].codigo===codigo){p=CATALOGO[i];break;} }
+  if (!p) return;
+  if (!CARRITO[codigo]) CARRITO[codigo] = {producto:p.nombre, precio:p.precio, cantidad:0};
+  CARRITO[codigo].cantidad += delta;
+  if (CARRITO[codigo].cantidad <= 0) delete CARRITO[codigo];
+  renderLista();
+  actualizarBarraCarrito();
+}
+
+function actualizarBarraCarrito() {
+  var count=0, total=0;
+  Object.keys(CARRITO).forEach(function(k){
+    count += CARRITO[k].cantidad;
+    total += CARRITO[k].cantidad * CARRITO[k].precio;
+  });
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-total').textContent = formatPrecio(total);
+  document.getElementById('btn-ver-carrito').disabled = (count===0);
+}
+
+function renderModalCarrito() {
+  var cont = document.getElementById('cart-items');
+  cont.innerHTML = '';
+  var total = 0;
+  Object.keys(CARRITO).forEach(function(k){
+    var it = CARRITO[k];
+    total += it.precio * it.cantidad;
+    var div = document.createElement('div');
+    div.className = 'cart-item';
+    var s1 = document.createElement('span');
+    s1.textContent = it.producto + ' x' + it.cantidad;
+    var s2 = document.createElement('span');
+    s2.textContent = formatPrecio(it.precio * it.cantidad) + ' ';
+    var rm = document.createElement('span');
+    rm.className = 'rm';
+    rm.textContent = 'quitar';
+    rm.addEventListener('click', (function(c){ return function(){ quitarDelCarrito(c); }; })(k));
+    s2.appendChild(rm);
+    div.appendChild(s1); div.appendChild(s2);
+    cont.appendChild(div);
+  });
+  document.getElementById('modal-total').textContent = formatPrecio(total);
+}
+
+function quitarDelCarrito(codigo) {
+  delete CARRITO[codigo];
+  renderModalCarrito();
+  renderLista();
+  actualizarBarraCarrito();
+  if (!Object.keys(CARRITO).length) cerrarModal();
+}
+
+function abrirModal() {
+  renderModalCarrito();
+  document.getElementById('modal-overlay').classList.add('show');
+  document.getElementById('modal-msg').textContent = '';
+  document.getElementById('btn-confirmar').disabled = false;
+  // Focus nombre para que Enter funcione inmediatamente
+  setTimeout(function(){ document.getElementById('input-nombre').focus(); }, 150);
+}
+function cerrarModal() {
+  document.getElementById('modal-overlay').classList.remove('show');
+}
+
+function confirmarPedido() {
+  var nombre = document.getElementById('input-nombre').value.trim();
+  var msg = document.getElementById('modal-msg');
+  if (!nombre) { msg.textContent = 'Escribi tu nombre y apellido.'; msg.className='msg error'; return; }
+  if (!Object.keys(CARRITO).length) { msg.textContent = 'Tu carrito esta vacio.'; msg.className='msg error'; return; }
+
+  var carritoArr = Object.keys(CARRITO).map(function(k){
+    return {codigo:k, cantidad:CARRITO[k].cantidad};
+  });
+  document.getElementById('btn-confirmar').disabled = true;
+  msg.textContent = 'Enviando pedido...';
+  msg.className = 'msg';
+
+  google.script.run
+    .withSuccessHandler(function(resp){
+      if (resp.ok) {
+        var totalFinal = 0;
+        Object.keys(CARRITO).forEach(function(k){ totalFinal += CARRITO[k].precio * CARRITO[k].cantidad; });
+        var nombreCliente = nombre;
+
+        // Variables para el PDF — capturadas del response del servidor
+        var pdfMesNombre    = resp.mesNombre    || '';
+        var pdfIdentificador = resp.identificador || '';
+        var pdfNumeroPedido  = resp.numeroPedido  || '';
+        var pdfCliente       = nombreCliente;
+        var pdfFechaStr      = resp.fechaStr      || '';
+        var pdfItems         = resp.items         || [];
+        var pdfTotal         = resp.total         || totalFinal;
+
+        // Pantalla de confirmacion con opcion de hacer otro pedido
+        var mc = document.getElementById('modal-content');
+        mc.innerHTML = '';
+        var wrap = document.createElement('div');
+        wrap.className = 'gracias';
+        var h2 = document.createElement('h2');
+        h2.textContent = 'Pedido enviado 🌿';
+        var numDiv = document.createElement('div');
+        numDiv.className = 'pedido-num';
+        numDiv.textContent = resp.numeroPedido || '';
+        var inst = document.createElement('div');
+        inst.className = 'instruccion';
+        inst.textContent = 'Guarda este numero como referencia.';
+        var p1 = document.createElement('p');
+        p1.textContent = 'Gracias ' + nombreCliente + ', recibimos tu pedido por ' + formatPrecio(totalFinal) + '.';
+        var p2 = document.createElement('p');
+        p2.textContent = 'Te confirmamos por WhatsApp a la brevedad.';
+        var btnOtro = document.createElement('button');
+        btnOtro.className = 'btn-otro';
+        btnOtro.textContent = 'Hacer otro pedido';
+        btnOtro.addEventListener('click', function(){
+          CARRITO = {};
+          renderLista();
+          actualizarBarraCarrito();
+          cerrarModal();
+          // Restaurar el modal para la proxima vez
+          setTimeout(function(){
+            var mc2 = document.getElementById('modal-content');
+            mc2.innerHTML = '<h2>Tu pedido</h2><div id="cart-items"></div>'
+              + '<div class="total-row"><span>Total</span><span id="modal-total">$0</span></div>'
+              + '<label for="input-nombre">Nombre y apellido</label>'
+              + '<input type="text" id="input-nombre" placeholder="Ej: Juan Perez" autocomplete="name">'
+              + '<div class="modal-actions">'
+              + '<button class="btn-cancel" id="btn-cancelar">Seguir comprando</button>'
+              + '<button class="btn-confirm" id="btn-confirmar">Enviar pedido</button>'
+              + '</div><div class="msg" id="modal-msg"></div>';
+            document.getElementById('btn-cancelar').addEventListener('click', cerrarModal);
+            document.getElementById('btn-confirmar').addEventListener('click', confirmarPedido);
+            document.getElementById('input-nombre').addEventListener('keydown', function(e){
+              if (e.key==='Enter'){ e.preventDefault(); confirmarPedido(); }
+            });
+          }, 300);
+        });
+        // Boton descargar PDF (client-side jsPDF)
+        var btnPdf = document.createElement('button');
+        btnPdf.className = 'btn-pdf';
+        btnPdf.textContent = 'Descargar comprobante PDF';
+        btnPdf.addEventListener('click', function(){
+          btnPdf.disabled = true;
+          btnPdf.textContent = 'Generando PDF...';
+          google.script.run
+            .withSuccessHandler(function(pdfResp){
+              if (pdfResp.ok) {
+                var link = document.createElement('a');
+                link.href = 'data:application/pdf;base64,' + pdfResp.pdfBase64;
+                link.download = 'Comprobante-' + (pdfNumeroPedido || 'Vitalum') + '.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                btnPdf.textContent = 'Comprobante descargado';
+              } else {
+                btnPdf.textContent = pdfResp.error || 'Error al generar PDF';
+                btnPdf.disabled = false;
+              }
+            })
+            .withFailureHandler(function(){
+              btnPdf.textContent = 'Error de conexion';
+              btnPdf.disabled = false;
+            })
+            .descargarComprobante({
+              mesNombre:     pdfMesNombre,
+              identificador: pdfIdentificador,
+              numeroPedido:  pdfNumeroPedido,
+              clienteNombre: pdfCliente,
+              fechaStr:      pdfFechaStr,
+              items:         pdfItems,
+              total:         pdfTotal
+            });
+        });
+
+        wrap.appendChild(h2);
+        wrap.appendChild(numDiv);
+        wrap.appendChild(inst);
+        wrap.appendChild(p1);
+        wrap.appendChild(p2);
+        wrap.appendChild(btnPdf);
+
+        // Botón WhatsApp
+        var btnWA = document.createElement('a');
+        btnWA.href = 'https://wa.me/5491126028412?text=' + encodeURIComponent('Hola, acabo de realizar el pedido ' + pdfNumeroPedido + ' por la página web. Quedo a la espera de su confirmación.');
+        btnWA.target = '_blank';
+        btnWA.style.cssText = 'display:block;margin-top:10px;background:#25D366;color:#fff;padding:11px 24px;border-radius:8px;font-weight:700;font-size:13px;text-decoration:none;text-align:center;width:100%;box-sizing:border-box;';
+        btnWA.textContent = 'Avisanos por WhatsApp';
+        wrap.appendChild(btnWA);
+
+        wrap.appendChild(btnOtro);
+        mc.appendChild(wrap);
+        CARRITO = {};
+        renderLista();
+        actualizarBarraCarrito();
+      } else {
+        msg.textContent = resp.error || 'No se pudo enviar el pedido.';
+        msg.className = 'msg error';
+        document.getElementById('btn-confirmar').disabled = false;
+      }
+    })
+    .withFailureHandler(function(){
+      document.getElementById('modal-msg').textContent = 'Error de conexion. Proba de nuevo.';
+      document.getElementById('modal-msg').className = 'msg error';
+      document.getElementById('btn-confirmar').disabled = false;
+    })
+    .enviarPedido({cliente: nombre, carrito: carritoArr});
+}
+
+// Enter para enviar — celular y computadora
+document.getElementById('input-nombre').addEventListener('keydown', function(e){
+  if (e.key==='Enter'){ e.preventDefault(); confirmarPedido(); }
+});
+
+document.getElementById('buscador').addEventListener('input', renderLista);
+document.getElementById('btn-ver-carrito').addEventListener('click', abrirModal);
+document.getElementById('btn-cancelar').addEventListener('click', cerrarModal);
+document.getElementById('btn-confirmar').addEventListener('click', confirmarPedido);
+
+
+
+cargarCatalogo();
+</script>
+</body>
+</html>
