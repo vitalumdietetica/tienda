@@ -1185,7 +1185,7 @@ function anotarBusq(t, firme) {
   clearTimeout(busqReloj);
   if (/@/.test(t)) return false;   // un mail, tampoco
   t = t.toLowerCase().replace(/[^a-z0-9áéíóúüñ ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
-  if (t.length < 2 || /\d{6}/.test(t.replace(/ /g, ''))) return false;   // los números largos (un teléfono) no se anotan
+  if (t.length < 2 || /\d{6}/.test(t.replace(/\b0+\b/g, '').replace(/ /g, ''))) return false;   // los números largos (un teléfono) no se anotan
   const a = BUSQ.get(busqAct), b = BUSQ.get(t) || {}, r = V.hallar(t);
   if (a && a !== b && t.startsWith(busqAct) && !a.f && !a.e) BUSQ.delete(busqAct);   // hizo una pausa y siguió escribiendo
   b.n = r.ok ? r.l.length : 0; b.f = b.f || firme;
