@@ -425,24 +425,25 @@ var CONFIG = {
    Cada presentación: [código, etiqueta, precio, precio por kilo o litro, % de ahorro, oferta]. */
 var V = (function () {
   'use strict';
-  /* De más a menos vendida, del 1/6 al 16/12/2026. Qué producto va en cada una: POR_NOMBRE, en el cargador del catálogo. */
+  /* Por orden alfabético (decisión de Vitalum, 22/12/2026). El 1 marca las menos vendidas del 1/6 al 16/12/2026: en la computadora van
+     en "Más", porque las 13 no entran en la fila del menú. Qué producto va en cada una: POR_NOMBRE, en el cargador del catálogo. */
   var CATS = [
-    ['mixes', 'Mixes de frutos secos', 'Mixes'],
-    ['frutos-secos', 'Frutos secos', 'Frutos secos'],
-    ['cereales', 'Cereales, arroces y avenas', 'Cereales'],
-    ['frutas-secas', 'Frutas secas y deshidratadas', 'Frutas secas'],
     ['otros', 'Almacén', 'Almacén'],
+    ['cereales', 'Cereales, arroces y avenas', 'Cereales'],
+    ['chocolateria', 'Chocolatería y golosinas', 'Chocolatería', 1],
+    ['coco', 'Coco y lácteos', 'Coco y lácteos', 1],
+    ['endulzantes', 'Endulzantes y untables', 'Endulzantes y untables', 1],
     ['especias', 'Especias y condimentos', 'Especias'],
-    ['semillas', 'Semillas', 'Semillas'],
+    ['frutas-secas', 'Frutas secas y deshidratadas', 'Frutas secas'],
+    ['frutos-secos', 'Frutos secos', 'Frutos secos'],
     ['harinas', 'Harinas y almidones', 'Harinas'],
+    ['legumbres', 'Legumbres', 'Legumbres', 1],
+    ['mixes', 'Mixes de frutos secos', 'Mixes'],
     ['sales', 'Sales y leudantes', 'Sales'],
-    ['legumbres', 'Legumbres', 'Legumbres'],
-    ['endulzantes', 'Endulzantes y untables', 'Endulzantes y untables'],
-    ['chocolateria', 'Chocolatería y golosinas', 'Chocolatería'],
-    ['coco', 'Coco y lácteos', 'Coco y lácteos']
+    ['semillas', 'Semillas', 'Semillas']
   ];
   var CAT = {};
-  CATS.forEach(function (c) { CAT[c[0]] = { id: c[0], nombre: c[1], corto: c[2], n: 0 }; });
+  CATS.forEach(function (c) { CAT[c[0]] = { id: c[0], nombre: c[1], corto: c[2], mas: !!c[3], n: 0 }; });
 
   function normal(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
   function esc(s) {
@@ -517,10 +518,13 @@ var V = (function () {
   ('sin natural organico organica integral premium polvo grano entero entera molido molida pelado pelada tostado tostada salado salada dulce ' +
     'negro negra blanco blanca rojo roja verde amarillo fino fina grueso gruesa puro pura extra light clasico seleccion cascara carozo hoja rama cubos escamas').split(' ')
     .forEach(function (w) { formas(sonido(w)).forEach(function (f) { DEBILES[f] = 1; }); });
+  /* Palabras que no cambian el producto: si con ellas no aparece nada, se busca sin ellas ("cúrcuma en polvo" es la cúrcuma) */
+  var SOBRAN = {};
+  'polvo molido molida andina comun clasico clasica'.split(' ').forEach(function (w) { SOBRAN[sonido(w)] = 1; });
   /* Otros nombres de lo que hay en la lista. Con coma, varias opciones, en ese orden. */
   var OTROS_NOMBRES = {
     cacahuate: 'maní', cacahuete: 'maní', cayú: 'cajú', cashew: 'cajú', cashú: 'cajú', acajú: 'cajú', anacardo: 'castañas de cajú', marañón: 'castañas de cajú', pecana: 'nuez pecán', 'nuez de brasil': 'castañas de para',
-    'manteca de maní': 'pasta de maní', 'mantequilla de maní': 'pasta de maní', 'crema de maní': 'pasta de maní', untable: 'pasta de maní, miel pura',
+    'manteca de maní': 'pasta de maní', 'mantequilla de maní': 'pasta de maní', 'crema de maní': 'pasta de maní', untable: 'pasta de maní, miel pura', 'miel de abejas': 'miel pura', 'canela en polvo': 'canela molida', 'pimienta en polvo': 'pimienta blanca molida, pimienta negra molida', 'ají triturado': 'ají molido', 'ají picado': 'ají molido',
     pipas: 'semilla de girasol, semilla zapallo', calabaza: 'zapallo', linaza: 'semilla de lino', ajonjolí: 'sésamo', quinua: 'quinoa', soya: 'soja',
     'carne de soja': 'soja texturizada', 'carne vegetal': 'soja texturizada', 'proteína de soja': 'soja texturizada', 'soja en grano': 'porotos de soja', 'nueces peladas': 'nuez mariposa, nuez cuartos, nuez cuartillo', lentejas: 'lentejas nacional, lentejón',
     maizena: 'almidón de maíz', maicena: 'almidón de maíz', 'fécula de maíz': 'almidón de maíz', 'almidón de mandioca': 'fécula de mandioca', tapioca: 'fécula de mandioca', polenta: 'harina de maíz',
@@ -576,7 +580,7 @@ var V = (function () {
   var OPCIONAL = {};
   'con seco seca deshidratado deshidratada natural granel suelto suelta fraccionado fraccionada'.split(' ').forEach(function (w) { OPCIONAL[sonido(w)] = 1; });
   function opcional(t, ts) {
-    return ts.length > 1 && (t.f.some(function (f) { return OPCIONAL[f]; }) || /^\d*[1-9]\d*$/.test(t.t) || t.s.length < 2 || (t.s.length < 3 && t === ts[ts.length - 1]));
+    return ts.length > 1 && (t.f.some(function (f) { return OPCIONAL[f]; }) || /^\d*[1-9]\d*$/.test(t.t) || (t.s.length < 2 && !/^0+$/.test(t.t)) || (t.s.length < 3 && t.s !== '0' && t === ts[ts.length - 1]));   // harina 000 y 0000 no son la integral
   }
   function puntos(p, ts, conCat, texto) {
     var tot = 0;
@@ -665,6 +669,7 @@ var V = (function () {
     var l = encontrar(ts, q), junto = sonido(q);
     if (!l.length && junto.length > 4) l = PRODS.filter(function (p) { return p.clave.indexOf(junto) === 0; });   // "chimi churri"
     if (!l.length) { ts = ts.map(corregida); l = encontrar(ts, q); }
+    if (!l.length) { var sin = ts.filter(function (t) { return !SOBRAN[t.s]; }); if (sin.length && sin.length < ts.length) l = encontrar(sin, q); }
     return l.length ? { l: l, ok: true } : { l: parecidos(ts), ok: false };
   }
   function buscar(q) { return hallar(q).l; }
@@ -841,9 +846,9 @@ function mostrar(id) { toast.classList.remove('ver'); $('#' + id).classList.add(
 function cerrarTodo() { $$('.velo').forEach(v => v.classList.remove('ver')); document.body.style.overflow = ''; tp = null; }
 
 /* Menú de escritorio (de la 4), hoja de categorías del celular (de la 5) */
-const MENU = CATS.length > 10 ? 9 : CATS.length;   // las que no entran en la fila van en "Más"
-$('#menu').innerHTML = '<li><a href="#todos">Todos</a></li>' + CATS.slice(0, MENU).map(c => `<li><a href="#cat-${c.id}">${E(c.corto)}</a><div class="mega">${P.filter(p => p.cat === c.id).slice(0, 10).map(p => `<a href="#p-${p.slug}">${E(p.nombre)}</a>`).join('')}<a class="vt" href="#cat-${c.id}">Ver todo en ${E(c.corto.toLowerCase())} (${c.n})</a></div></li>`).join('')
-  + (CATS.length > MENU ? `<li><a href="#todos">Más</a><div class="mega">${CATS.slice(MENU).map(c => `<a href="#cat-${c.id}">${E(c.corto)} (${c.n})</a>`).join('')}</div></li>` : '')
+const EN_MAS = CATS.filter(c => c.mas);
+$('#menu').innerHTML = '<li><a href="#todos">Todos</a></li>' + CATS.filter(c => !c.mas).map(c => `<li><a href="#cat-${c.id}">${E(c.corto)}</a><div class="mega">${P.filter(p => p.cat === c.id).slice(0, 10).map(p => `<a href="#p-${p.slug}">${E(p.nombre)}</a>`).join('')}<a class="vt" href="#cat-${c.id}">Ver todo en ${E(c.corto.toLowerCase())} (${c.n})</a></div></li>`).join('')
+  + (EN_MAS.length ? `<li><a href="#todos">Más</a><div class="mega">${EN_MAS.map(c => `<a href="#cat-${c.id}">${E(c.corto)} (${c.n})</a>`).join('')}</div></li>` : '')
   + (COMBOS.length ? `<li><a href="#combos">Combos</a></li>` : '') + (OFERTAS.length ? `<li><a class="ofm" href="#ofertas">Ofertas</a></li>` : '');
 /* Cada menú desplegable se corre lo justo para no salirse de la pantalla */
 function ubicarMega(li) {
