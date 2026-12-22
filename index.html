@@ -628,7 +628,7 @@ var T = (function () {
   /* Producto cuya foto representa a cada categoría */
   var REP = { 'frutos-secos': 'Almendras', cereales: 'Granola energética', especias: 'Cúrcuma', 'frutas-secas': 'Arándanos rojos cranberry',
     chocolateria: 'Chips chocolate negro Mapsa', legumbres: 'Lentejas nacional', harinas: 'Harina de almendras', sales: 'Sal del Himalaya fina',
-    endulzantes: 'Azúcar mascabo premium', coco: 'Coco rallado high fat premium', otros: 'Yerba mate Alhild' };
+    endulzantes: 'Miel pura 100%', coco: 'Coco rallado high fat premium', otros: 'Aceite de oliva extra premium blend' };
   function queLleva(p) { return QUE_LLEVA[p.nombre] || p.trae || ''; }
   function rep(c) { return por(REP[c] || '') || P.filter(function (p) { return p.cat === c; })[0]; }
 
