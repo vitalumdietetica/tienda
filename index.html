@@ -251,6 +251,8 @@ section.sec{padding-block:clamp(24px,3.4vw,40px)}
 .datos details{border-bottom:1px solid var(--linea)}
 .datos summary{padding:13px 2px;font-weight:700;cursor:pointer}
 .datos div{padding:0 2px 14px;color:var(--tinta2)}
+.datos p{margin:0 0 8px}
+.datos p:last-child{margin:0}
 /* hojas (de la 5): tamaños y categorías */
 .velo{position:fixed;inset:0;z-index:50;background:#1c2a2288;display:none;align-items:flex-end;justify-content:center}
 .velo.ver{display:flex}
@@ -608,6 +610,16 @@ var T = (function () {
     'Mix económico': 'Almendras, nueces, maní, pasas de uva y semillas de girasol.',
     'Mix premium con banana y avellana': 'Almendras, nueces, castañas de cajú, nuez pecán, avellanas, pasas de uva, maní sin sal y banana chips.'
   };
+  /* Descripción de los productos de marca, por slug: datos de la etiqueta y de la página del fabricante.
+     Pasta de maní Entrenuts 370 g (22/12/2026): entrenuts.com.ar/es/productos/pasta-de-mani-natural */
+  var DESCRIPCION = {
+    'pasta-de-mani-natural-entrenuts': [
+      'Hecha solo con maní: sin azúcar agregada, sin aceite de palma y sin conservantes. Sin gluten y vegana, según su etiqueta. Frasco de 370 g.',
+      'Va bien en tostadas, frutas, yogur, licuados y repostería.',
+      'Es normal que el aceite del maní se separe: mezclala antes de usarla. No necesita heladera; guardala en un lugar fresco y seco.'
+    ]
+  };
+  function descripcion(p) { return DESCRIPCION[p.slug] || []; }
   /* Producto cuya foto representa a cada categoría */
   var REP = { 'frutos-secos': 'Almendras', cereales: 'Granola energética', especias: 'Cúrcuma', 'frutas-secas': 'Arándanos rojos cranberry',
     chocolateria: 'Chips chocolate negro Mapsa', legumbres: 'Lentejas nacional', harinas: 'Harina de almendras', sales: 'Sal del Himalaya fina',
@@ -636,7 +648,7 @@ var T = (function () {
     try { localStorage.setItem(clave + '-ultimo', JSON.stringify({ num: num, items: items.map(function (i) { return { cod: i.cod, q: i.q }; }) })); } catch (e) {}
   }
 
-  return { PS: PS, queLleva: queLleva, rep: rep, varios: varios, MIXES: MIXES, COMBOS: COMBOS, OFERTAS: OFERTAS,
+  return { PS: PS, queLleva: queLleva, descripcion: descripcion, rep: rep, varios: varios, MIXES: MIXES, COMBOS: COMBOS, OFERTAS: OFERTAS,
     WA: WA, WA_URL: WA_URL, aviso: aviso, ultimo: ultimo, guardarUltimo: guardarUltimo };
 })();
 </script>
@@ -789,7 +801,7 @@ let fp = null;
 function enPedHTML(p) { const n = enPed(p); return n ? `✓ Tenés ${n} en tu pedido · <a href="#pedido">Ver pedido</a>` : ''; }
 function producto(p) {
   fp = p;
-  const c = V.CAT[p.cat], lleva = T.queLleva(p), l = V.precioLista(p);
+  const c = V.CAT[p.cat], lleva = T.queLleva(p), desc = T.descripcion(p), l = V.precioLista(p);
   const mismos = P.filter(o => o.cat === p.cat && o !== p), i = Math.max(0, mismos.findIndex(o => o.nombre > p.nombre));
   const rel = mismos.slice(i).concat(mismos.slice(0, i)).slice(0, 10);
   return `<div class="w"><div class="migas"><a href="#inicio">Inicio</a> / <a href="#cat-${c.id}">${E(c.corto)}</a> / ${E(p.nombre)}</div>
@@ -799,7 +811,7 @@ function producto(p) {
     <div><p class="lb">${p.todas.length > 1 ? 'Elegí tamaño y cantidad' : 'Presentación'}</p><div id="tamsP">${filasTam(p)}</div></div>
     <p class="enP" id="enP">${enPedHTML(p)}</p>
     <a class="wa-link" href="${T.WA_URL}?text=${encodeURIComponent('Hola, quiero consultar por ' + p.nombre)}">Consultar por WhatsApp</a>
-    <div class="datos">${lleva ? `<details open><summary>Qué lleva</summary><div>${E(lleva)}</div></details>` : ''}<details${lleva ? '' : ' open'}><summary>Cómo comprar</summary><div>Agregá los productos y enviá el pedido con tu nombre y tu WhatsApp. No pagás por adelantado: cuando tu pedido está armado, te escribimos para confirmar el total, el pago y el envío o el punto de encuentro.</div></details></div>
+    <div class="datos">${desc.length ? `<details open><summary>Descripción</summary><div>${desc.map(t => `<p>${E(t)}</p>`).join('')}</div></details>` : ''}${lleva ? `<details open><summary>Qué lleva</summary><div>${E(lleva)}</div></details>` : ''}<details${lleva || desc.length ? '' : ' open'}><summary>Cómo comprar</summary><div>Agregá los productos y enviá el pedido con tu nombre y tu WhatsApp. No pagás por adelantado: cuando tu pedido está armado, te escribimos para confirmar el total, el pago y el envío o el punto de encuentro.</div></details></div>
   </div></div></div>
   ${fila('También te puede interesar', rel, '#cat-' + c.id)}`;
 }
@@ -1152,7 +1164,7 @@ var Nucleo = (function () {
     PERU: 'Perú', BRAZIL: 'Brasil', HIMALAYA: 'Himalaya', WILLIAMS: 'Williams',
     CAROLINA: 'Carolina', KOSHIHIKARI: 'Koshihikari', CARNAROLI: 'Carnaroli',
     MAIZENA: 'Maizena', AJINOMOTO: 'Ajinomoto', AGUILA: 'Águila', ROCKLETS: 'Rocklets',
-    MAPSA: 'Mapsa', ALHILD: 'Alhild', ARROYOS: 'Arroyos', IRAN: 'Irán',
+    MAPSA: 'Mapsa', ALHILD: 'Alhild', ENTRENUTS: 'Entrenuts', SAKANASHI: 'Sakanashi', KROCANTI: 'Krocanti', ARROYOS: 'Arroyos', IRAN: 'Irán',
     FR: 'FR', ATM: 'ATM', AA: 'AA', PNO: 'PNO', TACC: 'TACC'
   };
 
