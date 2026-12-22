@@ -63,7 +63,7 @@ header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid 
 .sug a:hover,.sug a:focus{background:var(--salvia);outline:0}
 .sug img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--crema)}
 .sug small{color:var(--tinta2);font-size:13px;white-space:nowrap}
-.sug .todos{display:block;text-align:center;font-weight:700;color:var(--hoja);padding:12px;border-top:1px solid var(--linea)}
+.sug .todos,.sug .preg{display:block;text-align:center;font-weight:700;color:var(--hoja);padding:12px;border-top:1px solid var(--linea)}
 .sug .sin{display:block;padding:14px;color:var(--tinta2)}
 .ico{grid-area:ico;display:flex;gap:8px;align-items:center}
 .carroB{position:relative;display:flex;align-items:center;gap:8px;height:46px;border-radius:23px;border:1.5px solid var(--linea);background:#fff;padding:0 16px 0 12px;font-weight:700;color:var(--bosque)}
@@ -80,8 +80,8 @@ nav.menu>div>ul>li>a:hover,nav.menu>div>ul>li>a[aria-current=page]{color:var(--h
 nav.menu .ofm{color:#A0522D}
 @media(max-width:1179px){nav.menu>div>ul>li>a{padding:11px 6px;font-size:13.5px}}
 @media(max-width:999px){nav.menu>div>ul>li>a{padding:11px 4px;font-size:13px}}  /* con "Todos" entran las 13 opciones en una fila desde 900 px */
-.mega{position:absolute;left:50%;transform:translateX(-50%);top:100%;background:#fff;border:1px solid var(--linea);border-radius:0 0 14px 14px;box-shadow:0 16px 32px #0001;padding:16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;width:min(560px,90vw);z-index:5;visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .2s;}
-nav.menu li:hover>.mega,nav.menu li:focus-within>.mega{visibility:visible;opacity:1;transition-delay:.1s,.1s}
+.mega{position:absolute;left:50%;transform:translateX(-50%) scale(0);top:100%;background:#fff;border:1px solid var(--linea);border-radius:0 0 14px 14px;box-shadow:0 16px 32px #0001;padding:16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;width:min(560px,90vw);z-index:5;visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .2s;}
+nav.menu li:hover>.mega,nav.menu li:focus-within>.mega{visibility:visible;opacity:1;transform:translateX(-50%);transition-delay:.1s,.1s}  /* cerrado, scale(0): no ensancha la página entre 900 y 1200 px */
 #menu li.cerrar>.mega{visibility:hidden;opacity:0;transition:none}
 .mega a{font-size:14px;text-decoration:none;padding:4px 0;color:var(--tinta2)}
 .mega a:hover{color:var(--hoja)}
@@ -221,6 +221,7 @@ section.sec{padding-block:clamp(24px,3.4vw,40px)}
 .nada{color:var(--tinta2);font-size:15px;margin:4px 0 12px}
 .vacio{background:var(--fondo);border-radius:16px;padding:24px;text-align:center;color:var(--tinta2)}
 .vacio a{color:var(--hoja);font-weight:700}
+.grilla+.vacio{margin-top:18px}
 /* página de producto (de la 4) con los tamaños de la 5 */
 .pdp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start;padding-bottom:28px}
 .galeria{position:sticky;top:calc(var(--hh) + 16px)}
@@ -393,7 +394,7 @@ body.con-bar .aviso-cat{bottom:calc(134px + env(safe-area-inset-bottom))}
   <div class="w">
     <div><div class="lg">Vitalum</div><p>Dietética. Frutos secos, semillas, cereales, especias y harinas, fraccionados.</p></div>
     <div><h4>Contacto</h4><p>WhatsApp 11 2602-8412</p><p>vitalumdietetica@gmail.com</p><p>Instagram vitalumdietetica</p></div>
-    <div><h4>Comprar</h4><a href="#todos">Todos los productos</a><a href="#mixes">Mixes</a><a href="#combos">Combos</a><a href="#ofertas">Ofertas</a><a href="#cat-frutos-secos">Frutos secos</a><a href="#cat-especias">Especias</a></div>
+    <div><h4>Comprar</h4><a href="#todos">Todos los productos</a><a href="#cat-mixes">Mixes</a><a href="#combos">Combos</a><a href="#ofertas">Ofertas</a><a href="#cat-frutos-secos">Frutos secos</a><a href="#cat-semillas">Semillas</a></div>
     <div><h4>Ayuda</h4><a href="#como-comprar">Cómo comprar</a><a href="#envios">Envíos y punto de encuentro</a><a href="#pagos">Medios de pago</a><a href="#cambios">Cambios y devoluciones</a><a href="#arrepentimiento">Botón de arrepentimiento</a></div>
   </div>
   <div class="legal">Vitalum Dietética · Las imágenes de producto son ilustrativas</div>
@@ -424,18 +425,21 @@ var CONFIG = {
    Cada presentación: [código, etiqueta, precio, precio por kilo o litro, % de ahorro, oferta]. */
 var V = (function () {
   'use strict';
+  /* De más a menos vendida, del 1/6 al 16/12/2026. Qué producto va en cada una: POR_NOMBRE, en el cargador del catálogo. */
   var CATS = [
-    ['frutos-secos', 'Frutos secos y semillas', 'Frutos secos'],
+    ['mixes', 'Mixes de frutos secos', 'Mixes'],
+    ['frutos-secos', 'Frutos secos', 'Frutos secos'],
     ['cereales', 'Cereales, arroces y avenas', 'Cereales'],
-    ['especias', 'Especias y condimentos', 'Especias'],
     ['frutas-secas', 'Frutas secas y deshidratadas', 'Frutas secas'],
-    ['chocolateria', 'Chocolatería y golosinas', 'Chocolatería'],
-    ['legumbres', 'Legumbres', 'Legumbres'],
+    ['otros', 'Almacén', 'Almacén'],
+    ['especias', 'Especias y condimentos', 'Especias'],
+    ['semillas', 'Semillas', 'Semillas'],
     ['harinas', 'Harinas y almidones', 'Harinas'],
     ['sales', 'Sales y leudantes', 'Sales'],
-    ['endulzantes', 'Endulzantes', 'Endulzantes'],
-    ['coco', 'Coco y lácteos vegetales', 'Coco y lácteos'],
-    ['otros', 'Otros', 'Otros']
+    ['legumbres', 'Legumbres', 'Legumbres'],
+    ['endulzantes', 'Endulzantes y untables', 'Endulzantes y untables'],
+    ['chocolateria', 'Chocolatería y golosinas', 'Chocolatería'],
+    ['coco', 'Coco y lácteos', 'Coco y lácteos']
   ];
   var CAT = {};
   CATS.forEach(function (c) { CAT[c[0]] = { id: c[0], nombre: c[1], corto: c[2], n: 0 }; });
@@ -458,7 +462,6 @@ var V = (function () {
       regla: regla, extras: extras, todas: regla.concat(extras),
       pred: regla[p.d] || regla[0],
       lista: { precio: p.m[0], texto: p.m[1], desde: !!p.m[2] },
-      busca: normal(p.n + ' ' + (CAT[p.c] ? CAT[p.c].nombre : '')),
       slug: normal(p.n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     };
   });
@@ -499,61 +502,179 @@ var V = (function () {
   }
   function porKilo(x) { return x.pk ? plata(x.pk) + (/cc|\bl$/.test(x.etq) ? ' el litro' : ' el kilo') : ''; }
 
-  /* Búsqueda tolerante: sin tildes, plurales (nueces → nuez, semillas → semilla) y algunos sinónimos.
-     Ordena por relevancia: primero lo que empieza con lo buscado. */
-  var STOP = { de: 1, del: 1, la: 1, el: 1, los: 1, las: 1, y: 1, un: 1, una: 1, en: 1, para: 1, por: 1 };
-  var SINONIMOS = { polenta: 'harina de maiz', pochoclo: 'pisingallo', pochoclos: 'pisingallo', maicena: 'maizena',
-    ajonjoli: 'sesamo', cranberry: 'arandanos', cranberries: 'arandanos', caju: 'caju', pasa: 'pasas', rocklets: 'rocklets',
-    oregano: 'oregano', yerba: 'yerba', cacao: 'cacao', fecula: 'fecula', almidon: 'almidon', granola: 'granola',
-    rosa: 'himalaya', rosada: 'himalaya' };
-  function variantes(w) {
-    var v = [w];
-    if (w.length > 3) {
-      if (/ces$/.test(w)) v.push(w.slice(0, -3) + 'z');
-      if (/es$/.test(w)) v.push(w.slice(0, -2));
-      if (/s$/.test(w)) v.push(w.slice(0, -1));
-    }
-    if (SINONIMOS[w] && SINONIMOS[w] !== w) v.push(SINONIMOS[w]);
-    return v;
-  }
+  /* ===== Búsqueda =====
+     Compara cómo suenan las palabras, no cómo se escriben: sin tildes ni h, b = v, s = z = ce/ci, k = c = qu, ll = y, j = ge/gi.
+     "yerva", "garbansos" o "jenjibre" encuentran lo mismo que bien escritas. hallar() prueba, en orden:
+       1. todas las palabras en el nombre del producto, con OTROS_NOMBRES y la columna BUSCAR COMO de la hoja Búsquedas;
+       2. en el nombre o en la categoría;
+       3. lo mismo, corrigiendo errores de tipeo (una letra de más, de menos, cambiada o dada vuelta);
+       4. si no hay nada, lo más parecido ("almendras peladas" → almendras) con ok = false: la tienda avisa que no es lo que buscó. */
+  var STOP = {};
+  ('de del la el los las y e o a al un una en para por x kg kgs kilo kilos g gr grs gramo gramos cc ml lt lts litro litros medio cuarto ' +
+    'bolsa bolsas paquete paquetes precio precios').split(' ').forEach(function (w) { STOP[w] = 1; });
+  /* Palabras que solas no dicen qué producto es: no alcanzan para mostrar "lo más parecido" */
+  var DEBILES = {};
+  ('sin natural organico organica integral premium polvo grano entero entera molido molida pelado pelada tostado tostada salado salada dulce ' +
+    'negro negra blanco blanca rojo roja verde amarillo fino fina grueso gruesa puro pura extra light clasico seleccion cascara carozo hoja rama cubos escamas').split(' ')
+    .forEach(function (w) { formas(sonido(w)).forEach(function (f) { DEBILES[f] = 1; }); });
+  /* Otros nombres de lo que hay en la lista. Con coma, varias opciones, en ese orden. */
+  var OTROS_NOMBRES = {
+    cacahuate: 'maní', cacahuete: 'maní', cayú: 'cajú', cashew: 'cajú', cashú: 'cajú', acajú: 'cajú', anacardo: 'castañas de cajú', marañón: 'castañas de cajú', pecana: 'nuez pecán', 'nuez de brasil': 'castañas de para',
+    'manteca de maní': 'pasta de maní', 'mantequilla de maní': 'pasta de maní', 'crema de maní': 'pasta de maní', untable: 'pasta de maní, miel pura',
+    pipas: 'semilla de girasol, semilla zapallo', calabaza: 'zapallo', linaza: 'semilla de lino', ajonjolí: 'sésamo', quinua: 'quinoa', soya: 'soja',
+    'carne de soja': 'soja texturizada', 'carne vegetal': 'soja texturizada', 'proteína de soja': 'soja texturizada', 'soja en grano': 'porotos de soja', 'nueces peladas': 'nuez mariposa, nuez cuartos, nuez cuartillo', lentejas: 'lentejas nacional, lentejón',
+    maizena: 'almidón de maíz', maicena: 'almidón de maíz', 'fécula de maíz': 'almidón de maíz', 'almidón de mandioca': 'fécula de mandioca', tapioca: 'fécula de mandioca', polenta: 'harina de maíz',
+    pochoclo: 'pochoclos, maíz pisingallo', palomitas: 'pochoclos, maíz pisingallo', pororó: 'pochoclos, maíz pisingallo', popcorn: 'pochoclos, maíz pisingallo', 'pop corn': 'pochoclos, maíz pisingallo',
+    'corn flakes': 'copos de maíz', cornflakes: 'copos de maíz', 'avena arrollada': 'avena tradicional, avena gruesa', 'copos de avena': 'avena tradicional, avena gruesa', bulgur: 'trigo burgol', risotto: 'arroz carnaroli', 'arroz blanco': 'arroz doble carolina, arroz largo fino',
+    frijoles: 'porotos', judías: 'porotos', habichuelas: 'porotos', cilantro: 'coreandro', coriandro: 'coreandro', ajinomoto: 'glutamato', shoyu: 'salsa de soja',
+    'frutos rojos': 'arándanos, berry mix', orejones: 'durazno medallón', 'leche vegetal': 'leche de coco', rosa: 'himalaya', rosada: 'himalaya', 'tomate seco': 'tomate seco, tomate deshidratado', 'tomate deshidratado': 'tomate deshidratado, tomate seco', 'tomate disecado': 'tomate seco, tomate deshidratado',
+    edulcorante: 'stevia', 'azúcar integral': 'azúcar mascabo', mascabado: 'mascabo', moscabado: 'mascabo', 'azúcar morena': 'azúcar negra, azúcar rubia, azúcar mascabo', 'azúcar glas': 'azúcar impalpable', 'azúcar glass': 'azúcar impalpable', 'azúcar en polvo': 'azúcar impalpable',
+    dulces: 'golosinas', confites: 'rocklets', 'cacao amargo': 'cacao en polvo', 'pepitas de chocolate': 'chips chocolate', 'chispas de chocolate': 'chips chocolate', 'gotas de chocolate': 'chips chocolate',
+    cobertura: 'chocolate moldeo, chips chocolate, chocolate taza', 'baño de repostería': 'chocolate moldeo, chips chocolate, chocolate taza',
+    picada: 'combo snack, mix cervecero, palitos salados, maní', copetín: 'combo snack, mix cervecero, palitos salados, maní', snack: 'combo snack, mix cervecero, palitos salados', guiso: 'combo guisero, lentejas nacional, lentejón, porotos, garbanzos',
+    repostería: 'esencia de vainilla, polvo para hornear, chips chocolate, azúcar impalpable, coco rallado, almidón de maíz', royal: 'polvo para hornear'
+  };
+  /* Búsquedas que piden un grupo entero: primero lo que lo lleva en el nombre y después el resto del grupo */
+  var GRUPOS = [['especias', 'especias'], ['condimentos', 'especias'], ['especias y condimentos', 'especias'], ['legumbres', 'legumbres'], ['cereales', 'cereales'], ['harinas', 'harinas'],
+    ['frutos secos', 'frutos-secos mixes'], ['mixes', 'mixes'], ['semillas', 'semillas'], ['almacén', 'otros'], ['frutas secas', 'frutas-secas'], ['frutas deshidratadas', 'frutas-secas'], ['golosinas', 'chocolateria'], ['chocolatería', 'chocolateria'],
+    ['endulzantes', 'endulzantes'], ['sales', 'sales'], ['leudantes', 'sales'], ['ofertas', ''], ['promos', ''], ['promociones', ''], ['descuentos', '']];
   /* Producto que se muestra primero cuando se busca una palabra muy general (supuesto: el más común). */
-  var PREFERIDO = { nuez: 'nuez mariposa', nueces: 'nuez mariposa', mani: 'mani tostado sin sal', arroz: 'arroz doble carolina',
-    avena: 'avena tradicional', pasas: 'pasas de uva rubias', azucar: 'azucar mascabo', sal: 'sal marina fina', coco: 'coco rallado high',
-    lentejas: 'lentejas nacional', lenteja: 'lentejas nacional', quinoa: 'semilla quinoa', quinua: 'semilla quinoa' };
-  function tokens(q) { return normal(q || '').replace(/[^a-z0-9ñ ]+/g, ' ').split(/\s+/).filter(function (w) { return w && !STOP[w]; }); }
-  function puntaje(p, ts, qn) {
-    var nom = normal(p.nombre), pal = nom.split(/[^a-z0-9ñ]+/).filter(Boolean), total = 0;
+  var PREFERIDO = { mix: 'mix premium gourmet', nuez: 'nuez mariposa', mani: 'mani tostado sin sal', arroz: 'arroz doble carolina', avena: 'avena tradicional', pasas: 'pasas de uva rubias',
+    azucar: 'azucar mascabo', sal: 'sal marina fina', coco: 'coco rallado high', lentejas: 'lentejas nacional', quinoa: 'semilla quinoa' };
+
+  function sonido(w) {
+    return normal(w).replace(/[^a-z0-9]+/g, '').replace(/ch/g, '#').replace(/h/g, '')
+      .replace(/qu(?=[ei])/g, 'k').replace(/z|c(?=[ei])/g, 's').replace(/[cq]/g, 'k')
+      .replace(/g(?=[ei])/g, 'j').replace(/gu(?=[ei])/g, 'g')
+      .replace(/ll/g, 'y').replace(/y$/, 'i').replace(/v/g, 'b').replace(/(.)\1+/g, '$1');
+  }
+  /* La palabra y su singular: semillas → semilla; nueces (nueses) → nuez (nues) */
+  function formas(s) {
+    var f = [s];
+    if (s.length > 3 && /s$/.test(s)) { f.push(s.slice(0, -1)); if (s.length > 4 && /es$/.test(s)) f.push(s.slice(0, -2)); }
+    return f;
+  }
+  function misma(a, b) { return a.some(function (x) { return b.indexOf(x) >= 0; }); }
+  function palabras(t) {
+    return normal(t || '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\b\d+ ?(kgs?|kilos?|grs?|gramos?|g|cc|ml|lts?|litros?|l|u)\b/g, ' ').split(/\s+/)
+      .filter(function (w) { return w && !STOP[w]; }).map(function (w) { var s = sonido(w); return { t: w, s: s, f: formas(s) }; }).filter(function (w) { return w.s; });
+  }
+  PRODS.forEach(function (p) {
+    p.pal = palabras(p.nombre); p.palCat = palabras(CAT[p.cat] ? CAT[p.cat].nombre : '');
+    p.clave = sonido(p.nombre); p.largo = normal(p.nombre).split(/[^a-z0-9]+/).filter(Boolean).length;
+  });
+  var VOCES = {};   // todas las palabras de los nombres, con cuántas veces aparecen
+  PRODS.forEach(function (p) { p.pal.forEach(function (w) { (VOCES[w.s] = VOCES[w.s] || { w: w, n: 0 }).n++; }); });
+  function voces(f) { return Object.keys(VOCES).some(function (k) { return f(VOCES[k].w); }); }
+  /* 2: la palabra entera; 1: empieza así (solo si nadie la tiene entera: "sal" no trae salsa, "salv" trae salvado) */
+  function calza(t, w) {
+    if (misma(t.f, w.f)) return 2;
+    if (t.entera === undefined) t.entera = voces(function (v) { return misma(t.f, v.f); });
+    return !t.entera && t.s.length > 2 && w.s.indexOf(t.s) === 0 ? 1 : 0;
+  }
+  /* Opcionales: suman si están, pero no descartan ("granola con chocolate", "higos secos", lo que se está terminando de escribir) */
+  var OPCIONAL = {};
+  'con seco seca deshidratado deshidratada natural granel suelto suelta fraccionado fraccionada'.split(' ').forEach(function (w) { OPCIONAL[sonido(w)] = 1; });
+  function opcional(t, ts) {
+    return ts.length > 1 && (t.f.some(function (f) { return OPCIONAL[f]; }) || /^\d*[1-9]\d*$/.test(t.t) || t.s.length < 2 || (t.s.length < 3 && t === ts[ts.length - 1]));
+  }
+  function puntos(p, ts, conCat, texto) {
+    var tot = 0;
     for (var i = 0; i < ts.length; i++) {
-      var vs = variantes(ts[i]), ok = false, b = 0;
-      for (var j = 0; j < vs.length; j++) {
-        if (p.busca.indexOf(vs[j]) < 0) continue;
-        ok = true;
-        var bj = 1;
-        if (pal[0] && pal[0].indexOf(vs[j]) === 0) bj += 1;
-        if (pal.some(function (x) { return x === vs[j]; })) bj += 0.5;
-        else if (pal.some(function (x) { return x.indexOf(vs[j]) === 0; })) bj += 0.25;
-        b = Math.max(b, bj);
-      }
-      if (!ok) return 0;
-      total += b;
+      var t = ts[i], b = 0;
+      p.pal.forEach(function (w, k) { var c = calza(t, w); if (c) b = Math.max(b, 1 + (k ? 0 : 1) + c / 4); });
+      if (!b && conCat && p.palCat.some(function (w) { return calza(t, w); })) b = 1;
+      if (!b && !opcional(t, ts)) return null;
+      tot += b;
     }
-    if (nom === qn) total += 5;
-    if (PREFERIDO[qn] && nom.indexOf(PREFERIDO[qn]) === 0) total += 1;
-    if (/^combo/.test(nom) && qn.indexOf('combo') < 0) total -= 1.5;
-    total -= pal.length * 0.05;
-    if (p.regla.length > 1) total += 0.2;
-    return total;
+    if (p.clave === sonido(texto || '')) tot += 5;
+    var nom = normal(p.nombre), pref = ts.length === 1 && Object.keys(PREFERIDO).filter(function (k) { return misma(formas(sonido(k)), ts[0].f); })[0];
+    if (pref && nom.indexOf(PREFERIDO[pref]) === 0) tot += 1;
+    if (/^combo/.test(nom) && !ts.some(function (t) { return t.f.indexOf('kombo') >= 0; })) tot -= 1.5;
+    return tot - p.largo * 0.05 + (p.regla.length > 1 ? 0.2 : 0);
   }
-  /* Resultados con su puntaje, de mayor a menor: [[producto, puntaje], ...]. */
-  function buscarP(q, cat) {
-    var ts = tokens(q), qn = normal(q || '').trim();
-    var l = PRODS.filter(function (p) { return !cat || p.cat === cat; });
-    if (!ts.length) return l.map(function (p) { return [p, 0]; });
-    return l.map(function (p) { return [p, puntaje(p, ts, qn)]; })
-      .filter(function (a) { return a[1] > 0; })
-      .sort(function (a, b) { return b[1] - a[1] || (a[0].nombre < b[0].nombre ? -1 : 1); });
+  function ordenados(ts, conCat, texto) {
+    return PRODS.map(function (p) { return [p, puntos(p, ts, conCat, texto)]; }).filter(function (a) { return a[1] !== null; })
+      .sort(function (a, b) { return b[1] - a[1] || (a[0].nombre < b[0].nombre ? -1 : 1); }).map(function (a) { return a[0]; });
   }
-  function buscar(q, cat) { return buscarP(q, cat).map(function (a) { return a[0]; }); }
+  function unir(a, b) { return a.concat(b.filter(function (p) { return a.indexOf(p) < 0; })); }
+  function empieza(ts, k, i) { return k.length > 0 && k.every(function (w, j) { return ts[i + j] && misma(w.f, ts[i + j].f); }); }
+  function grupo(ts) {
+    var g = GRUPOS.filter(function (g) { var k = palabras(g[0]); return k.length === ts.length && empieza(ts, k, 0); })[0];
+    return g ? PRODS.filter(function (p) { return g[1] ? g[1].split(' ').indexOf(p.cat) >= 0 : p.oferta; }) : [];
+  }
+  /* Primero lo que se cargó en la planilla (hoja Búsquedas, columna BUSCAR COMO) y después los nombres de acá, de los más largos a los más cortos */
+  var ALIAS = [window.BUSCAR_COMO || {}, OTROS_NOMBRES].reduce(function (l, o) {
+    return l.concat(Object.keys(o).map(function (k) { return { k: palabras(k), a: String(o[k]).split(',').map(function (x) { return { t: x, p: palabras(x) }; }).filter(function (a) { return a.p.length; }) }; })
+      .filter(function (x) { return x.k.length && x.a.length; }).sort(function (a, b) { return b.k.length - a.k.length; }));
+  }, []);
+  function otrosNombres(ts) {
+    for (var n = 0; n < ALIAS.length; n++) for (var i = 0; i < ts.length; i++) if (empieza(ts, ALIAS[n].k, i))
+      return ALIAS[n].a.map(function (a) {
+        var x = ts.slice(0, i).concat(a.p.map(function (w) { return { t: w.t, s: w.s, f: w.f }; }), ts.slice(i + ALIAS[n].k.length));
+        if (ts.length === ALIAS[n].k.length) x.texto = a.t;   // el nombre completo: "nuez de brasil" → primero, castañas de Pará
+        return x;
+      });
+    return [];
+  }
+  function encontrar(ts, q) {
+    var l = [], xs = otrosNombres(ts).concat([ts]);
+    [false, true].forEach(function (conCat) { if (!l.length) xs.forEach(function (x) { l = unir(unir(l, ordenados(x, conCat, x.texto || q)), conCat ? [] : grupo(x)); }); });
+    return l;
+  }
+  /* Letras de más, de menos, cambiadas o dadas vuelta entre dos palabras */
+  function distancia(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) for (d[i] = [i], j = 1; j <= b.length; j++) d[i][j] = !i ? j
+      : Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+        i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : 99);
+    return d[a.length][b.length];
+  }
+  /* La palabra conocida más cercana: 1 letra de diferencia desde 5 letras, 2 desde 8, y la misma inicial (salvo que sobre o falte).
+     Una palabra sola no se corrige a una que no dice qué producto es ("poleo" no es "polvo"). */
+  var CONOCIDAS = Object.keys(VOCES).map(function (k) { return VOCES[k]; });
+  PRODS.forEach(function (p) { CONOCIDAS = CONOCIDAS.concat(p.palCat.filter(function (w) { return !CONOCIDAS.some(function (c) { return c.w.s === w.s; }); }).map(function (w) { return { w: w, n: 0 }; })); });
+  ALIAS.map(function (x) { return x.k; }).concat(GRUPOS.map(function (g) { return palabras(g[0]); })).forEach(function (k) { k.forEach(function (w) { CONOCIDAS.push({ w: w, n: 0 }); }); });
+  function corregida(t, i, ts) {
+    if (CONOCIDAS.some(function (c) { return misma(t.f, c.w.f) || (t.s.length > 2 && c.w.s.indexOf(t.s) === 0); })) return t;
+    var mejor = null, dist = 3;
+    CONOCIDAS.forEach(function (c) {
+      if (ts.length === 1 && c.w.f.some(function (f) { return DEBILES[f]; })) return;
+      t.f.forEach(function (a) { c.w.f.forEach(function (b) {
+        if (a[0] !== b[0] && a.slice(1) !== b && b.slice(1) !== a) return;
+        var tope = Math.min(a.length, b.length) >= 8 ? 2 : a.length + b.length >= 9 ? 1 : 0;
+        if (Math.abs(a.length - b.length) > tope) return;
+        var d = distancia(a, b);
+        if (d <= tope && (d < dist || (d === dist && c.n > mejor.n))) { mejor = c; dist = d; }
+      }); });
+    });
+    return mejor ? { t: mejor.w.t, s: mejor.w.s, f: mejor.w.f } : t;
+  }
+  /* Lo más parecido: la primera palabra que nombra un producto y, de esos, los que además tienen más de las otras */
+  function parecidos(ts) {
+    var fuerte = ts.length > 1 && ts.filter(function (t) { return !opcional(t, ts) && !t.f.some(function (f) { return DEBILES[f]; }) && voces(function (w) { return calza(t, w); }); })[0];
+    if (!fuerte) return [];
+    var l = encontrar([fuerte], ''), extra = function (p) { return ts.filter(function (t) { return t !== fuerte && p.pal.some(function (w) { return calza(t, w); }); }).length; };
+    if (!otrosNombres([fuerte]).length && l.some(function (p) { return calza(fuerte, p.pal[0]); })) l = l.filter(function (p) { return calza(fuerte, p.pal[0]); });
+    var max = Math.max.apply(null, l.map(extra));
+    return l.filter(function (p) { return extra(p) === max; }).slice(0, 12);
+  }
+  function hallar(q) {
+    var ts = palabras(q);
+    if (!ts.length) return { l: [], ok: false };
+    var l = encontrar(ts, q), junto = sonido(q);
+    if (!l.length && junto.length > 4) l = PRODS.filter(function (p) { return p.clave.indexOf(junto) === 0; });   // "chimi churri"
+    if (!l.length) { ts = ts.map(corregida); l = encontrar(ts, q); }
+    return l.length ? { l: l, ok: true } : { l: parecidos(ts), ok: false };
+  }
+  function buscar(q) { return hallar(q).l; }
+  /* Para el registro de búsquedas: "alm" y eligió Almendras → "almendras" */
+  function completar(q, p) {
+    var ts = palabras(q), u = ts[ts.length - 1];
+    if (!u || p.pal.some(function (w) { return misma(u.f, w.f); })) return q;
+    var w = p.nombre.toLowerCase().split(/[^a-z0-9áéíóúüñ]+/).filter(function (x) { return u.s.length > 1 && sonido(x).indexOf(u.s) === 0; })[0];
+    return w ? q.replace(/\S+\s*$/, w) : q;
+  }
   function porNombre(n) { var k = normal(n); return PRODS.filter(function (p) { return normal(p.nombre) === k; })[0]; }
 
   /* Pedido en curso, guardado en el navegador del cliente. Ignora códigos que ya no están en la lista. */
@@ -586,7 +707,7 @@ var V = (function () {
   }
 
   return { CATS: CATS.map(function (c) { return CAT[c[0]]; }), CAT: CAT, PRODS: PRODS, esc: esc, plata: plata, foto: foto,
-    precioLista: precioLista, porKilo: porKilo, porCod: function (c) { return PORCOD[c] || null; }, buscar: buscar, buscarP: buscarP, tokens: tokens, variantes: variantes, porNombre: porNombre, Pedido: Pedido, numeroPrueba: numeroPrueba, normal: normal };
+    precioLista: precioLista, porKilo: porKilo, porCod: function (c) { return PORCOD[c] || null; }, hallar: hallar, buscar: buscar, completar: completar, porNombre: porNombre, Pedido: Pedido, numeroPrueba: numeroPrueba, normal: normal };
 })();
 
 /* Grupos de productos, composición de los mixes y ayudantes de pantalla. Usa V. */
@@ -626,13 +747,13 @@ var T = (function () {
   };
   function descripcion(p) { return DESCRIPCION[p.slug] || []; }
   /* Producto cuya foto representa a cada categoría */
-  var REP = { 'frutos-secos': 'Almendras', cereales: 'Granola energética', especias: 'Cúrcuma', 'frutas-secas': 'Arándanos rojos cranberry',
+  var REP = { mixes: 'Mix premium gourmet', 'frutos-secos': 'Almendras', semillas: 'Semilla zapallo AA', cereales: 'Granola energética', especias: 'Cúrcuma', 'frutas-secas': 'Arándanos rojos cranberry',
     chocolateria: 'Chips chocolate negro Mapsa', legumbres: 'Lentejas nacional', harinas: 'Harina de almendras', sales: 'Sal del Himalaya fina',
     endulzantes: 'Miel pura 100%', coco: 'Coco rallado high fat premium', otros: 'Aceite de oliva extra premium blend' };
   function queLleva(p) { return QUE_LLEVA[p.nombre] || p.trae || ''; }
   function rep(c) { return por(REP[c] || '') || P.filter(function (p) { return p.cat === c; })[0]; }
 
-  var MIXES = P.filter(function (p) { return QUE_LLEVA[p.nombre]; });
+  var MIXES = P.filter(function (p) { return p.cat === 'mixes'; });
   var COMBOS = P.filter(function (p) { return /^combo/i.test(p.nombre); });
   var OFERTAS = P.filter(function (p) { return p.oferta; });
 
@@ -671,7 +792,7 @@ const enPed = (p) => p.todas.reduce((a, x) => a + ped.cant(x.cod), 0);
 const MIXES = T.MIXES, COMBOS = T.COMBOS, OFERTAS = T.OFERTAS;
 const DESAYUNO = T.varios(['Granola energética', 'Granola marrasquino premium', 'Granola chocolate', 'Avena instantánea', 'Avena tradicional', 'Semilla de chía', 'Quinoa pop', 'Copos de maíz sin azúcar', 'Salvado de avena', 'Almohaditas de avellana']);
 const COCINA = T.varios(['Cúrcuma', 'Pimentón ahumado', 'Orégano premium', 'Comino molido', 'Provenzal premium', 'Ajo en polvo', 'Curry', 'Canela molida', 'Jengibre en polvo', 'Nuez moscada molida']);
-const ESPECIALES = { todos: ['Todos los productos', P], mixes: ['Mixes de frutos secos', MIXES], combos: ['Combos', COMBOS], ofertas: ['Ofertas', OFERTAS] };
+const ESPECIALES = { todos: ['Todos los productos', P], combos: ['Combos', COMBOS], ofertas: ['Ofertas', OFERTAS] };
 /* Tamaño más chico y más grande de un grupo de productos (los textos siguen solos a la Lista de Precios) */
 const gramosDe = (x) => { const m = /^(\d+(?:,\d+)?) (g|kg)$/.exec(x.etq || ''); return m ? parseFloat(m[1].replace(',', '.')) * (m[2] === 'kg' ? 1000 : 1) : 0; };
 const pesoTxt = (g) => g >= 1000 ? String(g / 1000).replace('.', ',') + ' kg' : g + ' g';
@@ -720,15 +841,17 @@ function mostrar(id) { toast.classList.remove('ver'); $('#' + id).classList.add(
 function cerrarTodo() { $$('.velo').forEach(v => v.classList.remove('ver')); document.body.style.overflow = ''; tp = null; }
 
 /* Menú de escritorio (de la 4), hoja de categorías del celular (de la 5) */
-$('#menu').innerHTML = '<li><a href="#todos">Todos</a></li>' + CATS.slice(0, 9).map(c => `<li><a href="#cat-${c.id}">${E(c.corto)}</a><div class="mega">${P.filter(p => p.cat === c.id).slice(0, 10).map(p => `<a href="#p-${p.slug}">${E(p.nombre)}</a>`).join('')}<a class="vt" href="#cat-${c.id}">Ver todo en ${E(c.corto.toLowerCase())} (${c.n})</a></div></li>`).join('')
-  + (MIXES.length ? `<li><a href="#mixes">Mixes</a></li>` : '') + (COMBOS.length ? `<li><a href="#combos">Combos</a></li>` : '') + (OFERTAS.length ? `<li><a class="ofm" href="#ofertas">Ofertas</a></li>` : '');
+const MENU = CATS.length > 10 ? 9 : CATS.length;   // las que no entran en la fila van en "Más"
+$('#menu').innerHTML = '<li><a href="#todos">Todos</a></li>' + CATS.slice(0, MENU).map(c => `<li><a href="#cat-${c.id}">${E(c.corto)}</a><div class="mega">${P.filter(p => p.cat === c.id).slice(0, 10).map(p => `<a href="#p-${p.slug}">${E(p.nombre)}</a>`).join('')}<a class="vt" href="#cat-${c.id}">Ver todo en ${E(c.corto.toLowerCase())} (${c.n})</a></div></li>`).join('')
+  + (CATS.length > MENU ? `<li><a href="#todos">Más</a><div class="mega">${CATS.slice(MENU).map(c => `<a href="#cat-${c.id}">${E(c.corto)} (${c.n})</a>`).join('')}</div></li>` : '')
+  + (COMBOS.length ? `<li><a href="#combos">Combos</a></li>` : '') + (OFERTAS.length ? `<li><a class="ofm" href="#ofertas">Ofertas</a></li>` : '');
 /* Cada menú desplegable se corre lo justo para no salirse de la pantalla */
 function ubicarMega(li) {
   const m = li.querySelector('.mega'); if (!m) return;
-  m.style.transform = ''; m.style.visibility = 'hidden'; m.style.display = 'grid';
+  m.style.transform = 'translateX(-50%)'; m.style.visibility = 'hidden'; m.style.display = 'grid';
   const r = m.getBoundingClientRect(), d = r.left < 12 ? 12 - r.left : r.right > innerWidth - 12 ? innerWidth - 12 - r.right : 0;
   m.style.display = ''; m.style.visibility = '';
-  if (d) m.style.transform = `translateX(calc(-50% + ${Math.round(d)}px))`;
+  m.style.transform = d ? `translateX(calc(-50% + ${Math.round(d)}px))` : '';
 }
 document.querySelectorAll('#menu > li').forEach(li => {
   li.addEventListener('pointerenter', () => { li.classList.remove('cerrar'); ubicarMega(li); });
@@ -738,13 +861,14 @@ document.querySelectorAll('#menu > li').forEach(li => {
 /* Mosaico de "Todos los productos": una foto de cada una de cuatro categorías bien distintas */
 const mosaico = () => `<span class="mos">${[...new Set(['frutos-secos', 'especias', 'chocolateria', 'frutas-secas'].concat(CATS.map(c => c.id)))]
   .filter(id => CATS.some(c => c.id === id)).map(id => T.rep(id)).filter(Boolean).slice(0, 4).map(p => `<i><img loading="lazy" src="${V.foto(p, true)}" alt=""></i>`).join('')}</span>`;
-const ENL = [['todos', 'Todos', P.length, null], ['mixes', 'Mixes', MIXES.length, MIXES[0]], ['combos', 'Combos', COMBOS.length, COMBOS[0]], ['ofertas', 'Ofertas', OFERTAS.length, OFERTAS[0]]].filter(e => e[2]).concat(CATS.map(c => ['cat-' + c.id, c.corto, c.n, T.rep(c.id)]));
+const ENL = [['todos', 'Todos', P.length, null], ['combos', 'Combos', COMBOS.length, COMBOS[0]], ['ofertas', 'Ofertas', OFERTAS.length, OFERTAS[0]]].filter(e => e[2]).concat(CATS.map(c => ['cat-' + c.id, c.corto, c.n, T.rep(c.id)]));
 const NESP = ENL.length - CATS.length;
 $('#hojaK').innerHTML = `<button class="x" data-cerrar aria-label="Cerrar">×</button><h2 class="kt">Categorías</h2><div class="kgrid">${ENL.map(([h, n, k, r]) => `<a href="#${h}">${r ? `<img src="${V.foto(r, true)}" alt="" width="60" height="60">` : mosaico()}${E(n)}<small>${k}</small></a>`).join('')}</div>`;
 
 /* Portada */
+const enLetras = (n) => ['', 'Un', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Once', 'Doce', 'Trece', 'Catorce', 'Quince'][n] || String(n);
 const SLIDES = [
-  { p: 'Mix tropical con banana y ananá', f: '001-mix-tropical', k: 'Mixes de frutos secos', t: 'Nueve mixes, armados con lo que lleva cada uno', d: RANGO_MIX ? `Elegí entre ${pesoTxt(RANGO_MIX[0])} y ${pesoTxt(RANGO_MIX[1])}, con el precio por kilo de cada tamaño.` : 'Con el precio por kilo de cada tamaño.', b: 'Ver los mixes', h: '#mixes' },
+  { p: 'Mix tropical con banana y ananá', f: '001-mix-tropical', k: 'Mixes de frutos secos', t: `${enLetras(MIXES.length)} mixes para elegir`, d: RANGO_MIX ? `Elegí entre ${pesoTxt(RANGO_MIX[0])} y ${pesoTxt(RANGO_MIX[1])}, con el precio por kilo de cada tamaño.` : 'Con el precio por kilo de cada tamaño.', b: 'Ver los mixes', h: '#cat-mixes' },
   { p: 'Combo desayuno', f: '170-combo-desayuno', k: 'Combos', t: 'Cinco combos, ya armados', d: 'Desayuno, snack, cereales, guiso y condimentos, en un solo producto.', b: 'Ver combos', h: '#combos', cl: 1 },
   { p: 'Cúrcuma', f: '148-curcuma', k: 'Especias y condimentos', t: RANGO_ESP ? `Especias fraccionadas desde ${pesoTxt(RANGO_ESP[0])}` : 'Especias fraccionadas', d: `${V.CAT.especias.n} especias y condimentos para tener siempre a mano.`, b: 'Ver especias', h: '#cat-especias' }
 ];
@@ -767,7 +891,7 @@ function inicio() {
   <div class="benef"><div class="w">${benef.map(b => `<div><svg viewBox="0 0 24 24"><path d="${b[0]}"/></svg><span><b>${b[1]}</b><small>${b[2]}</small></span></div>`).join('')}</div></div>
   ${ultimoHTML()}
   <section class="sec"><div class="w"><div class="st"><h2>Explorá nuestras categorías</h2></div><div class="cats"><a class="cat" href="#todos"><span class="cf">${mosaico()}</span><b>Todos los productos</b><small>${P.length} productos</small></a>${CATS.map(c => `<a class="cat" href="#cat-${c.id}"><span class="cf"><img loading="lazy" src="${V.foto(T.rep(c.id), true)}" alt=""></span><b>${E(c.corto)}</b><small>${c.n} productos</small></a>`).join('')}</div></div></section>
-  ${fila('Mixes de frutos secos', MIXES, '#mixes')}
+  ${fila('Mixes de frutos secos', MIXES, '#cat-mixes')}
   ${fila('Ofertas', OFERTAS, '#ofertas')}
   <section class="banda"><div class="w"><div><h2>Elegí el tamaño justo</h2><p>Cada producto viene en varias presentaciones. Tocá + y ves todos los tamaños con su precio por kilo, así sabés cuánto ahorrás llevando más.</p><p>Armás el pedido acá y lo confirmamos por WhatsApp.</p></div>
     <div class="pasos"><div><i>1</i><span>Tocá + y elegí el tamaño</span></div><div><i>2</i><span>Revisá el pedido y dejá tu nombre y tu WhatsApp</span></div><div><i>3</i><span>Te escribimos para coordinar pago y entrega</span></div></div></div></section>
@@ -780,15 +904,16 @@ function inicio() {
 const pkMin = (p) => Math.min(...p.todas.map(x => x.pk || 1e12));
 const ORDEN = { az: ['Nombre, de la A a la Z', (a, b) => a.nombre.localeCompare(b.nombre, 'es')], kg: ['Menor precio por kilo', (a, b) => pkMin(a) - pkMin(b)], pr: ['Menor precio', (a, b) => a.lista.precio - b.lista.precio], pm: ['Mayor precio', (a, b) => b.lista.precio - a.lista.precio] };
 let orden = 'az', q = '', qb = '';
-function listado(titulo, lista, actual, ordenar) {
+const waBusca = (t) => `${T.WA_URL}?text=${encodeURIComponent('Hola, ¿tienen ' + t + '?')}`;
+function listado(titulo, lista, actual, ordenar, parecidos) {
   const l = ordenar ? lista.slice().sort(ORDEN[orden][1]) : lista;
   const lnk = ([h, n, k]) => `<a href="#${h}"${h === actual ? ' aria-current="page"' : ''}>${E(n)}${k != null ? `<small>${k}</small>` : ''}</a>`;
   return `<div class="w"><div class="migas"><a href="#inicio">Inicio</a> / ${E(titulo)}</div>
     <nav class="chips" id="chips" aria-label="Categorías">${ENL.map(([h, n]) => lnk([h, n])).join('')}</nav>
     <div class="cat-l"><nav class="filtros" aria-label="Categorías"><h3>Categorías</h3>${ENL.slice(0, NESP).map(lnk).join('')}<hr>${ENL.slice(NESP).map(lnk).join('')}</nav>
-    <div><div class="barra-c"><div><h1>${E(titulo)}</h1><p class="cnt">${l.length} ${l.length === 1 ? 'producto' : 'productos'}</p></div>
+    <div><div class="barra-c"><div><h1>${E(titulo)}</h1><p class="cnt">${parecidos ? (l.length ? 'Esto es lo más parecido que tenemos' : '') : `${l.length} ${l.length === 1 ? 'producto' : 'productos'}`}</p></div>
       ${ordenar ? `<label for="orden">Ordenar por <select id="orden">${Object.keys(ORDEN).map(k => `<option value="${k}"${k === orden ? ' selected' : ''}>${ORDEN[k][0]}</option>`).join('')}</select></label>` : ''}</div>
-      ${l.length ? `<div class="grilla">${l.map(card).join('')}</div>` : `<div class="vacio">No encontramos “${E(qb)}”. Probá con otra palabra o <a href="${T.WA_URL}?text=${encodeURIComponent('Hola, ¿tienen ' + qb + '?')}">preguntanos por WhatsApp</a>.</div>`}</div>
+      ${l.length ? `<div class="grilla">${l.map(card).join('')}</div>` : ''}${parecidos || !l.length ? `<div class="vacio">${l.length ? '¿Buscabas otra cosa?' : 'Probá con otra palabra o'} <a href="${waBusca(qb)}">${l.length ? 'Preguntanos' : 'preguntanos'} por WhatsApp</a>.</div>` : ''}</div>
     <aside class="col" id="col" aria-label="Tu pedido"></aside></div></div>`;
 }
 function itemsHTML() {
@@ -975,11 +1100,11 @@ function contadores() {
   $$('nav.abajo button').forEach(b => b.setAttribute('aria-current', b.dataset.nav === zona));
 }
 
-/* Rutas: #inicio, #todos, #cat-<id>, #mixes, #combos, #ofertas, #buscar, #p-<producto>, #pedido, #listo y las de ayuda */
+/* Rutas: #inicio, #todos, #cat-<id> (#mixes, de antes, lleva a #cat-mixes), #combos, #ofertas, #buscar, #p-<producto>, #pedido, #listo y las de ayuda */
 let vista = '';
 const pos = {};
 function ruta() {
-  const h = location.hash.slice(1) || 'inicio';
+  const h = (location.hash.slice(1) || 'inicio').replace(/^mixes$/, 'cat-mixes');
   if (vista) pos[vista] = scrollY;
   const previa = vista;
   cerrarTodo(); $('#sug').classList.remove('ver'); toast.classList.remove('ver');
@@ -987,7 +1112,7 @@ function ruta() {
   if (h.startsWith('p-') && T.PS[h.slice(2)]) html = producto(T.PS[h.slice(2)]);
   else if (h.startsWith('cat-') && V.CAT[h.slice(4)] && V.CAT[h.slice(4)].n) html = listado(V.CAT[h.slice(4)].nombre, P.filter(p => p.cat === h.slice(4)), h, true);
   else if (ESPECIALES[h]) html = listado(ESPECIALES[h][0], ESPECIALES[h][1], h, true);
-  else if (h === 'buscar' && qb) html = listado(`Resultados para “${qb}”`, V.buscar(qb), '', false);
+  else if (h === 'buscar' && qb) { const r = V.hallar(qb); html = listado(`${r.ok ? 'Resultados para' : 'No encontramos'} “${qb}”`, r.l, '', false, !r.ok); }
   else if (h === 'pedido') html = checkout();
   else if (h === 'listo' && enviado) html = listo();
   else if (AYUDA[h]) html = ayuda(h);
@@ -1001,6 +1126,7 @@ function ruta() {
   const ch = $('#chips a[aria-current]'); if (ch) ch.scrollIntoView({ block: 'nearest', inline: 'center' });
   const volver = previa.startsWith('p-') && pos[v] != null && !v.startsWith('p-');
   scrollTo(0, volver ? pos[v] : 0);
+  if (h === 'no-contar') alternarNoContar();
 }
 addEventListener('hashchange', ruta);
 
@@ -1029,20 +1155,69 @@ ped.escuchar(() => {
 /* búsqueda con sugerencias (de la 4) */
 const sug = $('#sug');
 function pintarSug() {
-  if (!q) { sug.classList.remove('ver'); return; }
-  const r = V.buscar(q);
-  sug.innerHTML = r.slice(0, 6).map(p => `<a href="#p-${p.slug}"><img src="${V.foto(p, true)}" alt="" width="44" height="44"><span>${E(p.nombre)}</span><small>${E(V.precioLista(p).precio)}</small></a>`).join('')
-    + (r.length ? `<a class="todos" href="#buscar">Ver ${r.length === 1 ? 'el resultado' : `los ${r.length} resultados`}</a>` : `<span class="sin">Sin resultados para “${E(q)}”</span>`);
+  const r = q ? V.hallar(q) : null, l = r ? r.l : [];
+  if (!r || (q.length < 3 && !l.length)) { sug.classList.remove('ver'); return; }
+  sug.innerHTML = (r.ok ? '' : `<span class="sin">No encontramos “${E(q)}”.${l.length ? ' Lo más parecido:' : ''}</span>`)
+    + l.slice(0, r.ok ? 6 : 4).map(p => `<a href="#p-${p.slug}"><img src="${V.foto(p, true)}" alt="" width="44" height="44"><span>${E(p.nombre)}</span><small>${E(V.precioLista(p).precio)}</small></a>`).join('')
+    + (r.ok ? `<a class="todos" href="#buscar">Ver ${l.length === 1 ? 'el resultado' : `los ${l.length} resultados`}</a>` : `<a class="preg" href="${waBusca(q)}">Preguntanos por WhatsApp</a>`);
   sug.classList.add('ver');
 }
-function buscarYa() { qb = q; if (location.hash === '#buscar') ruta(); else location.hash = 'buscar'; }
-$('#q').addEventListener('input', (e) => { q = e.target.value.trim(); pintarSug(); });
+function buscarYa() { qb = q; anotarBusq(q, true); if (location.hash === '#buscar') ruta(); else location.hash = 'buscar'; }
+$('#q').addEventListener('input', (e) => { q = e.target.value.trim(); pintarSug(); clearTimeout(busqReloj); if (q) busqReloj = setTimeout(anotarBusq, 1000, q); });
 $('#q').addEventListener('focus', () => { if (q) pintarSug(); });
 $('#q').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && q) { e.preventDefault(); sug.classList.remove('ver'); $('#q').blur(); buscarYa(); }
   else if (e.key === 'Escape') sug.classList.remove('ver');
 });
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.busca')) sug.classList.remove('ver'); });
+
+/* Registro de búsquedas: qué se escribe, cuántos productos salen y cuál se elige, sin ningún dato de quien busca. Sirve para que
+   encuentren mejor lo que hay y para saber qué productos sumar. Viaja todo junto, cuando la página se cierra o pasa a segundo plano,
+   y Tienda.gs lo anota en la hoja Búsquedas. Para que no cuente las propias: abrir una vez la tienda con #no-contar en cada dispositivo. */
+const BUSQ = new Map(), NO_CONTAR = CLAVE + '-no-contar';   // texto → { n: resultados, p: elegido, f: confirmada, e: enviada, pe: elección enviada }
+let busqAct = '', busqReloj = 0;
+function anotarBusq(t, firme) {
+  clearTimeout(busqReloj);
+  if (/@/.test(t)) return false;   // un mail, tampoco
+  t = t.toLowerCase().replace(/[^a-z0-9áéíóúüñ ]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (t.length < 2 || /\d{6}/.test(t.replace(/ /g, ''))) return false;   // los números largos (un teléfono) no se anotan
+  const a = BUSQ.get(busqAct), b = BUSQ.get(t) || {}, r = V.hallar(t);
+  if (a && a !== b && t.startsWith(busqAct) && !a.f && !a.e) BUSQ.delete(busqAct);   // hizo una pausa y siguió escribiendo
+  b.n = r.ok ? r.l.length : 0; b.f = b.f || firme;
+  BUSQ.set(t, b); busqAct = t;
+  return true;
+}
+function eligioBusq(p) {
+  const a = BUSQ.get(busqAct), t = V.completar(busqAct, p);
+  if (!a || a.p) return;
+  if (t !== busqAct && !a.e) { BUSQ.delete(busqAct); anotarBusq(t, true); }
+  BUSQ.get(busqAct).p = p.nombre;
+}
+function enviarBusq() {
+  if (q) anotarBusq(q);
+  const l = [];
+  BUSQ.forEach((a, t) => { if (!a.e || (a.p && !a.pe)) l.push([t, a.n, a.e ? 0 : 1, a.pe ? '' : a.p || '']); a.e = 1; a.pe = !!a.p; });
+  let no = !window.BUSCAR_COMO || !CONFIG.api || !l.length;   // el catálogo trae BUSCAR_COMO si Tienda.gs ya sabe anotar búsquedas
+  try { no = no || !!localStorage.getItem(NO_CONTAR); } catch (e) {}
+  if (no) return;
+  const cuerpo = JSON.stringify({ accion: 'busquedas', lista: l.slice(0, 40) });
+  if (!navigator.sendBeacon || !navigator.sendBeacon(CONFIG.api, cuerpo)) fetch(CONFIG.api, { method: 'POST', body: cuerpo, keepalive: true, mode: 'no-cors' }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enviarBusq(); });
+addEventListener('pagehide', enviarBusq);
+/* Elegir: abrir o agregar un producto desde las sugerencias o desde los resultados */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('#sug a, #main a, #main button'), enSug = b && b.closest('#sug');
+  if (!b || b.closest('#col') || (!enSug && vista !== 'buscar')) return;
+  const h = b.getAttribute('href') || '', d = b.dataset;
+  const p = h.startsWith('#p-') ? T.PS[h.slice(3)] : d.tam ? P[+d.tam] : d.c && +d.d > 0 ? (V.porCod(d.c) || {}).p : null;
+  if (p && anotarBusq(enSug ? q : qb, true)) eligioBusq(p);
+}, true);
+function alternarNoContar() {
+  let no = false;
+  try { no = !localStorage.getItem(NO_CONTAR); if (no) localStorage.setItem(NO_CONTAR, '1'); else localStorage.removeItem(NO_CONTAR); } catch (e) {}
+  T.aviso(toast, no ? 'En este dispositivo no se anotan las búsquedas' : 'En este dispositivo se anotan las búsquedas');
+}
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button,a'); if (!b) return;
@@ -1148,7 +1323,11 @@ var Nucleo = (function () {
     [/^TOMATE SECOS\b/i, 'TOMATE SECO'],
     [/^TOMATE SECO SELECION\b/i, 'TOMATE SECO SELECCION'],
     [/^PAN RALLADO X (\d+ KG) EXCLUSIVO$/i, 'PAN RALLADO EXCLUSIVO X $1'],
-    [/^PAN RALLADO (\d+) X (\d+ GR?) EXCLUSIVO$/i, 'PAN RALLADO EXCLUSIVO X $2 PACK X $1 U']
+    [/^PAN RALLADO (\d+) X (\d+ GR?) EXCLUSIVO$/i, 'PAN RALLADO EXCLUSIVO X $2 PACK X $1 U'],
+    // 22/12/2026: el mismo producto con dos escrituras salía repetido, con los tamaños separados
+    [/^SEMILLA GIRASOL (X )?(\d+ (?:GR|KG))$/i, 'SEMILLA DE GIRASOL X $2'],
+    [/^PIMIENTA NEGRA GRANO BRAZIL\b/i, 'PIMIENTA NEGRA GRANO BRASIL'],
+    [/^CASTAÑAS DE PARA\b/i, 'CASTAÑAS DE PARÁ']
   ];
   var RE_TAMANIO = /\(?\s*(?:\bX\s*)?(\d+(?:[.,]\d+)?)\s*(GRAMOS|KILOS?|KGS?|GRS?|G|CC|ML|LTS?|L|UN|U)\.?\s*\)?\s*$/i;
   var RE_CALIFICADOR = /\s+(ATM|ZIPPER|VIDRIO|3 ARROYOS)\s*$/i;
@@ -1166,7 +1345,7 @@ var Nucleo = (function () {
     MAIZ: 'maíz', MANI: 'maní', MEDALLON: 'medallón', OREGANO: 'orégano', PECAN: 'pecán',
     PIMENTON: 'pimentón', SELECCION: 'selección', SESAMO: 'sésamo', VACIO: 'vacío',
     YAMANI: 'yamaní', MOL: 'molido', COND: 'condimento',
-    PERU: 'Perú', BRAZIL: 'Brasil', HIMALAYA: 'Himalaya', WILLIAMS: 'Williams',
+    PERU: 'Perú', BRAZIL: 'Brasil', BRASIL: 'Brasil', CASCARA: 'cáscara', ORGANICA: 'orgánica', BOLSON: 'bolsón', HIMALAYA: 'Himalaya', WILLIAMS: 'Williams',
     CAROLINA: 'Carolina', KOSHIHIKARI: 'Koshihikari', CARNAROLI: 'Carnaroli',
     MAIZENA: 'Maizena', AJINOMOTO: 'Ajinomoto', AGUILA: 'Águila', ROCKLETS: 'Rocklets',
     MAPSA: 'Mapsa', ALHILD: 'Alhild', ENTRENUTS: 'Entrenuts', SAKANASHI: 'Sakanashi', KROCANTI: 'Krocanti', ARROYOS: 'Arroyos', IRAN: 'Irán',
@@ -1225,6 +1404,7 @@ var Nucleo = (function () {
         var k = sinTildes(w).toUpperCase();
         return Object.prototype.hasOwnProperty.call(PALABRAS, k) ? PALABRAS[k] : w;
       })
+      .replace(/(^| )pará(?= |$)/, '$1Pará')   // el estado de Brasil; sin tilde es la preposición ("mix para pan dulce")
       .replace(/§([a-z0-9]{1,3})§/g, function (m, x) { return x.toUpperCase(); })
       .replace(/\s+/g, ' ').trim();
     return s.charAt(0).toUpperCase() + s.slice(1);
@@ -1389,13 +1569,30 @@ var Catalogo = (function () {
     return 'otros';
   }
 
+  /* La planilla manda una categoría general (Tienda.gs); acá se afina por el comienzo del nombre: cada producto donde el
+     cliente lo busca. Gana la primera regla. Para mover un producto o sumar una categoría alcanza con tocar esta lista
+     (los nombres y el orden de las categorías están en CATS, en index.html). */
+  var POR_NOMBRE = [
+    [/^(mix de semillas?|semillas?|chia|lino|sesamo|amapola|amaranto|girasol|zapallo)( |$)/, 'semillas'],
+    [/^(berry )?mix( |$)/, 'mixes'],
+    [/^(pasta|manteca|mantequilla|crema) de (mani|sesamo|almendra|caju|castana|avellana|pistacho)|^mermelada|^dulce de |^tahin/, 'endulzantes'],
+    [/^(almohaditas|aritos|bolitas cereal)( |$)/, 'cereales'],
+    [/^soja texturizada/, 'legumbres'],
+    [/^hongos?( |$)/, 'otros']
+  ];
+  function categoria(nombre, dePlanilla) {
+    var n = Nucleo.normal(nombre || '').trim();
+    for (var i = 0; i < POR_NOMBRE.length; i++) if (POR_NOMBRE[i][0].test(n)) return POR_NOMBRE[i][1];
+    return catDe(dePlanilla);
+  }
+
   // Filas de la API → productos en el formato compacto que usa la tienda
   function compactar(api) {
-    var filas = api.filas.map(function (f) { return { codigo: String(f[0]), nombre: f[1], precio: f[2], categoria: api.cats[f[3]] }; });
+    var filas = api.filas.map(function (f) { return { codigo: String(f[0]), nombre: f[1], precio: f[2], categoria: categoria(f[1], api.cats[f[3]]) }; });
     var nombres = {};
     filas.forEach(function (f) { nombres[f.codigo] = f.nombre; });
     var r = Math.round;
-    var productos = Nucleo.construir(filas, catDe).map(function (p) {
+    var productos = Nucleo.construir(filas, function (id) { return id; }).map(function (p) {
       var slug = p.orden.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       var pres = function (x) {
         var a = Nucleo.ahorro(p, x), pk = Nucleo.porKilo(x);
@@ -1465,6 +1662,7 @@ var Catalogo = (function () {
     var c = compactar(api);
     window.CATALOGO = c.productos;
     window.NOMBRES_LISTA = c.nombres;
+    window.BUSCAR_COMO = api.buscar || null;   // columna BUSCAR COMO de la hoja Búsquedas: { "lo que escriben": "cómo buscarlo" }
     var bloques = document.querySelectorAll('script[type="text/x-tienda"]');
     for (var i = 0; i < bloques.length; i++) {
       var s = document.createElement('script');
@@ -1480,6 +1678,7 @@ var Catalogo = (function () {
       // Abre al instante con la copia y revisa la planilla en segundo plano
       arrancar(g.api);
       pedir().then(function (api) {
+        window.BUSCAR_COMO = api.buscar || null;
         if (firma(api) === g.firma) { guardar(api); return; }
         limpiarPedidos(g.api, api);
         guardar(api);
