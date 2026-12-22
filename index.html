@@ -312,7 +312,14 @@ nav.abajo span.b{position:absolute;top:6px;left:calc(50% + 6px);background:var(-
 .resumen{background:var(--salvia);border-radius:18px;padding:16px 18px;position:sticky;top:calc(var(--hh) + 16px)}
 .resumen h2{font-size:18px;margin:0 0 4px}
 .resumen .it{border-color:#d9ded3}
-@media(max-width:899px){.co{grid-template-columns:1fr}.resumen{position:static;order:-1}.enviar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 6px 18px #1e3a2b33}}
+.comb h3{font-size:16px;margin:0 0 2px;color:var(--bosque)}
+.comb .it:last-child{border-bottom:0}
+.comb .addT{height:38px;padding:0 14px;font-size:14px}
+.carro .comb{padding:16px 0 8px}
+.co-r{position:sticky;top:calc(var(--hh) + 16px);display:grid;gap:14px}
+.co-r .resumen{position:static}
+.co-r .comb{border:1px solid var(--linea);border-radius:18px;padding:14px 18px 6px}
+@media(max-width:899px){.co{grid-template-columns:1fr}.co-r{display:contents}.co-r .comb{order:-1}.co-r .comb .it:nth-of-type(2){border-bottom:0}.co-r .comb .it:nth-of-type(n+3){display:none}.resumen{position:static;order:-1}.enviar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 6px 18px #1e3a2b33}}
 .ok-p{max-width:620px;margin:auto;text-align:center;padding:44px 16px;display:grid;gap:10px;justify-items:center}
 .ok-p .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orot)}
 .ok-p .num{font:800 44px/1 var(--ui);color:var(--bosque)}
@@ -928,6 +935,47 @@ function listado(titulo, lista, actual, ordenar, parecidos) {
 function itemsHTML() {
   return ped.items().map(i => `<div class="it"><img src="${V.foto(i.p, true)}" alt="" width="52" height="52"><div><a href="#p-${i.p.slug}">${E(i.p.nombre)}</a><small>${E(etq(i.x))} · ${plata(i.sub)}</small></div>${paso(i.cod, i.q, i.p.nombre)}</div>`).join('');
 }
+/* "Combina con tu pedido" (22/12/2026: sin pedido mínimo, con sugerencias). Qué ofrecer según el grupo de lo que ya eligieron, en orden. Sale de
+   los 151 pedidos del 1/6 al 16/12/2026: primero, lo más vendido de los grupos que más se llevan juntos; donde hay pocos datos, para qué se usa.
+   Son nombres de productos de la tienda; si uno deja la lista, se saltea. */
+const COMBINA = {
+  cereales: ['Mix europeo sin pasas', 'Nuez mariposa extra light premium', 'Miel pura 100%', 'Pasas de uva jumbo', 'Semilla de chía', 'Arándanos rojos cranberry'],
+  granos: ['Aceite de oliva extra premium blend', 'Lentejas nacional', 'Pasas de uva jumbo', 'Condimento para arroz', 'Ajo en polvo', 'Cúrcuma'],
+  legumbres: ['Arroz yamaní integral', 'Aceite de oliva extra premium blend', 'Pimentón dulce premium', 'Bicarbonato de sodio', 'Comino molido', 'Sal marina fina'],
+  mixes: ['Avena instantánea', 'Pasta de maní natural Entrenuts', 'Copos de maíz sin azúcar', 'Semilla de chía', 'Miel pura 100%', 'Mix de semillas'],
+  'frutos-secos': ['Pasas de uva jumbo', 'Arándanos rojos cranberry', 'Avena instantánea', 'Ciruelas sin carozo premium', 'Miel pura 100%', 'Mix de semillas'],
+  'frutas-secas': ['Nuez mariposa extra light premium', 'Maní tostado sin sal', 'Avena instantánea', 'Granola energética', 'Almendras', 'Castañas de cajú tostadas'],
+  semillas: ['Mix europeo sin pasas', 'Avena instantánea', 'Harina integral', 'Miel pura 100%', 'Nuez mariposa extra light premium', 'Sal marina fina'],
+  harinas: ['Polvo para hornear', 'Avena extra fina', 'Nuez mariposa extra light premium', 'Semilla de chía', 'Azúcar rubia', 'Esencia de vainilla'],
+  especias: ['Sal marina fina', 'Aceite de oliva extra premium blend', 'Arroz yamaní integral', 'Garbanzos', 'Lentejas nacional', 'Soja texturizada m'],
+  sales: ['Pimentón dulce premium', 'Ajo en polvo', 'Garbanzos', 'Aceite de oliva extra premium blend', 'Arroz yamaní integral', 'Harina integral'],
+  endulzantes: ['Mix premium con banana y avellana', 'Avena instantánea', 'Granola energética', 'Nuez mariposa extra light premium', 'Canela molida', 'Harina de avena'],
+  chocolateria: ['Pasas de uva jumbo', 'Coco rallado high fat premium', 'Avena extra fina', 'Almendras', 'Castañas de cajú tostadas', 'Miel pura 100%'],
+  coco: ['Cacao en polvo alcalino', 'Harina de almendras', 'Azúcar mascabo premium', 'Avena instantánea', 'Ciruelas sin carozo premium', 'Almendras'],
+  otros: ['Arroz yamaní integral', 'Ajo en polvo', 'Lentejas nacional', 'Pimentón dulce premium', 'Sal marina fina', 'Harina integral'],
+  infusiones: ['Azúcar mascabo premium', 'Miel pura 100%', 'Granola energética', 'Mix premium con banana y avellana', 'Avena instantánea', 'Canela molida'],
+  picada: ['Maní tostado salado', 'Mix cervecero', 'Palitos clásico salados', 'Maní japonés clásico', 'Castañas de cajú tostadas y saladas'],
+  sushi: ['Salsa de soja Sakanashi amarilla', 'Arroz Koshihikari sushi', 'Semilla de sésamo blanco', 'Jengibre en polvo'],
+  siempre: ['Aceite de oliva extra premium blend', 'Avena instantánea', 'Mix europeo sin pasas', 'Granola energética', 'Nuez mariposa extra light premium', 'Pasta de maní natural Entrenuts']
+};
+const GRUPO_C = [[/^(salsa de soja|arroz koshihikari)/, 'sushi'], [/^(arroz|trigo|maiz pisado)/, 'granos'], [/^(cafe|yerba|maca|moringa)/, 'infusiones'], [/^(palitos|pochoclos|mani tostado salado|mani japones|mix cervecero|combo snack)/, 'picada'], [/^combo (desayuno|cereales)/, 'cereales'], [/^combo guisero/, 'legumbres'], [/^esencia/, 'harinas']];
+const grupoC = (p) => { const n = V.normal(p.nombre); return (GRUPO_C.find(g => g[0].test(n)) || [0, p.cat])[1]; };
+const claseC = (p) => { const n = V.normal(p.nombre); return /^(semilla|mix de semillas)/.test(n) ? n : n.split(' ')[0]; };   // no ofrece otra nuez a quien ya lleva nuez
+/* El tamaño que se ofrece: hasta 1 kg (especias, 250 g), el más económico de $2.500 o más; si todos valen menos, el más grande de esos */
+function tamC(p) {
+  const l = (p.regla.length ? p.regla : p.todas).slice().sort((a, b) => a.precio - b.precio), c = l.filter(x => x.pk && x.precio / x.pk <= (p.cat === 'especias' ? .26 : 1.01)), u = c.length ? c : l.slice(0, 1);
+  return u.find(x => x.precio >= 2500) || u[u.length - 1];
+}
+function sugeridos() {
+  const its = ped.items().map(i => i.p), pts = new Map(), hay = new Set(its.map(claseC).concat(its.flatMap(p => p.trae ? V.normal(p.trae).split(/[^a-z]+/) : [])));   // ni lo que ya trae un combo
+  [...new Set(its.map(grupoC))].forEach(g => T.varios(COMBINA[g] || []).forEach((p, i) => pts.set(p, (pts.get(p) || 0) + 6 - i)));
+  T.varios(COMBINA.siempre).forEach((p, i) => { if (!pts.has(p)) pts.set(p, -i); });
+  return [...pts].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(p => !hay.has(claseC(p)) && hay.add(claseC(p))).slice(0, 3).map(p => ({ p, x: tamC(p) }));
+}
+function combHTML() {
+  return `<h3>Combina con tu pedido</h3>${sugeridos().map(({ p, x }) => `<div class="it"><img src="${V.foto(p, true)}" alt="" width="52" height="52"><div><a href="#p-${p.slug}">${E(p.nombre)}</a><small>${E(etq(x))} · ${plata(x.precio)}</small></div><button type="button" class="addT" data-c="${E(x.cod)}" data-d="1" aria-label="Agregar ${E(p.nombre)} ${E(etq(x))}">Agregar</button></div>`).join('')}`;
+}
+let ultC = 0;   // cada toque cambia las sugerencias: medio segundo de pausa evita agregar dos cosas con un doble toque
 const repBtn = () => T.ultimo(CLAVE) ? '<button class="btn sec" data-repetir>Repetir mi último pedido</button>' : '';
 function col() {
   const c = $('#col'); if (!c) return;
@@ -959,7 +1007,7 @@ function producto(p) {
 function pintarCarro() {
   const it = ped.items();
   $('#carro').innerHTML = `<div class="ca"><h2>Tu pedido</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></div>` + (it.length
-    ? `<div class="items">${itemsHTML()}</div><div class="pie-c"><div class="tot"><span>Total</span><span>${plata(ped.total())}</span></div><a class="btn" href="#pedido">Finalizar pedido</a><button class="btn sec" data-cerrar>Seguir comprando</button></div>`
+    ? `<div class="items">${itemsHTML()}<section class="comb">${combHTML()}</section></div><div class="pie-c"><div class="tot"><span>Total</span><span>${plata(ped.total())}</span></div><a class="btn" href="#pedido">Finalizar pedido</a><button class="btn sec" data-cerrar>Seguir comprando</button></div>`
     : `<div class="items"><p class="nada" style="padding-top:16px">Tu pedido está vacío.</p></div><div class="pie-c">${repBtn()}<button class="btn" data-cerrar>Ver productos</button></div>`);
 }
 function checkout() {
@@ -977,7 +1025,7 @@ function checkout() {
       <p class="nt">No pagás ahora. Cuando tu pedido esté armado, te escribimos por WhatsApp con el total, entrega incluida, y coordinamos el pago.</p>
       <button class="btn enviar" id="penv">Enviar pedido · ${plata(ped.total())}</button>
     </form></div>
-    <aside class="resumen"><h2>Tu pedido</h2><div id="ritems">${itemsHTML()}</div><div class="tot"><span>Total de productos</span><span id="rtot">${plata(ped.total())}</span></div></aside>
+    <div class="co-r"><aside class="resumen"><h2>Tu pedido</h2><div id="ritems">${itemsHTML()}</div><div class="tot"><span>Total de productos</span><span id="rtot">${plata(ped.total())}</span></div></aside><section class="comb" id="comb">${combHTML()}</section></div>
   </div></div>`;
 }
 /* Datos del cliente recordados en este navegador (si lo eligió) */
@@ -1157,7 +1205,7 @@ ped.escuchar(() => {
   if (vista.startsWith('p-') && fp) { $('#tamsP').innerHTML = filasTam(fp); $('#enP').innerHTML = enPedHTML(fp); }
   if (vista === 'pedido') {
     if (!ped.bultos() || !$('#ritems')) ruta();
-    else { $('#ritems').innerHTML = itemsHTML(); $('#rtot').textContent = plata(ped.total()); $('#penv').textContent = 'Enviar pedido · ' + plata(ped.total()); }
+    else { $('#ritems').innerHTML = itemsHTML(); $('#comb').innerHTML = combHTML(); $('#rtot').textContent = plata(ped.total()); $('#penv').textContent = 'Enviar pedido · ' + plata(ped.total()); }
   }
 });
 
@@ -1236,6 +1284,7 @@ document.addEventListener('click', (e) => {
   if (d.cerrar !== undefined) { cerrarTodo(); return; }
   if (d.tam) { abrirTam(P[+d.tam]); return; }
   if (d.c) {
+    if (b.closest('.comb')) { if (Date.now() - ultC < 500) return; ultC = Date.now(); }
     const antes = ped.cant(d.c);
     ped.poner(d.c, antes + +d.d);
     if (!antes && +d.d > 0 && !document.querySelector('.velo.ver') && !vista.startsWith('p-')) { const r = V.porCod(d.c); T.aviso(toast, `Agregaste ${r.p.nombre} ${etq(r.x)}`); }
