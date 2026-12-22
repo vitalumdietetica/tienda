@@ -78,6 +78,9 @@ nav.menu>div>ul>li{position:relative}
 nav.menu>div>ul>li>a{display:block;padding:11px 12px;font-size:14px;font-weight:700;text-decoration:none;color:var(--bosque)}
 nav.menu>div>ul>li>a:hover,nav.menu>div>ul>li>a[aria-current=page]{color:var(--hoja)}
 nav.menu .ofm{color:#A0522D}
+#menu .mas{display:none}   /* desde 1440 px entran las 13 categorías en la fila; en pantallas más angostas, cuatro van en "Más" */
+@media(max-width:1439px){#menu .ancha{display:none}#menu .mas{display:block}}
+@media(min-width:1440px){nav.menu>.w{max-width:none}nav.menu>div>ul>li>a{padding-inline:clamp(8px,3vw - 35px,12px)}}
 @media(max-width:1179px){nav.menu>div>ul>li>a{padding:11px 6px;font-size:13.5px}}
 @media(max-width:999px){nav.menu>div>ul>li>a{padding:11px 4px;font-size:13px}}  /* con "Todos" entran las 13 opciones en una fila desde 900 px */
 .mega{position:absolute;left:50%;transform:translateX(-50%) scale(0);top:100%;background:#fff;border:1px solid var(--linea);border-radius:0 0 14px 14px;box-shadow:0 16px 32px #0001;padding:16px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;width:min(560px,90vw);z-index:5;visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .2s;}
@@ -426,7 +429,7 @@ var CONFIG = {
 var V = (function () {
   'use strict';
   /* Por orden alfabético (decisión de Vitalum, 22/12/2026). El 1 marca las menos vendidas del 1/6 al 16/12/2026: en la computadora van
-     en "Más", porque las 13 no entran en la fila del menú. Qué producto va en cada una: POR_NOMBRE, en el cargador del catálogo. */
+     en "Más" cuando las 13 no entran en la fila del menú (menos de 1440 px). Qué producto va en cada una: POR_NOMBRE, en el cargador del catálogo. */
   var CATS = [
     ['otros', 'Almacén', 'Almacén'],
     ['cereales', 'Cereales, arroces y avenas', 'Cereales'],
@@ -847,14 +850,15 @@ function cerrarTodo() { $$('.velo').forEach(v => v.classList.remove('ver')); doc
 
 /* Menú de escritorio (de la 4), hoja de categorías del celular (de la 5) */
 const EN_MAS = CATS.filter(c => c.mas);
-$('#menu').innerHTML = '<li><a href="#todos">Todos</a></li>' + CATS.filter(c => !c.mas).map(c => `<li><a href="#cat-${c.id}">${E(c.corto)}</a><div class="mega">${P.filter(p => p.cat === c.id).slice(0, 10).map(p => `<a href="#p-${p.slug}">${E(p.nombre)}</a>`).join('')}<a class="vt" href="#cat-${c.id}">Ver todo en ${E(c.corto.toLowerCase())} (${c.n})</a></div></li>`).join('')
-  + (EN_MAS.length ? `<li><a href="#todos">Más</a><div class="mega">${EN_MAS.map(c => `<a href="#cat-${c.id}">${E(c.corto)} (${c.n})</a>`).join('')}</div></li>` : '')
+$('#menu').innerHTML = '<li><a href="#todos">Todos</a></li>' + CATS.map(c => `<li${c.mas ? ' class="ancha"' : ''}><a href="#cat-${c.id}">${E(c.corto)}</a><div class="mega">${P.filter(p => p.cat === c.id).slice(0, 10).map(p => `<a href="#p-${p.slug}">${E(p.nombre)}</a>`).join('')}<a class="vt" href="#cat-${c.id}">Ver todo en ${E(c.corto.toLowerCase())} (${c.n})</a></div></li>`).join('')
+  + (EN_MAS.length ? `<li class="mas"><a href="#todos">Más</a><div class="mega">${EN_MAS.map(c => `<a href="#cat-${c.id}">${E(c.corto)} (${c.n})</a>`).join('')}</div></li>` : '')
   + (COMBOS.length ? `<li><a href="#combos">Combos</a></li>` : '') + (OFERTAS.length ? `<li><a class="ofm" href="#ofertas">Ofertas</a></li>` : '');
 /* Cada menú desplegable se corre lo justo para no salirse de la pantalla */
 function ubicarMega(li) {
   const m = li.querySelector('.mega'); if (!m) return;
   m.style.transform = 'translateX(-50%)'; m.style.visibility = 'hidden'; m.style.display = 'grid';
-  const r = m.getBoundingClientRect(), d = r.left < 12 ? 12 - r.left : r.right > innerWidth - 12 ? innerWidth - 12 - r.right : 0;
+  const an = document.documentElement.clientWidth;   // sin contar la barra de desplazamiento de Windows
+  const r = m.getBoundingClientRect(), d = r.left < 12 ? 12 - r.left : r.right > an - 12 ? an - 12 - r.right : 0;
   m.style.display = ''; m.style.visibility = '';
   m.style.transform = d ? `translateX(calc(-50% + ${Math.round(d)}px))` : '';
 }
