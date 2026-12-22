@@ -610,13 +610,18 @@ var T = (function () {
     'Mix económico': 'Almendras, nueces, maní, pasas de uva y semillas de girasol.',
     'Mix premium con banana y avellana': 'Almendras, nueces, castañas de cajú, nuez pecán, avellanas, pasas de uva, maní sin sal y banana chips.'
   };
-  /* Descripción de los productos de marca, por slug: datos de la etiqueta y de la página del fabricante.
-     Pasta de maní Entrenuts 370 g (22/12/2026): entrenuts.com.ar/es/productos/pasta-de-mani-natural */
+  /* Descripción de los productos de marca, por slug (22/12/2026).
+     Pasta de maní Entrenuts 370 g: etiqueta y entrenuts.com.ar/es/productos/pasta-de-mani-natural
+     Yerba Alhild 1 kg: etiqueta; origen y secado, según dos vendedores (el estacionamiento no: dicen 12, 18 o 24 meses) */
   var DESCRIPCION = {
     'pasta-de-mani-natural-entrenuts': [
       'Hecha solo con maní: sin azúcar agregada, sin aceite de palma y sin conservantes. Sin gluten y vegana, según su etiqueta. Frasco de 370 g.',
       'Va bien en tostadas, frutas, yogur, licuados y repostería.',
       'Es normal que el aceite del maní se separe: mezclala antes de usarla. No necesita heladera; guardala en un lugar fresco y seco.'
+    ],
+    'yerba-mate-alhild': [
+      'Yerba mate elaborada con palo, de Oberá, Misiones. Secado tradicional en cinta y envasada en origen. Paquete de 1 kg.',
+      'Una vez abierta, pasala a un recipiente hermético y guardala en un lugar fresco y seco, lejos de los olores fuertes.'
     ]
   };
   function descripcion(p) { return DESCRIPCION[p.slug] || []; }
