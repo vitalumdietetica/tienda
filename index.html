@@ -776,7 +776,7 @@ var T = (function () {
   var WA_URL = 'https://wa.me/' + CONFIG.whatsapp;
 
   var tt = null;
-  function aviso(el, texto) { el.textContent = texto; el.classList.add('ver'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('ver'); }, 1800); }
+  function aviso(el, texto, ms) { el.textContent = texto; el.classList.add('ver'); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove('ver'); }, ms || 1800); }
 
   /* Último pedido enviado desde este navegador, para "Repetir". null si no hay ninguno. */
   function ultimo(clave) {
@@ -1183,7 +1183,8 @@ function ruta() {
   const ch = $('#chips a[aria-current]'); if (ch) ch.scrollIntoView({ block: 'nearest', inline: 'center' });
   const volver = previa.startsWith('p-') && pos[v] != null && !v.startsWith('p-');
   scrollTo(0, volver ? pos[v] : 0);
-  if (h === 'no-contar') alternarNoContar();
+  if (h === 'pedido' && ped.bultos()) pasoVisita(3);
+  if (h === 'no-contar' || h === 'contar') contarAca(h === 'contar');
 }
 addEventListener('hashchange', ruta);
 
@@ -1199,6 +1200,7 @@ function sliderInit() {
 
 /* Cada cambio del pedido se refleja en todo lo que está a la vista */
 ped.escuchar(() => {
+  if (ped.bultos()) pasoVisita(2);
   refrescarAcc(); col(); contadores();
   if ($('#veloC').classList.contains('ver')) pintarCarro();
   if (tp) hojaTam();
@@ -1230,8 +1232,8 @@ document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.busca'
 
 /* Registro de búsquedas: qué se escribe, cuántos productos salen y cuál se elige, sin ningún dato de quien busca. Sirve para que
    encuentren mejor lo que hay y para saber qué productos sumar. Viaja todo junto, cuando la página se cierra o pasa a segundo plano,
-   y Tienda.gs lo anota en la hoja Búsquedas. Para que no cuente las propias: abrir una vez la tienda con #no-contar en cada dispositivo. */
-const BUSQ = new Map(), NO_CONTAR = CLAVE + '-no-contar';   // texto → { n: resultados, p: elegido, f: confirmada, e: enviada, pe: elección enviada }
+   y Tienda.gs lo anota en la hoja Búsquedas. */
+const BUSQ = new Map();   // texto → { n: resultados, p: elegido, f: confirmada, e: enviada, pe: elección enviada }
 let busqAct = '', busqReloj = 0;
 function anotarBusq(t, firme) {
   clearTimeout(busqReloj);
@@ -1254,14 +1256,8 @@ function enviarBusq() {
   if (q) anotarBusq(q);
   const l = [];
   BUSQ.forEach((a, t) => { if (!a.e || (a.p && !a.pe)) l.push([t, a.n, a.e ? 0 : 1, a.pe ? '' : a.p || '']); a.e = 1; a.pe = !!a.p; });
-  let no = !window.BUSCAR_COMO || !CONFIG.api || !l.length;   // el catálogo trae BUSCAR_COMO si Tienda.gs ya sabe anotar búsquedas
-  try { no = no || !!localStorage.getItem(NO_CONTAR); } catch (e) {}
-  if (no) return;
-  const cuerpo = JSON.stringify({ accion: 'busquedas', lista: l.slice(0, 40) });
-  if (!navigator.sendBeacon || !navigator.sendBeacon(CONFIG.api, cuerpo)) fetch(CONFIG.api, { method: 'POST', body: cuerpo, keepalive: true, mode: 'no-cors' }).catch(() => {});
+  if (window.BUSCAR_COMO && l.length && seCuenta()) mandar({ accion: 'busquedas', lista: l.slice(0, 40) });   // el catálogo trae BUSCAR_COMO si Tienda.gs ya sabe anotar búsquedas
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') enviarBusq(); });
-addEventListener('pagehide', enviarBusq);
 /* Elegir: abrir o agregar un producto desde las sugerencias o desde los resultados */
 document.addEventListener('click', (e) => {
   const b = e.target.closest('#sug a, #main a, #main button'), enSug = b && b.closest('#sug');
@@ -1270,11 +1266,48 @@ document.addEventListener('click', (e) => {
   const p = h.startsWith('#p-') ? T.PS[h.slice(3)] : d.tam ? P[+d.tam] : d.c && +d.d > 0 ? (V.porCod(d.c) || {}).p : null;
   if (p && anotarBusq(enSug ? q : qb, true)) eligioBusq(p);
 }, true);
-function alternarNoContar() {
-  let no = false;
-  try { no = !localStorage.getItem(NO_CONTAR); if (no) localStorage.setItem(NO_CONTAR, '1'); else localStorage.removeItem(NO_CONTAR); } catch (e) {}
-  T.aviso(toast, no ? 'En este dispositivo no se anotan las búsquedas' : 'En este dispositivo se anotan las búsquedas');
+
+/* Visitas: cuántos entran y hasta dónde llegan (1 entrar, 2 agregar algo, 3 ir a finalizar, 4 enviar el pedido), sin ningún dato de
+   quien entra. Cada dispositivo cuenta una vez por día en cada paso; llegar a uno supone los anteriores. Tienda.gs lo suma en la hoja Visitas. */
+const VISITA = CLAVE + '-visita';
+let visMem = null, visReloj = 0;
+function visitaHoy() {   // { d: día, h: hasta qué paso llegó, e: hasta cuál se envió }
+  const d = new Date().toDateString();
+  let v = visMem;
+  try { v = JSON.parse(localStorage.getItem(VISITA)) || v; } catch (e) {}
+  return v && v.d === d ? v : { d, h: 0, e: 0 };
 }
+function guardarVisita(v) { visMem = v; try { localStorage.setItem(VISITA, JSON.stringify(v)); } catch (e) {} }
+function pasoVisita(n) {
+  const v = visitaHoy();
+  if (n > v.h) { v.h = n; guardarVisita(v); }
+  if (v.h > v.e) { clearTimeout(visReloj); visReloj = setTimeout(enviarVisita, 3000); }
+}
+function enviarVisita() {
+  const v = visitaHoy(), pasos = [];
+  for (let i = v.e + 1; i <= v.h; i++) pasos.push(i);
+  if (!pasos.length || !window.CONTAR_VISITAS || !seCuenta()) return;   // el catálogo trae CONTAR_VISITAS si Tienda.gs ya sabe anotarlas
+  v.e = v.h; guardarVisita(v);
+  mandar({ accion: 'visitas', pasos });
+}
+function entrar() { if (document.visibilityState === 'visible') pasoVisita(1); }   // una pestaña abierta de fondo cuenta recién cuando se mira
+
+/* Lo que comparten: no se cuentan los robots ni los dispositivos donde se abrió una vez la tienda con #no-contar (#contar lo deshace) */
+const NO_CONTAR = CLAVE + '-no-contar';
+function seCuenta() {
+  if (!CONFIG.api || navigator.webdriver || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return false;
+  try { return !localStorage.getItem(NO_CONTAR); } catch (e) { return true; }
+}
+function contarAca(si) {
+  try { if (si) localStorage.removeItem(NO_CONTAR); else localStorage.setItem(NO_CONTAR, '1'); } catch (e) {}
+  T.aviso(toast, si ? 'Este dispositivo se cuenta' : 'Este dispositivo ya no se cuenta', 6000);
+}
+function mandar(datos) {   // sigue su camino aunque se cierre la página
+  const cuerpo = JSON.stringify(datos);
+  if (!navigator.sendBeacon || !navigator.sendBeacon(CONFIG.api, cuerpo)) fetch(CONFIG.api, { method: 'POST', body: cuerpo, keepalive: true, mode: 'no-cors' }).catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { enviarBusq(); enviarVisita(); } else entrar(); });
+addEventListener('pagehide', () => { enviarBusq(); enviarVisita(); });
 
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button,a'); if (!b) return;
@@ -1328,7 +1361,7 @@ document.addEventListener('submit', (e) => {
     items: its.map(i => ({ cod: i.cod, nombre: i.p.nombre, etq: etq(i.x), q: i.q, precio: i.x.precio, sub: i.sub })), total: ped.total() };
   recordar($('#f-rec').checked ? { nombre: o.nombre, tel: o.tel, ent: o.ent, dir: o.dir } : null);
   $('#penv').disabled = true;
-  enviarPedido(o, (num) => { o.num = num; enviado = o; T.guardarUltimo(CLAVE, its, num); location.hash = 'listo'; ped.vaciar(); });
+  enviarPedido(o, (num) => { o.num = num; enviado = o; T.guardarUltimo(CLAVE, its, num); pasoVisita(4); location.hash = 'listo'; ped.vaciar(); });
 });
 const medir = () => {
   const h = $('#hdr'), st = document.documentElement.style;
@@ -1337,7 +1370,7 @@ const medir = () => {
 };
 new ResizeObserver(medir).observe($('#hdr'));
 addEventListener('resize', medir);
-medir(); ruta();
+medir(); ruta(); entrar();
 }
 </script>
 <script>
@@ -1713,6 +1746,12 @@ var Catalogo = (function () {
     return dos(d.getDate()) + '/' + dos(d.getMonth() + 1) + ' ' + dos(d.getHours()) + ':' + dos(d.getMinutes());
   }
 
+  // Lo que la planilla le avisa a la tienda, además de los productos
+  function avisosDe(api) {
+    window.BUSCAR_COMO = api.buscar || null;   // columna BUSCAR COMO de la hoja Búsquedas: { "lo que escriben": "cómo buscarlo" }
+    window.CONTAR_VISITAS = !!api.visitas;     // Tienda.gs ya sabe anotar las visitas (apps-script/paso-7)
+  }
+
   var arrancada = false;
   function arrancar(api) {
     if (arrancada) return;
@@ -1720,7 +1759,7 @@ var Catalogo = (function () {
     var c = compactar(api);
     window.CATALOGO = c.productos;
     window.NOMBRES_LISTA = c.nombres;
-    window.BUSCAR_COMO = api.buscar || null;   // columna BUSCAR COMO de la hoja Búsquedas: { "lo que escriben": "cómo buscarlo" }
+    avisosDe(api);
     var bloques = document.querySelectorAll('script[type="text/x-tienda"]');
     for (var i = 0; i < bloques.length; i++) {
       var s = document.createElement('script');
@@ -1736,7 +1775,7 @@ var Catalogo = (function () {
       // Abre al instante con la copia y revisa la planilla en segundo plano
       arrancar(g.api);
       pedir().then(function (api) {
-        window.BUSCAR_COMO = api.buscar || null;
+        avisosDe(api);
         if (firma(api) === g.firma) { guardar(api); return; }
         limpiarPedidos(g.api, api);
         guardar(api);
