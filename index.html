@@ -1268,7 +1268,7 @@ document.addEventListener('click', (e) => {
 }, true);
 
 /* Visitas: cuántos entran y hasta dónde llegan (1 entrar, 2 agregar algo, 3 ir a finalizar, 4 enviar el pedido), sin ningún dato de
-   quien entra. Cada dispositivo cuenta una vez por día en cada paso; llegar a uno supone los anteriores. Tienda.gs lo suma en la hoja Visitas. */
+   quien entra. Cada navegador cuenta una vez por día en cada paso; llegar a uno supone los anteriores. Tienda.gs lo suma en la hoja Visitas. */
 const VISITA = CLAVE + '-visita';
 let visMem = null, visReloj = 0;
 function visitaHoy() {   // { d: día, h: hasta qué paso llegó, e: hasta cuál se envió }
@@ -1292,7 +1292,8 @@ function enviarVisita() {
 }
 function entrar() { if (document.visibilityState === 'visible') pasoVisita(1); }   // una pestaña abierta de fondo cuenta recién cuando se mira
 
-/* Lo que comparten: no se cuentan los robots ni los dispositivos donde se abrió una vez la tienda con #no-contar (#contar lo deshace) */
+/* Lo que comparten: no se cuentan los robots ni los navegadores donde se abrió una vez la tienda con #no-contar (#contar lo deshace).
+   Es por navegador y por perfil: cada cuenta de Chrome guarda lo suyo, y una ventana de incógnito siempre empieza de cero */
 const NO_CONTAR = CLAVE + '-no-contar';
 function seCuenta() {
   if (!CONFIG.api || navigator.webdriver || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return false;
@@ -1300,7 +1301,7 @@ function seCuenta() {
 }
 function contarAca(si) {
   try { if (si) localStorage.removeItem(NO_CONTAR); else localStorage.setItem(NO_CONTAR, '1'); } catch (e) {}
-  T.aviso(toast, si ? 'Este dispositivo se cuenta' : 'Este dispositivo ya no se cuenta', 6000);
+  T.aviso(toast, si ? 'Este navegador se cuenta' : 'Este navegador ya no se cuenta', 6000);
 }
 function mandar(datos) {   // sigue su camino aunque se cierre la página
   const cuerpo = JSON.stringify(datos);
