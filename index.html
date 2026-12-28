@@ -484,7 +484,7 @@ var V = (function () {
      Variantes del de condimentos: las únicas que suman su precio; Mauro: "seguramente sea así" (15/12). Un combo nuevo no recibe tamaño hasta que se cargue acá. */
   var COMBOS = [
     ['combo desayuno', [['Miel', 500], ['avena instantánea', 500], ['granola energética', 500], ['mix eco con banana', 500]]],
-    ['combo snack', [['Palitos salados', 1000], ['mix cervecero', 500], ['maní tostado salado', 500]]],
+    ['combo snack', [['Palitos salados', 1000], ['mix cervecero', 500, 'maní japonés, maíz frito y maní salado'], ['maní tostado salado', 500]]],
     ['combo cereales', [['Almohaditas de chocolate', 500], ['aritos frutales', 500], ['tutuca', 500]]],
     ['combo guisero', [['Lentejas', 500], ['alubias', 500], ['garbanzos', 500], ['arroz blanco', 500], ['arvejas', 500]]],
     ['combo condimentos', [['Ají molido premium', 100], ['condimento para pizza premium', 50], ['provenzal premium', 75], ['pimentón dulce premium', 100], ['orégano premium', 30], ['pimienta negra molida', 100]]]
@@ -500,7 +500,7 @@ var V = (function () {
       p.todas[0].etq = igual ? l.length + ' × ' + peso(l[0][1]) : l.length + ' productos · ' + peso(tot);
       p.trae = igual
         ? serie(l.map(function (i) { return i[0]; })) + ': ' + peso(l[0][1]) + ' de cada uno, ' + peso(tot) + ' en total.'
-        : serie(l.map(function (i) { return i[0] + ' ' + peso(i[1]); })) + ': ' + peso(tot) + ' en total.';
+        : serie(l.map(function (i) { return i[0] + ' ' + peso(i[1]) + (i[2] ? ' (' + i[2] + ')' : ''); })) + ': ' + peso(tot) + ' en total.';
     });
   });
   PRODS.forEach(function (p) { p.todas.forEach(function (x) { PORCOD[x.cod] = { p: p, x: x }; }); });
@@ -734,7 +734,8 @@ var T = (function () {
   function varios(ns) { return ns.map(por).filter(Boolean); }
 
   /* Composición de los mixes confirmada por Vitalum (03/12/2026; "castañas" son castañas de cajú, 15/12/2026).
-     Mix cervecero y mix de semillas no llevan texto hasta que confirme el proveedor. */
+     Mix cervecero: Mauro, 28/12/2026 (va también en el combo snack, en COMBOS). Mix de semillas, para pan dulce y premium garrapiñada
+     no llevan texto hasta que se confirme qué traen. */
   var QUE_LLEVA = {
     'Mix tropical con banana y ananá': 'Nueces, almendras, castañas de cajú, pasas de uva rubias y morochas, maní sin sal, ananá y banana chips.',
     'Mix frutas secas tradicional': 'Almendras, nueces, castañas de cajú, maní sin sal y pasas de uva rubias y morochas.',
@@ -744,7 +745,8 @@ var T = (function () {
     'Mix premium gourmet': 'Almendras, nueces, castañas de cajú y nuez pecán.',
     'Mix eco con banana': 'Almendras, nueces, maní, pasas de uva, semillas de girasol y banana chips.',
     'Mix económico': 'Almendras, nueces, maní, pasas de uva y semillas de girasol.',
-    'Mix premium con banana y avellana': 'Almendras, nueces, castañas de cajú, nuez pecán, avellanas, pasas de uva, maní sin sal y banana chips.'
+    'Mix premium con banana y avellana': 'Almendras, nueces, castañas de cajú, nuez pecán, avellanas, pasas de uva, maní sin sal y banana chips.',
+    'Mix cervecero': 'Maní japonés, maíz frito y maní salado.'
   };
   /* Descripción de los productos de marca, por slug (22/12/2026).
      Pasta de maní Entrenuts 370 g: etiqueta y entrenuts.com.ar/es/productos/pasta-de-mani-natural
