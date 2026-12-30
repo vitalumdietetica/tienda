@@ -735,7 +735,8 @@ var T = (function () {
 
   /* Composición de los mixes confirmada por Vitalum (03/12/2026; "castañas" son castañas de cajú, 15/12/2026).
      Mix cervecero: Mauro, 28/12/2026 (va también en el combo snack, en COMBOS). Mix de semillas: Mauro, 30/12/2026.
-     Mix para pan dulce y mix premium garrapiñada no llevan texto hasta que se confirme qué traen. */
+     Mix para pan dulce y mix premium garrapiñada no llevan texto hasta que se confirme qué traen.
+     Granola energética: Mauro, 30/12/2026 ("Fibra total 4" es un producto de la lista, código 1235). */
   var QUE_LLEVA = {
     'Mix tropical con banana y ananá': 'Nueces, almendras, castañas de cajú, pasas de uva rubias y morochas, maní sin sal, ananá y banana chips.',
     'Mix frutas secas tradicional': 'Almendras, nueces, castañas de cajú, maní sin sal y pasas de uva rubias y morochas.',
@@ -747,11 +748,14 @@ var T = (function () {
     'Mix económico': 'Almendras, nueces, maní, pasas de uva y semillas de girasol.',
     'Mix premium con banana y avellana': 'Almendras, nueces, castañas de cajú, nuez pecán, avellanas, pasas de uva, maní sin sal y banana chips.',
     'Mix cervecero': 'Maní japonés, maíz frito y maní salado.',
-    'Mix de semillas': 'Semillas de girasol, lino, chía y sésamo.'
+    'Mix de semillas': 'Semillas de girasol, lino, chía y sésamo.',
+    'Granola energética': 'Avena tostada, avena instantánea, copos de maíz sin azúcar, almendras tostadas, pasas de uva morochas, semillas de girasol, lino, chía, fibra total 4, harina de algarroba, miel, aceite de girasol y esencia de vainilla.'
   };
   /* Descripción de los productos de marca, por slug (22/12/2026).
      Pasta de maní Entrenuts 370 g: etiqueta y entrenuts.com.ar/es/productos/pasta-de-mani-natural
-     Yerba Alhild 1 kg: etiqueta; origen y secado, según dos vendedores (el estacionamiento no: dicen 12, 18 o 24 meses) */
+     Yerba Alhild 1 kg: etiqueta; origen y secado, según dos vendedores (el estacionamiento no: dicen 12, 18 o 24 meses)
+     Esencia de vainilla Mayana 110 ml: etiqueta (30/12/2026); 110 cc en la lista es lo mismo que 110 ml
+     Fibra total 4: Mauro, 30/12/2026. Se vende suelta, no en el paquete de la marca: no nombrarla ni mostrarlo */
   var DESCRIPCION = {
     'pasta-de-mani-natural-entrenuts': [
       'Hecha solo con maní: sin azúcar agregada, sin aceite de palma y sin conservantes. Sin gluten y vegana, según su etiqueta. Frasco de 370 g.',
@@ -761,6 +765,16 @@ var T = (function () {
     'yerba-mate-alhild': [
       'Yerba mate elaborada con palo, de Oberá, Misiones. Secado tradicional en cinta y envasada en origen. Paquete de 1 kg.',
       'Una vez abierta, pasala a un recipiente hermético y guardala en un lugar fresco y seco, lejos de los olores fuertes.'
+    ],
+    'esencia-de-vainilla': [
+      'Esencia de vainilla Mayana. Libre de gluten (sin TACC), según su etiqueta. Industria argentina. Botella de 110 ml.',
+      'Va bien en tortas, budines, galletitas, flanes, cremas y licuados.',
+      'Guardala bien cerrada, en un lugar fresco y sin luz directa.'
+    ],
+    'fibra-total-4': [
+      'Cereal en palitos, a base de salvado de trigo, con salvado de avena, salvado de maíz y harina de arroz integral.',
+      'Va bien en el desayuno o la merienda, con leche, yogur o frutas.',
+      'Guardalo bien cerrado, en un lugar fresco y seco.'
     ]
   };
   function descripcion(p) { return DESCRIPCION[p.slug] || []; }
@@ -804,7 +818,7 @@ const CLAVE = 'vitalum-tienda', DATOS = CLAVE + '-datos';
 const ped = V.Pedido(CLAVE);
 const toast = $('#toast');
 $('#waH').innerHTML = T.WA;
-const etq = (x) => x.extra ? 'Bolsa de ' + x.etq : x.etq;
+const etq = (x) => x.extra && !/^(caja|pack) /i.test(x.etq) ? 'Bolsa de ' + x.etq : x.etq;   // las cajas y los packs ya lo dicen
 const kilo = (l) => /el (kilo|litro)/.test(l.texto) ? E(l.texto) : '';
 const enPed = (p) => p.todas.reduce((a, x) => a + ped.cant(x.cod), 0);
 const MIXES = T.MIXES, COMBOS = T.COMBOS, OFERTAS = T.OFERTAS;
