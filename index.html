@@ -919,6 +919,11 @@ function ultimoHTML() {
   const us = [...new Set(u.items.map(i => V.porCod(i.cod).p.nombre))];
   return `<div class="w"><div class="saludo"><div><b>Tu último pedido</b><small>${E(us.slice(0, 4).join(', '))}${us.length > 4 ? ` y ${us.length - 4} más` : ''}</small></div><button data-repetir>Repetir pedido</button></div></div>`;
 }
+/* Una imagen del banner. La que va después de la última es una copia de la primera: se ve solo al dar la vuelta (sliderInit) */
+function slide(s, i) {
+  const copia = i >= SLIDES.length;
+  return `<div class="slide${s.cl ? ' cl' : ''}" ${copia ? 'aria-hidden="true"' : `aria-label="${i + 1} de ${SLIDES.length}"`}><div class="tx"><small>${E(s.k)}</small><h2>${E(s.t)}</h2><p>${E(s.d)}</p><a class="bt" href="${s.h}"${copia ? ' tabindex="-1"' : ''}>${E(s.b)}</a></div><figure><img src="${CONFIG.fotos}${s.f}.webp" alt="${E(s.p)}" width="960" height="640"${i ? ' loading="lazy"' : ''}></figure></div>`;
+}
 function inicio() {
   const benef = [
     ['M3 12h4l3 8 4-16 3 8h4', 'Precio por kilo a la vista', 'Compará tamaños y elegí el que te conviene'],
@@ -926,7 +931,7 @@ function inicio() {
     ['M5 12l4 4 10-10', 'Sin crear cuenta', 'Solo tu nombre y tu WhatsApp'],
     ['M3 6h18v12H3zM3 10h18M7 15h4', 'No pagás por adelantado', 'Pagás cuando tu pedido está listo']
   ];
-  return `<div class="slider"><div class="slides" id="slides" tabindex="0" aria-label="Destacados">${SLIDES.map((s, i) => `<div class="slide${s.cl ? ' cl' : ''}" aria-label="${i + 1} de ${SLIDES.length}"><div class="tx"><small>${E(s.k)}</small><h2>${E(s.t)}</h2><p>${E(s.d)}</p><a class="bt" href="${s.h}">${E(s.b)}</a></div><figure><img src="${CONFIG.fotos}${s.f}.webp" alt="${E(s.p)}" width="960" height="640"${i ? ' loading="lazy"' : ''}></figure></div>`).join('')}</div>
+  return `<div class="slider"><div class="slides" id="slides" tabindex="0" aria-label="Destacados">${SLIDES.map(slide).join('')}${slide(SLIDES[0], SLIDES.length)}</div>
     <button class="flecha izq" data-sl="-1" aria-label="Anterior">‹</button><button class="flecha sig" data-sl="1" aria-label="Siguiente">›</button>
     <div class="puntos">${SLIDES.map((s, i) => `<button data-dot="${i}" aria-label="Ir a ${i + 1}" aria-current="${!i}"></button>`).join('')}</div></div>
   <div class="benef"><div class="w">${benef.map(b => `<div><svg viewBox="0 0 24 24"><path d="${b[0]}"/></svg><span><b>${b[1]}</b><small>${b[2]}</small></span></div>`).join('')}</div></div>
@@ -1213,14 +1218,44 @@ function ruta() {
 }
 addEventListener('hashchange', ruta);
 
-/* carrusel (de la 4) */
+/* Banner del inicio: pasa solo a la imagen siguiente cada 6 segundos, siempre hacia la derecha. Después de la última viene una copia
+   de la primera y, cuando queda quieta, salta a la verdadera sin que se note. Si alguien lo mueve a mano, espera el doble. */
 function sliderInit() {
+  clearTimeout(sliderInit.reloj);
   const s = $('#slides'); if (!s) return;
-  const n = SLIDES.length, idx = () => Math.round(s.scrollLeft / s.clientWidth);
-  s.addEventListener('scroll', () => { const i = idx(); $$('[data-dot]').forEach(d => d.setAttribute('aria-current', +d.dataset.dot === i)); }, { passive: true });
-  s.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); ir(idx() + (e.key === 'ArrowRight' ? 1 : -1)); } });
-  function ir(i) { s.scrollTo({ left: ((i + n) % n) * s.clientWidth, behavior: 'smooth' }); }
-  sliderInit.ir = (d) => ir(idx() + d); sliderInit.a = ir;
+  const PASA = 6000, n = SLIDES.length, caja = s.parentNode, idx = () => Math.round(s.scrollLeft / s.clientWidth);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover)').matches;
+  let fin = 0;
+  s.addEventListener('scroll', () => {
+    const i = idx() % n; $$('[data-dot]').forEach(d => d.setAttribute('aria-current', +d.dataset.dot === i));
+    clearTimeout(fin); fin = setTimeout(() => { if (s.scrollLeft > s.scrollWidth - s.clientWidth - 3) s.scrollLeft = 0; }, 150);
+  }, { passive: true });
+  function ir(i) {
+    if (idx() >= n) s.scrollLeft = 0;                              // estaba en la copia
+    if (i < 0) { s.scrollLeft = n * s.clientWidth; i = n - 1; }    // de la primera a la última, saliendo de la copia
+    s.scrollTo({ left: i * s.clientWidth, behavior: quieto ? 'auto' : 'smooth' });
+  }
+  const mover = (d) => ir(idx() % n + d);
+  // No avanza si nadie lo ve (otra pestaña, más abajo en la página, una hoja abierta) o si alguien está por tocar un botón
+  const enUso = () => {
+    if (document.hidden || document.querySelector('.velo.ver') || s.getBoundingClientRect().bottom < 200) return true;
+    try { return !!caja.querySelector((mouse ? '.bt:hover,.flecha:hover,.puntos button:hover,' : '') + ':focus-visible'); } catch (e) { return false; }
+  };
+  const turno = (ms) => {
+    clearTimeout(sliderInit.reloj);
+    if (quieto) return;                                            // el equipo pide menos movimiento: queda manual
+    sliderInit.reloj = setTimeout(() => {
+      const sig = s.children[idx() % n + 1].querySelector('img');
+      if (enUso() || !sig.complete) { sig.loading = 'eager'; turno(2000); return; }
+      mover(1); turno(PASA);
+    }, ms);
+  };
+  s.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); mover(e.key === 'ArrowRight' ? 1 : -1); } });
+  ['pointerdown', 'keydown'].forEach(t => caja.addEventListener(t, () => turno(2 * PASA), { passive: true }));
+  caja.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) turno(2 * PASA); }, { passive: true });
+  setTimeout(() => s.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }), 2000);   // las otras imágenes, listas antes del primer cambio
+  sliderInit.ir = mover; sliderInit.a = ir;
+  turno(PASA);
 }
 
 /* Cada cambio del pedido se refleja en todo lo que está a la vista */
