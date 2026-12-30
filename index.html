@@ -842,7 +842,14 @@ function acc(p) {
   if (p.todas.length === 1) { const c = p.todas[0].cod; return n ? paso(c, n, p.nombre) : `<button class="mas" data-c="${E(c)}" data-d="1" aria-label="Agregar ${E(p.nombre)}">+</button>`; }
   return n ? `<button class="cntp" data-tam="${p.id}" aria-label="${n} en tu pedido; cambiar tamaños de ${E(p.nombre)}">${n}</button>` : `<button class="mas" data-tam="${p.id}" aria-label="Elegir tamaño de ${E(p.nombre)}">+</button>`;
 }
-function rango(p) { const r = p.regla.length ? p.regla : p.todas; return p.todas.length > 1 ? `${p.todas.length} tamaños · ${E(r[0].etq)} a ${E(r[r.length - 1].etq)}` : E(etq(p.todas[0])); }
+/* Tamaños en la tarjeta: del más chico al más grande. Con un solo tamaño más su caja o pack, los nombra ("110 cc o caja x 30") */
+function rango(p) {
+  const l = p.todas, a = l[0], s = l.filter(x => !/^(caja|pack) x /i.test(x.etq));
+  if (l.length === 1) return E(etq(a));
+  if (s.length === 1) return E([a.etq].concat(l.slice(1).map(x => x.etq.replace(' de ' + a.etq, '').toLowerCase())).join(' o '));
+  const z = s.length ? s[s.length - 1] : l[l.length - 1];
+  return `${l.length} tamaños · ${E(a.etq)} a ${E(z.etq.replace(/^Caja de /, ''))}`;
+}
 function card(p) {
   const l = V.precioLista(p);
   return `<article class="card"><div class="im"><a class="ft" href="#p-${p.slug}" aria-label="${E(p.nombre)}"><img loading="lazy" src="${V.foto(p, true)}" alt="" width="240" height="240">${p.oferta ? '<span class="of">Oferta</span>' : ''}</a><div class="acc" data-acc="${p.id}">${acc(p)}</div></div>
@@ -1708,7 +1715,9 @@ var Catalogo = (function () {
         var a = Nucleo.ahorro(p, x), pk = Nucleo.porKilo(x);
         return [x.codigo, x.etiqueta || 'Unidad', r(x.precio), pk ? r(pk) : 0, a ? a.porcentaje : 0, x.oferta ? 1 : 0];
       };
-      return { n: p.nombre, c: p.categoria, f: FOTOS[slug] || 'sin-foto', l: p.letra, r: p.regla.map(pres), e: p.extras.map(pres),
+      // Los tamaños de más de 5 kg que la lista llama "caja" se muestran como caja; el resto, como bolsa
+      var grande = function (x) { var a = pres(x); if (x.tipo === 'peso' && /\bCAJA\b/i.test(x.nombreOriginal)) a[1] = 'Caja de ' + a[1]; return a; };
+      return { n: p.nombre, c: p.categoria, f: FOTOS[slug] || 'sin-foto', l: p.letra, r: p.regla.map(pres), e: p.extras.map(grande),
         d: p.regla.indexOf(p.predeterminada), m: [r(p.metrica.precio), p.metrica.texto, p.metrica.desde ? 1 : 0], o: p.oferta ? 1 : 0 };
     });
     return { productos: productos, nombres: nombres };
