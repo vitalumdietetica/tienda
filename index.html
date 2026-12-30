@@ -1218,12 +1218,12 @@ function ruta() {
 }
 addEventListener('hashchange', ruta);
 
-/* Banner del inicio: pasa solo a la imagen siguiente cada 6 segundos, siempre hacia la derecha. Después de la última viene una copia
+/* Banner del inicio: pasa solo a la imagen siguiente cada 4 segundos, siempre hacia la derecha. Después de la última viene una copia
    de la primera y, cuando queda quieta, salta a la verdadera sin que se note. Si alguien lo mueve a mano, espera el doble. */
 function sliderInit() {
   clearTimeout(sliderInit.reloj);
   const s = $('#slides'); if (!s) return;
-  const PASA = 6000, n = SLIDES.length, caja = s.parentNode, idx = () => Math.round(s.scrollLeft / s.clientWidth);
+  const PASA = 4000, n = SLIDES.length, caja = s.parentNode, idx = () => Math.round(s.scrollLeft / s.clientWidth);
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover)').matches;
   let fin = 0;
   s.addEventListener('scroll', () => {
