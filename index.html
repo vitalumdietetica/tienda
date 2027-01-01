@@ -78,8 +78,8 @@ nav.menu>div>ul>li{position:relative}
 nav.menu>div>ul>li>a{display:block;padding:11px 12px;font-size:14px;font-weight:700;text-decoration:none;color:var(--bosque)}
 nav.menu>div>ul>li>a:hover,nav.menu>div>ul>li>a[aria-current=page]{color:var(--hoja)}
 nav.menu .ofm{color:#A0522D}
-#menu .mas{display:none}   /* desde 1440 px entran las 13 categorías en la fila; en pantallas más angostas, cuatro van en "Más" */
-@media(max-width:1439px){#menu .ancha{display:none}#menu .mas{display:block}}
+#menu .resto{display:none}   /* desde 1440 px entran las 13 categorías en la fila; en pantallas más angostas, cuatro van en "Más" */
+@media(max-width:1439px){#menu .ancha{display:none}#menu .resto{display:block}}
 @media(min-width:1440px){nav.menu>.w{max-width:none}nav.menu>div>ul>li>a{padding-inline:clamp(8px,3vw - 35px,12px)}}
 @media(max-width:1179px){nav.menu>div>ul>li>a{padding:11px 6px;font-size:13.5px}}
 @media(max-width:999px){nav.menu>div>ul>li>a{padding:11px 4px;font-size:13px}}  /* con "Todos" entran las 13 opciones en una fila desde 900 px */
@@ -884,7 +884,7 @@ function cerrarTodo() { $$('.velo').forEach(v => v.classList.remove('ver')); doc
 /* Menú de escritorio (de la 4), hoja de categorías del celular (de la 5) */
 const EN_MAS = CATS.filter(c => c.mas);
 $('#menu').innerHTML = '<li><a href="#todos">Todos</a></li>' + CATS.map(c => `<li${c.mas ? ' class="ancha"' : ''}><a href="#cat-${c.id}">${E(c.corto)}</a><div class="mega">${P.filter(p => p.cat === c.id).slice(0, 10).map(p => `<a href="#p-${p.slug}">${E(p.nombre)}</a>`).join('')}<a class="vt" href="#cat-${c.id}">Ver todo en ${E(c.corto.toLowerCase())} (${c.n})</a></div></li>`).join('')
-  + (EN_MAS.length ? `<li class="mas"><a href="#todos">Más</a><div class="mega">${EN_MAS.map(c => `<a href="#cat-${c.id}">${E(c.corto)} (${c.n})</a>`).join('')}</div></li>` : '')
+  + (EN_MAS.length ? `<li class="resto"><a href="#todos">Más</a><div class="mega">${EN_MAS.map(c => `<a href="#cat-${c.id}">${E(c.corto)} (${c.n})</a>`).join('')}</div></li>` : '')
   + (COMBOS.length ? `<li><a href="#combos">Combos</a></li>` : '') + (OFERTAS.length ? `<li><a class="ofm" href="#ofertas">Ofertas</a></li>` : '');
 /* Cada menú desplegable se corre lo justo para no salirse de la pantalla */
 function ubicarMega(li) {
@@ -1020,19 +1020,21 @@ let fp = null;
 function enPedHTML(p) { const n = enPed(p); return n ? `✓ Tenés ${n} en tu pedido · <a href="#pedido">Ver pedido</a>` : ''; }
 function producto(p) {
   fp = p;
-  const c = V.CAT[p.cat], lleva = T.queLleva(p), desc = T.descripcion(p), l = V.precioLista(p);
-  const mismos = P.filter(o => o.cat === p.cat && o !== p), i = Math.max(0, mismos.findIndex(o => o.nombre > p.nombre));
+  /* La ficha de un combo lleva a Combos y muestra los otros (Mauro, 1/1/2027), aunque en la lista también figure en otra categoría */
+  const combo = COMBOS.includes(p), c = combo ? { h: '#combos', corto: 'Combos', nombre: 'Combos' } : { h: '#cat-' + p.cat, corto: V.CAT[p.cat].corto, nombre: V.CAT[p.cat].nombre };
+  const lleva = T.queLleva(p), desc = T.descripcion(p), l = V.precioLista(p);
+  const mismos = (combo ? COMBOS : P.filter(o => o.cat === p.cat)).filter(o => o !== p), i = Math.max(0, mismos.findIndex(o => o.nombre > p.nombre));
   const rel = mismos.slice(i).concat(mismos.slice(0, i)).slice(0, 10);
-  return `<div class="w"><div class="migas"><a href="#inicio">Inicio</a> / <a href="#cat-${c.id}">${E(c.corto)}</a> / ${E(p.nombre)}</div>
+  return `<div class="w"><div class="migas"><a href="#inicio">Inicio</a> / <a href="${c.h}">${E(c.corto)}</a> / ${E(p.nombre)}</div>
   <div class="pdp"><div class="galeria"><div class="ph"><img src="${V.foto(p)}" alt="${E(p.nombre)}" width="960" height="640"><span>Imagen ilustrativa</span></div></div>
-  <div class="info"><a class="ct" href="#cat-${c.id}">${E(c.nombre)}</a><h1>${E(p.nombre)}</h1>
+  <div class="info"><a class="ct" href="${c.h}">${E(c.nombre)}</a><h1>${E(p.nombre)}</h1>
     <div class="precio"><b>${E(l.precio)}</b>${kilo(l) ? `<span>${kilo(l)}</span>` : ''}${p.oferta ? '<span class="ofx">Oferta</span>' : ''}</div>
     <div><p class="lb">${p.todas.length > 1 ? 'Elegí tamaño y cantidad' : 'Presentación'}</p><div id="tamsP">${filasTam(p)}</div></div>
     <p class="enP" id="enP">${enPedHTML(p)}</p>
     <a class="wa-link" href="${T.WA_URL}?text=${encodeURIComponent('Hola, quiero consultar por ' + p.nombre)}">Consultar por WhatsApp</a>
     <div class="datos">${desc.length ? `<details open><summary>Descripción</summary><div>${desc.map(t => `<p>${E(t)}</p>`).join('')}</div></details>` : ''}${lleva ? `<details open><summary>Qué lleva</summary><div>${E(lleva)}</div></details>` : ''}<details${lleva || desc.length ? '' : ' open'}><summary>Cómo comprar</summary><div>Agregá los productos y enviá el pedido con tu nombre y tu WhatsApp. No pagás por adelantado: cuando tu pedido está armado, te escribimos para confirmar el total, el pago y el envío o el punto de encuentro.</div></details></div>
   </div></div></div>
-  ${fila('También te puede interesar', rel, '#cat-' + c.id)}`;
+  ${fila(combo ? 'Los otros combos' : 'También te puede interesar', rel, c.h)}`;
 }
 
 /* Pedido: carrito lateral (de la 4), pedido en una página (de la 5) */
